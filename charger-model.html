@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vollery // 3D Mobile DC EV Charger</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Three.js & OrbitControls via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        :root {
+            --bg-void: #07070A;
+            --bg-surface: #0D0D12;
+            --purple-core: #8B5CF6;
+            --purple-bright: #A855F7;
+            --purple-glow: rgba(168, 85, 247, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-void);
+            font-family: 'Inter', sans-serif;
+            color: #F8FAFC;
+        }
+
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            cursor: grab;
+        }
+
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+
+        /* Minimalist Black & Purple Glassmorphism */
+        .glass-panel {
+            background: rgba(13, 13, 18, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(168, 85, 247, 0.12);
+        }
+
+        /* 3D Projected Part Labels */
+        .annotation-pin {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            transform: translate(-50%, -50%);
+            pointer-events: auto;
+            transition: opacity 0.25s ease;
+        }
+
+        .annotation-pin.hidden-label {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .annotation-pin.occluded {
+            opacity: 0.35;
+        }
+
+        .pin-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background: #A855F7;
+            border: 2px solid #07070A;
+            box-shadow: 0 0 12px #8B5CF6, 0 0 22px rgba(168, 85, 247, 0.85);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+            position: relative;
+        }
+
+        .pin-dot::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 9999px;
+            border: 1px solid rgba(168, 85, 247, 0.6);
+            animation: pulseRing 2.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        .pin-badge {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(13, 13, 18, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            padding: 5px 11px;
+            border-radius: 9px;
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.015em;
+            color: #E2E8F0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+            transition: all 0.2s ease;
+        }
+
+        .annotation-pin.left-align .pin-badge {
+            left: auto;
+            right: 18px;
+        }
+
+        .annotation-pin:hover .pin-dot,
+        .annotation-pin.active .pin-dot {
+            transform: scale(1.35);
+            background: #FFFFFF;
+        }
+
+        .annotation-pin:hover .pin-badge,
+        .annotation-pin.active .pin-badge {
+            border-color: #A855F7;
+            background: rgba(34, 16, 56, 0.94);
+            color: #FFFFFF;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+        }
+
+        .mono-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #A855F7;
+            font-weight: 600;
+        }
+
+        /* Interactive Buttons */
+        .ctrl-btn {
+            transition: all 0.18s ease;
+        }
+        .ctrl-btn:hover {
+            border-color: rgba(168, 85, 247, 0.65);
+            background: rgba(139, 92, 246, 0.18);
+            color: #FFFFFF;
+        }
+        .ctrl-btn:active {
+            transform: scale(0.95);
+        }
+        .ctrl-btn.active {
+            border-color: #A855F7;
+            background: rgba(139, 92, 246, 0.3);
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(139, 92, 246, 0.35);
+        }
+
+        /* Custom subtle scrollbar for part list */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D WebGL Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Floating 3D Annotations Overlay -->
+    <div id="labels-layer" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- Top-Left Brand & Minimal Title -->
+    <header class="fixed top-4 left-4 sm:top-6 sm:left-6 z-20 pointer-events-none max-w-xs">
+        <div class="glass-panel rounded-2xl px-4 py-3 pointer-events-auto">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#A855F7] shadow-[0_0_12px_#8B5CF6]"></span>
+                <h1 class="text-sm sm:text-base font-semibold tracking-wide text-white">
+                    DC MOBILE CHARGER <span class="text-[#A855F7] font-mono text-xs ml-1">3D</span>
+                </h1>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-relaxed">
+                Drag to rotate 360°, scroll to zoom, or select a labeled module to inspect specifications.
+            </p>
+        </div>
+    </header>
+
+    <!-- Top-Right Toggles: Labels, Auto-Rotate, Reference Photo -->
+    <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-20 flex flex-wrap justify-end items-center gap-2">
+        <button id="toggle-labels-btn" class="glass-panel ctrl-btn active rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-1.5 text-slate-200" title="Toggle 3D Part Labels">
+            <svg class="w-3.5 h-3.5 text-[#A855F7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+            </svg>
+            <span class="hidden sm:inline">Labels</span>
+        </button>
+
+        <button id="toggle-rotate-btn" class="glass-panel ctrl-btn rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-1.5 text-slate-300" title="Toggle 360° Auto-Rotation">
+            <svg class="w-3.5 h-3.5 text-[#A855F7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span class="hidden sm:inline">Auto-Orbit</span>
+        </button>
+
+        <button id="toggle-ref-btn" class="glass-panel ctrl-btn rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-1.5 text-slate-300" title="Compare with Original Photo">
+            <svg class="w-3.5 h-3.5 text-[#A855F7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>Photo Ref</span>
+        </button>
+    </div>
+
+    <!-- Collapsible Reference Image Preview Card -->
+    <div id="ref-photo-card" class="fixed top-20 right-4 sm:right-6 z-20 w-44 sm:w-52 glass-panel rounded-2xl p-2.5 transition-all duration-300 opacity-0 scale-95 pointer-events-none">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-[#A855F7]">Reference Unit</span>
+            <button id="close-ref-btn" class="text-slate-400 hover:text-white">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-white/95 border border-purple-500/30 aspect-square flex items-center justify-center">
+            <img id="ref-img" src="image_efbfe8.png" alt="Mobile DC EV Charger Reference" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/300x300/13131A/A855F7?text=DC+Charger+Ref'">
+        </div>
+    </div>
+
+    <!-- Selected Part Technical Inspection Card -->
+    <aside id="info-card" class="fixed left-4 sm:left-6 top-28 sm:top-28 z-20 w-72 sm:w-80 glass-panel rounded-2xl p-4 transition-all duration-300 opacity-0 -translate-x-4 pointer-events-none">
+        <div class="flex items-start justify-between gap-2">
+            <div>
+                <span id="info-code" class="mono-tag uppercase tracking-widest">PART // 01</span>
+                <h2 id="info-title" class="text-sm font-semibold text-white mt-0.5">Component Title</h2>
+            </div>
+            <button id="close-info-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-purple-500/20 transition-colors" aria-label="Close component details">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <p id="info-desc" class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+            Component description and hardware function.
+        </p>
+        <div class="mt-3 pt-2.5 border-t border-purple-500/20 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400 font-mono">SPEC</span>
+            <span id="info-spec" class="font-mono text-[#A855F7] font-medium">30kW–40kW DC</span>
+        </div>
+    </aside>
+
+    <!-- Bottom-Left Quick Part Selector Pill Bar -->
+    <div class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 max-w-[calc(100vw-11rem)] sm:max-w-xl">
+        <div class="glass-panel rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto" id="part-pills-container">
+            <!-- Dynamically populated buttons for all 8 parts -->
+        </div>
+    </div>
+
+    <!-- Bottom-Right Directional Camera Pad (Left, Right, Up, Back, Front, Reset) -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 glass-panel rounded-2xl p-2.5 flex flex-col items-center gap-1.5">
+        <div class="text-[9px] font-mono uppercase tracking-widest text-purple-400/80 mb-0.5">Camera View</div>
+        <div class="grid grid-cols-3 gap-1.5">
+            <!-- Top-Left: Front View -->
+            <button data-view="front" class="ctrl-btn w-9 h-9 rounded-xl border border-purple-500/25 bg-[#07070A]/60 flex items-center justify-center text-[10px] font-mono text-slate-300" title="Front View">
+                FRT
+            </button>
+            <!-- Top-Center: Up / Top View -->
+            <button data-view="up" class="ctrl-btn w-9 h-9 rounded-xl border border-purple-500/25 bg-[#07070A]/60 flex items-center justify-center text-slate-200" title="Move Up (Top View)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                </svg>
+            </button>
+            <!-- Top-Right: Reset Hero View -->
+            <button data-view="reset" class="ctrl-btn w-9 h-9 rounded-xl border border-purple-500/35 bg-purple-950/30 flex items-center justify-center text-[#A855F7]" title="Reset Default Isometric View">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+            </button>
+
+            <!-- Bottom-Left: Move Left -->
+            <button data-view="left" class="ctrl-btn w-9 h-9 rounded-xl border border-purple-500/25 bg-[#07070A]/60 flex items-center justify-center text-slate-200" title="Move Left (Left Profile)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <!-- Bottom-Center: Move Back (Rear View) -->
+            <button data-view="back" class="ctrl-btn w-9 h-9 rounded-xl border border-purple-500/25 bg-[#07070A]/60 flex items-center justify-center text-slate-200" title="Move Back (Rear View)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <!-- Bottom-Right: Move Right -->
+            <button data-view="right" class="ctrl-btn w-9 h-9 rounded-xl border border-purple-500/25 bg-[#07070A]/60 flex items-center justify-center text-slate-200" title="Move Right (Right Profile)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. COMPONENT METADATA & TELEMETRY DEFINITIONS (Matches image_efbfe8.png)
+        // =========================================================================
+        const CHARGER_PARTS = [
+            {
+                id: 'lcd-display',
+                code: 'MOD // 01',
+                name: 'Top Shrouded LCD Display',
+                shortName: 'LCD Display',
+                description: 'Sun-shielded upper visor protecting a recessed high-brightness touch HMI screen for real-time voltage, current (A), SOC %, and charging session diagnostics.',
+                spec: '7" Anti-Glare HMI Touch',
+                anchor: new THREE.Vector3(0, 1.56, 0.14),
+                camPos: new THREE.Vector3(-0.85, 2.25, 1.15),
+                camTarget: new THREE.Vector3(0, 1.48, 0.12),
+                align: 'right'
+            },
+            {
+                id: 'rfid-module',
+                code: 'MOD // 02',
+                name: 'RFID Reader & Status Bezel',
+                shortName: 'RFID Module',
+                description: 'Front sloped authentication unit featuring an illuminated neon-green LED status ring, tempered black glass faceplate, and ISO 14443 contactless card reader.',
+                spec: 'NFC / RFID + RGB Status LED',
+                anchor: new THREE.Vector3(0, 1.14, 0.56),
+                camPos: new THREE.Vector3(-0.95, 1.45, 1.65),
+                camTarget: new THREE.Vector3(0, 1.08, 0.45),
+                align: 'left'
+            },
+            {
+                id: 'ccs2-gun',
+                code: 'MOD // 03',
+                name: 'CCS2 DC Charging Connector',
+                shortName: 'CCS2 Nozzle',
+                description: 'Ergonomic high-power DC fast-charging pistol grip with dual high-current HV+/HV- pins, communication pilot pins, and top mechanical locking latch.',
+                spec: 'CCS2 Combo // Up to 150A DC',
+                anchor: new THREE.Vector3(-0.56, 0.94, 0.62),
+                camPos: new THREE.Vector3(-1.55, 1.15, 1.45),
+                camTarget: new THREE.Vector3(-0.52, 0.92, 0.58),
+                align: 'left'
+            },
+            {
+                id: 'dc-cable',
+                code: 'MOD // 04',
+                name: 'High-Voltage Output Cable',
+                shortName: 'DC Cable',
+                description: 'Heavy-duty double-insulated flexible black elastomeric DC output cable coiled cleanly around the front holster bracket for tangle-free deployment.',
+                spec: '2×35mm² + Signal // 1000V DC',
+                anchor: new THREE.Vector3(0.32, 0.85, 0.66),
+                camPos: new THREE.Vector3(1.15, 1.15, 1.65),
+                camTarget: new THREE.Vector3(0.15, 0.88, 0.55),
+                align: 'right'
+            },
+            {
+                id: 'push-handle',
+                code: 'MOD // 05',
+                name: 'Ergonomic Push Handle',
+                shortName: 'Push Handle',
+                description: 'Reinforced powder-coated tubular steel rear maneuver bar engineered for effortless single-operator positioning across workshops and fleet depots.',
+                spec: 'Ø28mm Tubular Alloy Steel',
+                anchor: new THREE.Vector3(0, 1.68, -0.58),
+                camPos: new THREE.Vector3(1.25, 2.05, -1.35),
+                camTarget: new THREE.Vector3(0, 1.55, -0.45),
+                align: 'right'
+            },
+            {
+                id: 'ac-plug',
+                code: 'MOD // 06',
+                name: 'Rear 3-Phase AC Input Plug',
+                shortName: '3-Phase Plug',
+                description: 'Industrial IP67 red/orange CEE 5-pin 3-phase input connector and coiled supply cord feeding the internal SiC AC/DC power conversion rectifiers.',
+                spec: '380–480V AC // 3P+N+PE',
+                anchor: new THREE.Vector3(0.45, 1.12, -0.54),
+                camPos: new THREE.Vector3(1.55, 1.35, -1.25),
+                camTarget: new THREE.Vector3(0.35, 1.10, -0.48),
+                align: 'right'
+            },
+            {
+                id: 'cooling-vent',
+                code: 'MOD // 07',
+                name: 'Side Thermal Cooling Vent',
+                shortName: 'Cooling Vent',
+                description: 'Perforated honeycomb acoustic-damped ventilation grille enabling forced-air crossflow cooling across internal IGBT/SiC power modules.',
+                spec: 'IP54 Forced-Air Louver Mesh',
+                anchor: new THREE.Vector3(0.37, 0.58, -0.04),
+                camPos: new THREE.Vector3(1.65, 0.85, 0.45),
+                camTarget: new THREE.Vector3(0.35, 0.60, -0.05),
+                align: 'right'
+            },
+            {
+                id: 'wheel-assembly',
+                code: 'MOD // 08',
+                name: 'Rear Wheels & Swivel Casters',
+                shortName: 'Mobility Wheels',
+                description: 'Dual large-diameter solid rubber rear wheels paired with 360° front swivel polyurethane casters and steel fork brackets for stable mobility.',
+                spec: 'Ø200mm Rear + Ø75mm Front',
+                anchor: new THREE.Vector3(0.39, 0.20, -0.36),
+                camPos: new THREE.Vector3(1.45, 0.55, 0.85),
+                camTarget: new THREE.Vector3(0.1, 0.22, -0.1),
+                align: 'right'
+            }
+        ];
+
+        // =========================================================================
+        // 2. PROCEDURAL TEXTURES (Screen Graphics, RFID Icon, Perforated Mesh)
+        // =========================================================================
+        function createRFIDScreenTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Deep glossy black background
+            ctx.fillStyle = '#090A0F';
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Subtle radial sheen
+            const grad = ctx.createRadialGradient(256, 256, 20, 256, 256, 240);
+            grad.addColorStop(0, 'rgba(34, 197, 94, 0.12)');
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Center RFID contactless card icon (white/silver crisp graphic like reference image)
+            ctx.save();
+            ctx.translate(256, 256);
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Card outline
+            ctx.beginPath();
+            ctx.roundRect(-42, -28, 84, 56, 8);
+            ctx.stroke();
+
+            // Magnetic stripe / chip detail on card
+            ctx.fillStyle = '#E2E8F0';
+            ctx.fillRect(-28, -10, 18, 14);
+
+            // Left contactless waves
+            for (let i = 1; i <= 3; i++) {
+                ctx.beginPath();
+                ctx.arc(-56, 0, i * 14, Math.PI * 0.72, Math.PI * 1.28);
+                ctx.stroke();
+            }
+            // Right contactless waves
+            for (let i = 1; i <= 3; i++) {
+                ctx.beginPath();
+                ctx.arc(56, 0, i * 14, -Math.PI * 0.28, Math.PI * 0.28);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        function createTopLCDTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 320;
+            const ctx = canvas.getContext('2d');
+
+            // Light crisp HMI background matching the bright top LCD in reference image
+            ctx.fillStyle = '#DCE2E8';
+            ctx.fillRect(0, 0, 512, 320);
+
+            // Subtle inner bezel frame
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(12, 12, 488, 296);
+
+            // Header bar
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(24, 24, 464, 42);
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('DC FAST CHARGER  //  READY', 40, 51);
+
+            // Status pill
+            ctx.fillStyle = '#22C55E';
+            ctx.beginPath();
+            ctx.roundRect(390, 32, 84, 26, 13);
+            ctx.fill();
+            ctx.fillStyle = '#052E16';
+            ctx.font = 'bold 13px monospace';
+            ctx.fillText('ONLINE', 408, 50);
+
+            // Telemetry cards
+            ctx.fillStyle = '#CBD5E1';
+            ctx.beginPath();
+            ctx.roundRect(24, 84, 222, 196, 12);
+            ctx.roundRect(266, 84, 222, 196, 12);
+            ctx.fill();
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText('OUTPUT VOLTAGE', 44, 120);
+            ctx.fillText('MAX CURRENT', 286, 120);
+
+            ctx.fillStyle = '#0F172A';
+            ctx.font = 'bold 46px monospace';
+            ctx.fillText('750 V', 44, 185);
+            ctx.fillText('120 A', 286, 185);
+
+            ctx.fillStyle = '#6D28D9';
+            ctx.font = '600 15px sans-serif';
+            ctx.fillText('CCS2 CONNECTOR STANDBY', 44, 245);
+            ctx.fillText('TAP RFID TO START', 286, 245);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        function createVentGrilleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 384;
+            const ctx = canvas.getContext('2d');
+
+            // Metallic grey frame matching chassis
+            ctx.fillStyle = '#4B5057';
+            ctx.fillRect(0, 0, 256, 384);
+
+            // Perforated dark honeycomb/grid holes
+            ctx.fillStyle = '#111317';
+            const cols = 14;
+            const rows = 22;
+            const padX = 18;
+            const padY = 20;
+            const stepX = (256 - padX * 2) / cols;
+            const stepY = (384 - padY * 2) / rows;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const offsetX = (r % 2) * (stepX * 0.45);
+                    const cx = padX + c * stepX + offsetX;
+                    const cy = padY + r * stepY;
+                    if (cx < 256 - padX) {
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, 4.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        // =========================================================================
+        // 3. THREE.JS SCENE, LIGHTING & STUDIO BACKDROP
+        // =========================================================================
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x07070A);
+        scene.fog = new THREE.FogExp2(0x07070A, 0.085);
+
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        const DEFAULT_CAM_POS = new THREE.Vector3(-2.35, 1.55, 2.55);
+        const DEFAULT_TARGET = new THREE.Vector3(0.0, 0.88, 0.0);
+        camera.position.copy(DEFAULT_CAM_POS);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        container.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.target.copy(DEFAULT_TARGET);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.065;
+        controls.minDistance = 1.25;
+        controls.maxDistance = 6.5;
+        controls.maxPolarAngle = Math.PI * 0.495; // Prevent dipping beneath floor
+        controls.update();
+
+        // Studio Lighting Setup (Crisp neutral key lights to reveal charcoal metal + subtle purple rim lights)
+        const ambientLight = new THREE.AmbientLight(0xd8d4e8, 0.65);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+        keyLight.position.set(-3.2, 5.2, 3.8);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        keyLight.shadow.camera.near = 0.5;
+        keyLight.shadow.camera.far = 15;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xe2e8f0, 0.75);
+        fillLight.position.set(3.8, 3.0, 2.2);
+        scene.add(fillLight);
+
+        // Signature Purple Rim & Under-Glow Lights matching the black/purple theme
+        const purpleRimLeft = new THREE.PointLight(0x9333ea, 1.6, 8);
+        purpleRimLeft.position.set(-2.5, 2.2, -2.2);
+        scene.add(purpleRimLeft);
+
+        const purpleRimRight = new THREE.PointLight(0xa855f7, 1.3, 8);
+        purpleRimRight.position.set(2.4, 1.4, -2.0);
+        scene.add(purpleRimRight);
+
+        // Minimalist Dark Studio Floor & Subtle Purple Grid Ring
+        const floorGeo = new THREE.CircleGeometry(14, 64);
+        const floorMat = new THREE.MeshStandardMaterial({
+            color: 0x09090D,
+            roughness: 0.72,
+            metalness: 0.25
+        });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const gridHelper = new THREE.PolarGridHelper(3.4, 16, 6, 64, 0x3b1d5e, 0x1a1426);
+        gridHelper.position.y = 0.002;
+        scene.add(gridHelper);
+
+        // =========================================================================
+        // 4. HIGH-DETAIL 3D PROCEDURAL MODEL OF THE MOBILE DC EV CHARGER
+        // =========================================================================
+        const chargerGroup = new THREE.Group();
+        scene.add(chargerGroup);
+
+        // Shared Realistic Materials matching image_efbfe8.png
+        const bodyGreyMat = new THREE.MeshStandardMaterial({
+            color: 0x565B62, // Matte powder-coated industrial slate-grey
+            roughness: 0.46,
+            metalness: 0.38
+        });
+
+        const darkTrimMat = new THREE.MeshStandardMaterial({
+            color: 0x26292E,
+            roughness: 0.5,
+            metalness: 0.45
+        });
+
+        const glossyBlackCableMat = new THREE.MeshStandardMaterial({
+            color: 0x111215,
+            roughness: 0.24,
+            metalness: 0.15
+        });
+
+        const chromeSteelMat = new THREE.MeshStandardMaterial({
+            color: 0xCBD5E1,
+            roughness: 0.25,
+            metalness: 0.85
+        });
+
+        // Object map for highlighting parts on selection
+        const partMeshes = {};
+
+        // -------------------------------------------------------------------------
+        // A. MAIN ENCLOSURE CHASSIS (Extruded Side Profile with Sloped Upper Front)
+        // -------------------------------------------------------------------------
+        // Side profile in YZ plane: Z is front (+)/back (-), Y is height
+        const chassisWidth = 0.72;
+        const profileShape = new THREE.Shape();
+        // Start bottom-back (-Z = -0.48, Y = 0.14)
+        profileShape.moveTo(-0.48, 0.14);
+        // Bottom-front (+Z = 0.48, Y = 0.14)
+        profileShape.lineTo(0.48, 0.14);
+        // Vertical lower front face up to Y = 0.82
+        profileShape.lineTo(0.48, 0.82);
+        // Sloped front upper panel up to top deck (Z = 0.22, Y = 1.44)
+        profileShape.lineTo(0.22, 1.44);
+        // Top flat deck back to rear (Z = -0.48, Y = 1.44)
+        profileShape.lineTo(-0.48, 1.44);
+        // Close back vertical wall
+        profileShape.closePath();
+
+        const extrudeSettings = {
+            steps: 1,
+            depth: chassisWidth - 0.02,
+            bevelEnabled: true,
+            bevelThickness: 0.012,
+            bevelSize: 0.012,
+            bevelSegments: 3
+        };
+
+        const chassisGeo = new THREE.ExtrudeGeometry(profileShape, extrudeSettings);
+        // Center along X and rotate so shape's X maps to world Z (+Z front)
+        chassisGeo.rotateY(-Math.PI / 2);
+        // After rotateY(-PI/2): original X becomes +Z, original Y stays +Y, original Z (0..depth) becomes -X (0..-depth)
+        chassisGeo.translate((chassisWidth - 0.02) / 2, 0, 0);
+
+        const chassisMesh = new THREE.Mesh(chassisGeo, bodyGreyMat);
+        chassisMesh.castShadow = true;
+        chassisMesh.receiveShadow = true;
+        chargerGroup.add(chassisMesh);
+
+        // Subtle vertical front panel seam lines (matching the two vertical seams on lower front face)
+        const seamMat = new THREE.MeshBasicMaterial({ color: 0x2c3035 });
+        [-0.22, 0.22].forEach(xPos => {
+            const seam = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.66, 0.005), seamMat);
+            seam.position.set(xPos, 0.48, 0.492);
+            chargerGroup.add(seam);
+        });
+
+        // -------------------------------------------------------------------------
+        // B. SIDE THERMAL COOLING VENTILATION GRILLE (Right Side Panel)
+        // -------------------------------------------------------------------------
+        const ventGroup = new THREE.Group();
+        const ventTex = createVentGrilleTexture();
+        const ventPlate = new THREE.Mesh(
+            new THREE.BoxGeometry(0.012, 0.42, 0.26),
+            new THREE.MeshStandardMaterial({
+                map: ventTex,
+                roughness: 0.55,
+                metalness: 0.4
+            })
+        );
+        // Slight angle/tilt matching the perforated vent area on the side panel
+        ventPlate.position.set(chassisWidth / 2 + 0.008, 0.56, -0.02);
+        ventGroup.add(ventPlate);
+        chargerGroup.add(ventGroup);
+        partMeshes['cooling-vent'] = ventGroup;
+
+        // -------------------------------------------------------------------------
+        // C. TOP SUN-SHIELDED CONTROL DISPLAY (Hooded Visor + Recessed LCD)
+        // -------------------------------------------------------------------------
+        const lcdGroup = new THREE.Group();
+        // Position on top deck (Y = 1.452)
+        lcdGroup.position.set(0, 1.452, -0.06);
+
+        // Recessed LCD Screen Frame
+        const lcdBezel = new THREE.Mesh(
+            new THREE.BoxGeometry(0.36, 0.025, 0.28),
+            darkTrimMat
+        );
+        lcdBezel.position.set(0, 0.012, 0.02);
+        lcdGroup.add(lcdBezel);
+
+        const lcdScreen = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.31, 0.22),
+            new THREE.MeshStandardMaterial({
+                map: createTopLCDTexture(),
+                roughness: 0.2,
+                metalness: 0.1,
+                emissive: 0xffffff,
+                emissiveMap: createTopLCDTexture(),
+                emissiveIntensity: 0.25
+            })
+        );
+        lcdScreen.rotation.x = -Math.PI / 2;
+        lcdScreen.position.set(0, 0.026, 0.02);
+        lcdGroup.add(lcdScreen);
+
+        // Three-sided Sun Hood / Shroud (open toward front/top-front, hooded over back & sides)
+        const hoodThickness = 0.014;
+        const hoodHeight = 0.18;
+        const hoodWidth = 0.42;
+        const hoodDepth = 0.30;
+
+        // Top visor roof
+        const hoodTop = new THREE.Mesh(new THREE.BoxGeometry(hoodWidth, hoodThickness, hoodDepth), bodyGreyMat);
+        hoodTop.position.set(0, hoodHeight, 0);
+        hoodTop.castShadow = true;
+        lcdGroup.add(hoodTop);
+
+        // Left & Right hood walls
+        [-hoodWidth / 2 + hoodThickness / 2, hoodWidth / 2 - hoodThickness / 2].forEach(hx => {
+            const wall = new THREE.Mesh(new THREE.BoxGeometry(hoodThickness, hoodHeight, hoodDepth), bodyGreyMat);
+            wall.position.set(hx, hoodHeight / 2, 0);
+            wall.castShadow = true;
+            lcdGroup.add(wall);
+        });
+
+        // Back hood wall
+        const hoodBack = new THREE.Mesh(new THREE.BoxGeometry(hoodWidth, hoodHeight, hoodThickness), bodyGreyMat);
+        hoodBack.position.set(0, hoodHeight / 2, -hoodDepth / 2 + hoodThickness / 2);
+        hoodBack.castShadow = true;
+        lcdGroup.add(hoodBack);
+
+        chargerGroup.add(lcdGroup);
+        partMeshes['lcd-display'] = lcdGroup;
+
+        // -------------------------------------------------------------------------
+        // D. RFID CARD READER & NEON-GREEN LED BEZEL (Mounted on Sloped Front)
+        // -------------------------------------------------------------------------
+        // Slope angle: dz = 0.22 - 0.48 = -0.26, dy = 1.44 - 0.82 = 0.62
+        const slopeAngle = Math.atan2(0.26, 0.62); // ~22.75 degrees tilt backward from vertical
+
+        const rfidGroup = new THREE.Group();
+        // Center of sloped face: Z = 0.35, Y = 1.13
+        rfidGroup.position.set(0, 1.13, 0.365);
+        rfidGroup.rotation.x = -slopeAngle;
+
+        // Rear mounting neck / holster pedestal (so coiled cable wraps behind the RFID faceplate!)
+        const pedestalMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.24, 0.36, 0.14),
+            darkTrimMat
+        );
+        pedestalMesh.position.set(0, 0, 0.06);
+        pedestalMesh.castShadow = true;
+        rfidGroup.add(pedestalMesh);
+
+        // Helper for rounded rectangle shape
+        function createRoundedRectShape(w, h, r) {
+            const s = new THREE.Shape();
+            const x = -w / 2, y = -h / 2;
+            s.moveTo(x + r, y);
+            s.lineTo(x + w - r, y);
+            s.quadraticCurveTo(x + w, y, x + w, y + r);
+            s.lineTo(x + w, y + h - r);
+            s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            s.lineTo(x + r, y + h);
+            s.quadraticCurveTo(x, y + h, x, y + h - r);
+            s.lineTo(x, y + r);
+            s.quadraticCurveTo(x, y, x + r, y);
+            return s;
+        }
+
+        // Main rounded rectangular RFID housing body (Grey front face)
+        const rfidBodyGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(0.28, 0.44, 0.045), {
+            depth: 0.032,
+            bevelEnabled: true,
+            bevelThickness: 0.006,
+            bevelSize: 0.006,
+            bevelSegments: 3
+        });
+        const rfidBodyMesh = new THREE.Mesh(rfidBodyGeo, bodyGreyMat);
+        rfidBodyMesh.position.set(0, 0.02, 0.12);
+        rfidBodyMesh.castShadow = true;
+        rfidGroup.add(rfidBodyMesh);
+
+        // Signature Vibrant Neon-Green Perimeter LED Rim (Exact match to image_efbfe8.png!)
+        const greenRimShape = createRoundedRectShape(0.286, 0.446, 0.048);
+        const greenHolePath = createRoundedRectShape(0.258, 0.418, 0.038);
+        greenRimShape.holes.push(greenHolePath);
+
+        const greenRimGeo = new THREE.ExtrudeGeometry(greenRimShape, {
+            depth: 0.024,
+            bevelEnabled: false
+        });
+        const neonGreenMat = new THREE.MeshStandardMaterial({
+            color: 0x4ADE80,
+            emissive: 0x22C55E,
+            emissiveIntensity: 0.95,
+            roughness: 0.25
+        });
+        const greenRimMesh = new THREE.Mesh(greenRimGeo, neonGreenMat);
+        greenRimMesh.position.set(0, 0.02, 0.132);
+        rfidGroup.add(greenRimMesh);
+
+        // Inner Glossy Black RFID Touch Plate + Green Inner Accent Border
+        const innerGreenFrame = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.165, 0.245),
+            neonGreenMat
+        );
+        innerGreenFrame.position.set(0, 0.02, 0.159);
+        rfidGroup.add(innerGreenFrame);
+
+        const rfidScreenMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.148, 0.228),
+            new THREE.MeshStandardMaterial({
+                map: createRFIDScreenTexture(),
+                roughness: 0.15,
+                metalness: 0.2,
+                emissive: 0xffffff,
+                emissiveMap: createRFIDScreenTexture(),
+                emissiveIntensity: 0.35
+            })
+        );
+        rfidScreenMesh.position.set(0, 0.02, 0.1605);
+        rfidGroup.add(rfidScreenMesh);
+
+        // Bottom Cable Gland Outlet under the RFID Housing
+        const cableGland = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.032, 0.038, 0.07, 16),
+            darkTrimMat
+        );
+        cableGland.position.set(0, -0.22, 0.11);
+        rfidGroup.add(cableGland);
+
+        chargerGroup.add(rfidGroup);
+        partMeshes['rfid-module'] = rfidGroup;
+
+        // -------------------------------------------------------------------------
+        // E. HEAVY-DUTY COILED DC CABLE & CCS2 CHARGING GUN
+        // -------------------------------------------------------------------------
+        const cableGroup = new THREE.Group();
+        // Smooth 3D CatmullRomCurve3 looping out of bottom gland, sweeping around the RFID pedestal
+        // in 2 clean loops, and terminating on the left side at the CCS2 gun!
+        const dcCablePoints = [
+            new THREE.Vector3(0.0, 0.90, 0.52),     // Exit bottom gland
+            new THREE.Vector3(-0.08, 0.64, 0.60),   // Drop down
+            new THREE.Vector3(-0.36, 0.62, 0.62),   // Curve bottom-left
+            new THREE.Vector3(-0.48, 0.96, 0.56),   // Sweep up left behind RFID bezel
+            new THREE.Vector3(-0.24, 1.32, 0.44),   // Top-left behind RFID
+            new THREE.Vector3(0.18, 1.30, 0.45),    // Top-right behind RFID
+            new THREE.Vector3(0.44, 0.98, 0.55),    // Right side loop
+            new THREE.Vector3(0.32, 0.63, 0.64),    // Bottom-right loop
+            new THREE.Vector3(-0.08, 0.56, 0.66),   // Bottom center
+            new THREE.Vector3(-0.45, 0.72, 0.64),   // Rising left second loop
+            new THREE.Vector3(-0.56, 1.04, 0.60)    // Feeding into CCS2 gun handle top
+        ];
+
+        const dcCurve = new THREE.CatmullRomCurve3(dcCablePoints);
+        const dcTubeGeo = new THREE.TubeGeometry(dcCurve, 120, 0.026, 16, false);
+        const dcCableMesh = new THREE.Mesh(dcTubeGeo, glossyBlackCableMat);
+        dcCableMesh.castShadow = true;
+        cableGroup.add(dcCableMesh);
+        chargerGroup.add(cableGroup);
+        partMeshes['dc-cable'] = cableGroup;
+
+        // Detailed CCS2 DC Fast-Charging Connector Nozzle (Hanging on Left Side)
+        const ccs2Group = new THREE.Group();
+        ccs2Group.position.set(-0.58, 0.96, 0.62);
+        ccs2Group.rotation.set(0.25, -0.35, -0.28);
+
+        // Ergonomic Pistol Grip Handle
+        const gunHandle = new THREE.Mesh(
+            new THREE.BoxGeometry(0.065, 0.22, 0.085),
+            darkTrimMat
+        );
+        gunHandle.position.set(0, 0.04, 0);
+        gunHandle.rotation.x = -0.35;
+        gunHandle.castShadow = true;
+        ccs2Group.add(gunHandle);
+
+        // Top Release Latch Trigger
+        const latchLever = new THREE.Mesh(
+            new THREE.BoxGeometry(0.024, 0.11, 0.03),
+            chromeSteelMat
+        );
+        latchLever.position.set(0, 0.11, 0.035);
+        latchLever.rotation.x = -0.35;
+        ccs2Group.add(latchLever);
+
+        // CCS2 Upper Type-2 AC/Signal Barrel
+        const upperBarrel = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.042, 0.042, 0.14, 20),
+            glossyBlackCableMat
+        );
+        upperBarrel.rotation.x = Math.PI / 2;
+        upperBarrel.position.set(0, -0.05, 0.07);
+        upperBarrel.castShadow = true;
+        ccs2Group.add(upperBarrel);
+
+        // CCS2 Lower High-Power DC Dual-Pin Shroud
+        const lowerBarrel = new THREE.Mesh(
+            new THREE.BoxGeometry(0.082, 0.056, 0.14),
+            glossyBlackCableMat
+        );
+        lowerBarrel.position.set(0, -0.105, 0.07);
+        lowerBarrel.castShadow = true;
+        ccs2Group.add(lowerBarrel);
+
+        // Copper/Silver DC Power Pin Contacts inside Nozzle Face
+        [-0.02, 0.02].forEach(px => {
+            const dcPin = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.011, 0.011, 0.02, 12),
+                chromeSteelMat
+            );
+            dcPin.rotation.x = Math.PI / 2;
+            dcPin.position.set(px, -0.105, 0.135);
+            ccs2Group.add(dcPin);
+        });
+
+        chargerGroup.add(ccs2Group);
+        partMeshes['ccs2-gun'] = ccs2Group;
+
+        // -------------------------------------------------------------------------
+        // F. ERGONOMIC REAR PUSH HANDLE & 3-PHASE AC INPUT CABLE + ORANGE CEE PLUG
+        // -------------------------------------------------------------------------
+        const handleGroup = new THREE.Group();
+        // Tubular U-shaped push bar extending up and back from the top-rear edge
+        const handleCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.27, 1.43, -0.45),
+            new THREE.Vector3(-0.27, 1.66, -0.58),
+            new THREE.Vector3(-0.22, 1.70, -0.60),
+            new THREE.Vector3(0.22, 1.70, -0.60),
+            new THREE.Vector3(0.27, 1.66, -0.58),
+            new THREE.Vector3(0.27, 1.43, -0.45)
+        ]);
+        const handleGeo = new THREE.TubeGeometry(handleCurve, 48, 0.018, 12, false);
+        const handleMesh = new THREE.Mesh(handleGeo, bodyGreyMat);
+        handleMesh.castShadow = true;
+        handleGroup.add(handleMesh);
+        chargerGroup.add(handleGroup);
+        partMeshes['push-handle'] = handleGroup;
+
+        // Coiled Rear AC Input Cable + Industrial Red/Orange CEE 3-Phase Plug
+        const acPlugGroup = new THREE.Group();
+        const acCableCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.14, 1.15, -0.49),  // Rear cable gland exit
+            new THREE.Vector3(-0.34, 1.38, -0.53),
+            new THREE.Vector3(-0.15, 1.60, -0.55),  // Draped over rear handle loop
+            new THREE.Vector3(0.22, 1.56, -0.54),
+            new THREE.Vector3(0.44, 1.28, -0.52),
+            new THREE.Vector3(0.36, 0.92, -0.53),
+            new THREE.Vector3(0.05, 0.86, -0.53),
+            new THREE.Vector3(0.34, 1.35, -0.51),   // Second coil
+            new THREE.Vector3(0.48, 1.12, -0.50)    // Hanging down on right-rear for CEE plug
+        ]);
+        const acCableMesh = new THREE.Mesh(
+            new THREE.TubeGeometry(acCableCurve, 90, 0.020, 14, false),
+            glossyBlackCableMat
+        );
+        acCableMesh.castShadow = true;
+        acPlugGroup.add(acCableMesh);
+
+        // Industrial Red/Orange CEE 3-Phase Power Connector (Matches right side of image_efbfe8.png)
+        const ceeConnector = new THREE.Group();
+        ceeConnector.position.set(0.49, 1.03, -0.50);
+        ceeConnector.rotation.z = 0.14;
+
+        const ceeOrangeMat = new THREE.MeshStandardMaterial({
+            color: 0xEA580C, // Vibrant industrial CEE orange-red
+            roughness: 0.35,
+            metalness: 0.2
+        });
+
+        // Strain relief boot
+        const bootMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.034, 0.06, 16), ceeOrangeMat);
+        bootMesh.position.y = 0.06;
+        ceeConnector.add(bootMesh);
+
+        // Main CEE housing body
+        const ceeBody = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.044, 0.11, 20), ceeOrangeMat);
+        ceeBody.castShadow = true;
+        ceeConnector.add(ceeBody);
+
+        // Locking collar ring
+        const ceeRing = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.022, 20), darkTrimMat);
+        ceeRing.position.y = -0.02;
+        ceeConnector.add(ceeRing);
+
+        // Clear/White Socket Shroud Tip
+        const ceeTip = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.038, 0.038, 0.035, 20),
+            new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.3, metalness: 0.1 })
+        );
+        ceeTip.position.y = -0.068;
+        ceeConnector.add(ceeTip);
+
+        acPlugGroup.add(ceeConnector);
+        chargerGroup.add(acPlugGroup);
+        partMeshes['ac-plug'] = acPlugGroup;
+
+        // -------------------------------------------------------------------------
+        // G. MOBILITY WHEEL ASSEMBLY (2 Large Rear Wheels + 2 Front Swivel Casters)
+        // -------------------------------------------------------------------------
+        const wheelGroup = new THREE.Group();
+
+        // 1. Rear Heavy-Duty Rubber Wheels (Left & Right at Z = -0.36, Y = 0.18)
+        [-0.39, 0.39].forEach(wx => {
+            const rearWheel = new THREE.Group();
+            rearWheel.position.set(wx, 0.18, -0.36);
+
+            // Rubber tire torus
+            const tire = new THREE.Mesh(
+                new THREE.TorusGeometry(0.14, 0.04, 16, 32),
+                glossyBlackCableMat
+            );
+            tire.rotation.y = Math.PI / 2;
+            tire.castShadow = true;
+            rearWheel.add(tire);
+
+            // Hub & Spokes
+            const hub = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.105, 0.105, 0.045, 24),
+                darkTrimMat
+            );
+            hub.rotation.z = Math.PI / 2;
+            rearWheel.add(hub);
+
+            // 5 Radial Spokes
+            for (let s = 0; s < 5; s++) {
+                const spoke = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.052, 0.19, 0.018),
+                    glossyBlackCableMat
+                );
+                spoke.rotation.x = (s * Math.PI) / 5;
+                rearWheel.add(spoke);
+            }
+
+            // Center Axle Bolt
+            const axleCap = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.022, 0.022, 0.06, 16),
+                chromeSteelMat
+            );
+            axleCap.rotation.z = Math.PI / 2;
+            rearWheel.add(axleCap);
+
+            wheelGroup.add(rearWheel);
+        });
+
+        // 2. Front Swivel Caster Wheels (Left & Right at Z = 0.39, Y = 0.07)
+        const polyurethaneMat = new THREE.MeshStandardMaterial({
+            color: 0xD6D3C4, // Off-white/ivory polyurethane caster roller matching photo
+            roughness: 0.35,
+            metalness: 0.1
+        });
+
+        [-0.28, 0.28].forEach(cx => {
+            const caster = new THREE.Group();
+            caster.position.set(cx, 0.14, 0.39);
+
+            // Top mounting steel plate
+            const topPlate = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.01, 0.08), chromeSteelMat);
+            topPlate.position.y = -0.005;
+            caster.add(topPlate);
+
+            // Angled Swivel Fork Bracket
+            const fork = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.075, 0.045), chromeSteelMat);
+            fork.position.set(0, -0.045, -0.012);
+            fork.rotation.x = 0.25;
+            caster.add(fork);
+
+            // Polyurethane Roller Wheel
+            const roller = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.048, 0.048, 0.032, 24),
+                polyurethaneMat
+            );
+            roller.rotation.z = Math.PI / 2;
+            roller.position.set(0, -0.092, -0.02);
+            roller.castShadow = true;
+            caster.add(roller);
+
+            // Axle pin
+            const pin = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.008, 0.008, 0.054, 12),
+                chromeSteelMat
+            );
+            pin.rotation.z = Math.PI / 2;
+            pin.position.set(0, -0.092, -0.02);
+            caster.add(pin);
+
+            wheelGroup.add(caster);
+        });
+
+        chargerGroup.add(wheelGroup);
+        partMeshes['wheel-assembly'] = wheelGroup;
+
+        // =========================================================================
+        // 5. FLOATING 3D ANNOTATIONS & INTERACTIVE PART SELECTION
+        // =========================================================================
+        const labelsLayer = document.getElementById('labels-layer');
+        const pillsContainer = document.getElementById('part-pills-container');
+        const infoCard = document.getElementById('info-card');
+        const infoCode = document.getElementById('info-code');
+        const infoTitle = document.getElementById('info-title');
+        const infoDesc = document.getElementById('info-desc');
+        const infoSpec = document.getElementById('info-spec');
+
+        let labelsVisible = true;
+        let autoRotateEnabled = false;
+        let activePartId = null;
+
+        // Smooth camera flight interpolation state
+        let isTransitioning = false;
+        const targetCamPos = new THREE.Vector3().copy(DEFAULT_CAM_POS);
+        const targetLookAt = new THREE.Vector3().copy(DEFAULT_TARGET);
+
+        function flyCameraTo(pos, lookAt) {
+            targetCamPos.copy(pos);
+            targetLookAt.copy(lookAt);
+            isTransitioning = true;
+        }
+
+        // Stop programmatic flight immediately if user manually grabs OrbitControls
+        controls.addEventListener('start', () => {
+            isTransitioning = false;
+        });
+
+        const pinElements = {};
+        const pillElements = {};
+
+        CHARGER_PARTS.forEach((part, idx) => {
+            // 1. Create Floating 3D Pin Element
+            const pin = document.createElement('div');
+            pin.className = `annotation-pin ${part.align === 'left' ? 'left-align' : ''}`;
+            pin.innerHTML = `
+                <div class="pin-dot"></div>
+                <div class="pin-badge">
+                    <span class="mono-tag">0${idx + 1}</span>
+                    <span>${part.shortName}</span>
+                </div>
+            `;
+            pin.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectPart(part.id);
+            });
+            labelsLayer.appendChild(pin);
+            pinElements[part.id] = pin;
+
+            // 2. Create Bottom Selector Pill Button
+            const pill = document.createElement('button');
+            pill.className = 'ctrl-btn shrink-0 px-2.5 py-1.5 rounded-xl border border-purple-500/20 bg-[#07070A]/70 text-[11px] font-medium text-slate-300 flex items-center gap-1.5';
+            pill.innerHTML = `<span class="mono-tag">0${idx + 1}</span><span>${part.shortName}</span>`;
+            pill.addEventListener('click', () => selectPart(part.id));
+            pillsContainer.appendChild(pill);
+            pillElements[part.id] = pill;
+        });
+
+        function selectPart(partId) {
+            const part = CHARGER_PARTS.find(p => p.id === partId);
+            if (!part) return;
+
+            activePartId = partId;
+
+            // Update active UI states
+            Object.keys(pinElements).forEach(id => {
+                pinElements[id].classList.toggle('active', id === partId);
+                pillElements[id].classList.toggle('active', id === partId);
+            });
+
+            // Populate & show Technical Inspection Card
+            infoCode.textContent = part.code;
+            infoTitle.textContent = part.name;
+            infoDesc.textContent = part.description;
+            infoSpec.textContent = part.spec;
+
+            infoCard.classList.remove('opacity-0', '-translate-x-4', 'pointer-events-none');
+            infoCard.classList.add('opacity-100', 'translate-x-0', 'pointer-events-auto');
+
+            // Smoothly focus camera on the selected part
+            flyCameraTo(part.camPos, part.camTarget);
+        }
+
+        function clearPartSelection() {
+            activePartId = null;
+            Object.keys(pinElements).forEach(id => {
+                pinElements[id].classList.remove('active');
+                pillElements[id].classList.remove('active');
+            });
+            infoCard.classList.add('opacity-0', '-translate-x-4', 'pointer-events-none');
+            infoCard.classList.remove('opacity-100', 'translate-x-0', 'pointer-events-auto');
+        }
+
+        document.getElementById('close-info-btn').addEventListener('click', clearPartSelection);
+
+        // =========================================================================
+        // 6. DIRECTIONAL CAMERA VIEWS (Left, Right, Up, Back, Front, Reset)
+        // =========================================================================
+        const CAMERA_PRESETS = {
+            reset: { pos: new THREE.Vector3(-2.35, 1.55, 2.55), target: new THREE.Vector3(0, 0.88, 0) },
+            front: { pos: new THREE.Vector3(0, 1.15, 3.25), target: new THREE.Vector3(0, 0.88, 0) },
+            back:  { pos: new THREE.Vector3(0, 1.25, -3.25), target: new THREE.Vector3(0, 0.88, 0) },
+            left:  { pos: new THREE.Vector3(-3.25, 1.15, 0), target: new THREE.Vector3(0, 0.88, 0) },
+            right: { pos: new THREE.Vector3(3.25, 1.15, 0), target: new THREE.Vector3(0, 0.88, 0) },
+            up:    { pos: new THREE.Vector3(0, 3.85, 0.65), target: new THREE.Vector3(0, 0.85, 0) }
+        };
+
+        document.querySelectorAll('[data-view]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const viewKey = btn.getAttribute('data-view');
+                const preset = CAMERA_PRESETS[viewKey];
+                if (preset) {
+                    clearPartSelection();
+                    flyCameraTo(preset.pos, preset.target);
+                }
+            });
+        });
+
+        // Keyboard Arrow & WASD Camera Orbit / Pan Support
+        window.addEventListener('keydown', (e) => {
+            const stepAngle = 0.08;
+            const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+            const spherical = new THREE.Spherical().setFromVector3(offset);
+
+            switch (e.key) {
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                    isTransitioning = false;
+                    spherical.theta -= stepAngle;
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                    isTransitioning = false;
+                    spherical.theta += stepAngle;
+                    break;
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                    isTransitioning = false;
+                    spherical.phi = Math.max(0.15, spherical.phi - stepAngle);
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                    isTransitioning = false;
+                    spherical.phi = Math.min(Math.PI * 0.49, spherical.phi + stepAngle);
+                    break;
+                case 'Escape':
+                    clearPartSelection();
+                    return;
+                default:
+                    return;
+            }
+            offset.setFromSpherical(spherical);
+            camera.position.copy(controls.target).add(offset);
+            controls.update();
+        });
+
+        // =========================================================================
+        // 7. TOP-RIGHT UI TOGGLES (Labels, Auto-Orbit, Reference Photo)
+        // =========================================================================
+        const toggleLabelsBtn = document.getElementById('toggle-labels-btn');
+        toggleLabelsBtn.addEventListener('click', () => {
+            labelsVisible = !labelsVisible;
+            toggleLabelsBtn.classList.toggle('active', labelsVisible);
+            Object.values(pinElements).forEach(pin => {
+                pin.classList.toggle('hidden-label', !labelsVisible);
+            });
+        });
+
+        const toggleRotateBtn = document.getElementById('toggle-rotate-btn');
+        toggleRotateBtn.addEventListener('click', () => {
+            autoRotateEnabled = !autoRotateEnabled;
+            controls.autoRotate = autoRotateEnabled;
+            controls.autoRotateSpeed = 1.4;
+            toggleRotateBtn.classList.toggle('active', autoRotateEnabled);
+        });
+
+        const refPhotoCard = document.getElementById('ref-photo-card');
+        const toggleRefBtn = document.getElementById('toggle-ref-btn');
+        const closeRefBtn = document.getElementById('close-ref-btn');
+        let refVisible = false;
+
+        function setRefCardVisible(visible) {
+            refVisible = visible;
+            toggleRefBtn.classList.toggle('active', refVisible);
+            if (refVisible) {
+                refPhotoCard.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+                refPhotoCard.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
+            } else {
+                refPhotoCard.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                refPhotoCard.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+            }
+        }
+
+        toggleRefBtn.addEventListener('click', () => setRefCardVisible(!refVisible));
+        closeRefBtn.addEventListener('click', () => setRefCardVisible(false));
+
+        // =========================================================================
+        // 8. 3D-TO-2D LABEL PROJECTION & RENDER LOOP
+        // =========================================================================
+        const tempVec = new THREE.Vector3();
+        const centerPoint = new THREE.Vector3(0, 0.85, 0);
+
+        function updateProjectedLabels() {
+            if (!labelsVisible) return;
+
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const camDistToCenter = camera.position.distanceTo(centerPoint);
+
+            CHARGER_PARTS.forEach(part => {
+                const pin = pinElements[part.id];
+                tempVec.copy(part.anchor);
+
+                // Check if pin is behind the charger body relative to camera
+                const distToAnchor = camera.position.distanceTo(tempVec);
+                const isBehind = distToAnchor > camDistToCenter + 0.32 && activePartId !== part.id;
+                pin.classList.toggle('occluded', isBehind);
+
+                // Project 3D world coordinates to 2D normalized device coordinates
+                tempVec.project(camera);
+
+                if (tempVec.z > 1) {
+                    pin.style.display = 'none';
+                } else {
+                    pin.style.display = 'block';
+                    const x = (tempVec.x * 0.5 + 0.5) * width;
+                    const y = (-(tempVec.y * 0.5) + 0.5) * height;
+                    pin.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+                }
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Smooth camera flight interpolation
+            if (isTransitioning) {
+                camera.position.lerp(targetCamPos, 0.085);
+                controls.target.lerp(targetLookAt, 0.085);
+                if (camera.position.distanceTo(targetCamPos) < 0.015 && controls.target.distanceTo(targetLookAt) < 0.015) {
+                    isTransitioning = false;
+                }
+            }
+
+            controls.update();
+            updateProjectedLabels();
+            renderer.render(scene, camera);
+        }
+
+        // Handle Window Resizing Responsively
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            updateProjectedLabels();
+        });
+
+        // Start animation loop on window load
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>

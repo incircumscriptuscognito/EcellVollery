@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07070a">
+<title>Vollery | Team Vollery — IIT Bombay E-Cell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--surface:#0d0d12;--surface2:#12121a;--purple:#8b5cf6;--purple2:#a855f7;--glow:rgba(168,85,247,.32);--text:#f8fafc;--muted:#9ca3af;--line:rgba(168,85,247,.2);--green:#4ade80;--amber:#fbbf24;--red:#fb7185;--mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans)}body{background:radial-gradient(ellipse at 75% 18%,rgba(91,33,182,.15),transparent 34%),radial-gradient(ellipse at 15% 85%,rgba(126,34,206,.09),transparent 34%),var(--bg)}
+button{font:inherit;color:inherit}.mono{font-family:var(--mono)}.muted{color:var(--muted)}.purple{color:var(--purple2)}.green{color:var(--green)}
+#deck{position:relative;width:100%;height:100%;isolation:isolate}.slide{display:none;position:absolute;inset:0;padding:clamp(28px,4.2vw,64px) clamp(28px,5.2vw,82px) 88px;overflow:hidden;animation:rise .42s ease both}.slide.active{display:flex;flex-direction:column}.slide:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(139,92,246,.045),transparent 42%),radial-gradient(circle at 90% 100%,rgba(168,85,247,.08),transparent 30%)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.topbar{position:absolute;left:clamp(28px,5.2vw,82px);right:clamp(28px,5.2vw,82px);top:18px;display:flex;align-items:center;justify-content:space-between;z-index:20;pointer-events:none}.brand{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#e9ddff}.brand-mark{width:9px;height:9px;background:var(--purple2);border-radius:3px;transform:rotate(45deg);box-shadow:0 0 16px var(--purple2)}.top-meta{font:10px var(--mono);color:#85818e;letter-spacing:.1em}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--purple2);font:600 10px var(--mono);letter-spacing:.19em;text-transform:uppercase;margin-bottom:12px}.kicker:before{content:"";height:1px;width:26px;background:var(--purple2);box-shadow:0 0 10px var(--purple2)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(40px,6.2vw,88px);letter-spacing:-.065em;line-height:.96;font-weight:700;margin-bottom:18px}h2{font-size:clamp(29px,3.3vw,48px);letter-spacing:-.05em;line-height:1.02;font-weight:650;margin-bottom:12px}h3{font-size:17px;letter-spacing:-.025em;margin-bottom:9px}.lede{font-size:clamp(15px,1.45vw,20px);line-height:1.6;color:#c3c0cb;max-width:780px}.small{font-size:12px;line-height:1.55;color:var(--muted)}.eyebrow{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9b93a8}.accent{color:var(--purple2)}
+.grid{display:grid;gap:14px}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:linear-gradient(145deg,rgba(17,17,25,.92),rgba(10,10,15,.86));border:1px solid var(--line);border-radius:18px;padding:19px 20px;box-shadow:0 14px 38px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.025);min-width:0}.card.subtle{background:rgba(13,13,18,.55);box-shadow:none}.card p:last-child{margin-bottom:0}.card .eyebrow{margin-bottom:9px}.number{font:500 30px var(--mono);letter-spacing:-.06em;color:#fff}.stat-label{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.35}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;border:1px solid rgba(168,85,247,.25);background:rgba(139,92,246,.1);font:10px var(--mono);color:#d8c6ff;letter-spacing:.04em}.tag-dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 9px var(--green)}
+.split{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;min-height:0;flex:1}.split-wide{grid-template-columns:.9fr 1.1fr}.stack{display:flex;flex-direction:column;gap:12px}.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.list li{display:flex;gap:10px;color:#d1ced8;font-size:13px;line-height:1.5}.bullet{flex:0 0 19px;height:19px;border-radius:6px;display:grid;place-items:center;background:rgba(168,85,247,.13);color:#c4a5fd;font:11px var(--mono);margin-top:1px}.rule{height:1px;background:linear-gradient(90deg,var(--purple2),transparent);opacity:.45;margin:14px 0}.footnote{font-size:9px;line-height:1.5;color:#77717f}.footnote a{color:#bda5f9;text-decoration:none}.footnote a:hover{text-decoration:underline}
+.hero{justify-content:center}.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;flex:1}.hero h1{font-size:clamp(68px,11vw,150px);margin-bottom:14px}.hero h1 span{display:block;color:var(--purple2);text-shadow:0 0 44px rgba(168,85,247,.28)}.hero-sub{font-size:clamp(17px,1.75vw,25px);line-height:1.35;color:#ddd8e5;max-width:680px}.hero-visual{position:relative;min-height:400px;display:grid;place-items:center}.orb{position:absolute;width:min(38vw,460px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(168,85,247,.23);box-shadow:0 0 70px rgba(139,92,246,.11),inset 0 0 60px rgba(139,92,246,.08)}.orb:before,.orb:after{content:"";position:absolute;inset:10%;border:1px dashed rgba(168,85,247,.23);border-radius:50%;transform:rotateX(67deg) rotateZ(-24deg)}.orb:after{inset:22%;transform:rotateX(67deg) rotateZ(38deg)}.hero-device{position:relative;width:230px;height:320px;filter:drop-shadow(0 30px 42px rgba(0,0,0,.7));transform:perspective(900px) rotateY(-22deg) rotateX(4deg)}.device-body{position:absolute;left:39px;top:57px;width:151px;height:221px;border-radius:13px 13px 18px 18px;background:linear-gradient(110deg,#3e434a 0%,#737982 24%,#4a5057 70%,#25282e 100%);border:1px solid #959ba4;box-shadow:inset 10px 0 16px rgba(255,255,255,.08),inset -12px 0 15px rgba(0,0,0,.35)}.device-top{position:absolute;left:52px;top:30px;width:126px;height:45px;background:linear-gradient(110deg,#666d76,#30343b);border:1px solid #8a929b;border-radius:8px 8px 3px 3px;transform:skewY(-4deg)}.device-screen{position:absolute;left:76px;top:45px;width:82px;height:38px;background:#d9e2e8;border:4px solid #252a32;border-radius:3px;box-shadow:0 0 12px rgba(255,255,255,.16);font:6px var(--mono);color:#182331;padding:5px}.device-screen b{display:block;font-size:7px;margin-bottom:3px}.device-rfid{position:absolute;left:82px;top:111px;width:70px;height:84px;border:3px solid #4ade80;border-radius:11px;background:linear-gradient(130deg,#1a1b22,#07080a);box-shadow:0 0 20px rgba(74,222,128,.26)}.device-rfid:after{content:")))";position:absolute;inset:25px 0 auto;text-align:center;font:18px var(--mono);color:#eef2f5;transform:rotate(90deg)}.device-vent{position:absolute;right:22px;top:139px;width:8px;height:76px;background:repeating-linear-gradient(180deg,#17191d 0 4px,#888f98 4px 5px);border-radius:2px}.device-wheel{position:absolute;top:265px;width:39px;height:39px;border-radius:50%;background:radial-gradient(circle,#717985 0 27%,#20242a 29% 52%,#08090b 55% 100%);border:2px solid #555d67}.device-wheel.left{left:35px}.device-wheel.right{right:24px}.device-cable{position:absolute;left:13px;top:153px;width:83px;height:99px;border:8px solid #101216;border-left-color:transparent;border-bottom-color:#101216;border-radius:50%;transform:rotate(30deg);filter:drop-shadow(0 0 3px #000)}.device-gun{position:absolute;left:5px;top:198px;width:23px;height:72px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#101215,#3b4149,#111317);transform:rotate(18deg);border:1px solid #555}.device-handle{position:absolute;left:82px;top:8px;width:115px;height:47px;border:7px solid #333940;border-bottom:0;border-radius:19px 19px 0 0;transform:perspective(100px) rotateX(-10deg)}.visual-caption{position:absolute;bottom:5px;right:0;font:10px var(--mono);letter-spacing:.13em;color:#827a8d}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.slide>.slide-foot{display:none}.slide-foot{position:absolute;bottom:23px;left:clamp(28px,5.2vw,82px);right:clamp(28px,5.2vw,82px);display:flex;align-items:center;justify-content:space-between;z-index:20}.foot-left{font:9px var(--mono);letter-spacing:.13em;color:#706b79}.foot-right{display:flex;align-items:center;gap:12px}.key-hint{font:9px var(--mono);color:#736d7b}
+.nav-rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:5px}.nav-dot{border:0;background:transparent;width:23px;height:16px;display:grid;place-items:center;cursor:pointer;padding:0;color:#625b6c;font:8px var(--mono);transition:.2s}.nav-dot:before{content:"";height:3px;width:6px;border-radius:4px;background:#554d60;transition:.2s}.nav-dot.active{color:#d8c6ff}.nav-dot.active:before{width:19px;background:var(--purple2);box-shadow:0 0 9px var(--purple2)}.controls{display:flex;align-items:center;gap:7px}.ctrl{border:1px solid rgba(168,85,247,.25);background:rgba(15,15,22,.85);border-radius:10px;padding:8px 10px;font:10px var(--mono);color:#c5bdce;cursor:pointer;transition:.18s}.ctrl:hover{border-color:var(--purple2);background:rgba(139,92,246,.15);color:#fff}.ctrl:disabled{opacity:.3;cursor:default}.progress{height:2px;background:rgba(255,255,255,.07);position:absolute;bottom:0;left:0;right:0;z-index:30}.progress span{display:block;height:100%;width:6.66%;background:linear-gradient(90deg,var(--purple),var(--purple2));box-shadow:0 0 14px var(--purple2);transition:width .35s ease}
+.problem-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;flex:1;min-height:0}.problem-main{display:flex;flex-direction:column;justify-content:center}.problem-statement{font-size:clamp(26px,3vw,42px);line-height:1.18;letter-spacing:-.04em;max-width:700px}.problem-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.problem-tile{padding:17px 18px;min-height:135px}.problem-tile .num{font:11px var(--mono);color:var(--purple2);margin-bottom:17px}.problem-tile p{font-size:12px;color:#c1bdc8;line-height:1.5;margin-bottom:0}.solution-path{display:flex;align-items:center;gap:9px;margin-top:24px;flex-wrap:wrap}.solution-node{border:1px solid rgba(168,85,247,.3);background:rgba(139,92,246,.09);border-radius:12px;padding:12px 14px;font-size:12px;color:#e6dcf5}.solution-arrow{color:var(--purple2);font:16px var(--mono)}
+.product-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:18px;flex:1;min-height:0}.product-features{display:flex;flex-direction:column;gap:9px;min-height:0}.feature-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1px solid rgba(168,85,247,.16);border-radius:12px;background:rgba(16,16,22,.68)}.feature-icon{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;border-radius:8px;background:rgba(168,85,247,.14);color:#c4a5fd;font:11px var(--mono)}.feature-row strong{display:block;font-size:11px;margin-bottom:3px}.feature-row span{display:block;font-size:10px;color:var(--muted);line-height:1.4}.model-shell{position:relative;border:1px solid rgba(168,85,247,.35);border-radius:18px;overflow:hidden;background:#07070a;min-height:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}.model-shell iframe{display:block;border:0;width:100%;height:100%;min-height:380px;background:#07070a}.model-label{position:absolute;left:12px;bottom:10px;z-index:2;padding:6px 9px;border:1px solid rgba(168,85,247,.3);border-radius:8px;background:rgba(7,7,10,.8);font:9px var(--mono);color:#cbb4ff;pointer-events:none}
+.step-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}.step{padding:16px 15px;min-height:156px;position:relative}.step-num{font:11px var(--mono);color:var(--purple2);margin-bottom:18px}.step p{font-size:11px;line-height:1.5;color:#bcb7c5;margin-bottom:0}.step h3{font-size:13px}.flow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:18px;padding:15px;border-radius:14px;background:rgba(139,92,246,.065);border:1px solid rgba(168,85,247,.16)}.flowbox{flex:1;text-align:center;padding:8px 5px;font-size:10px;color:#d7d0e1}.flowbox b{display:block;font:10px var(--mono);color:#c4a5fd;margin-bottom:4px}.flowarr{color:var(--purple2);font:16px var(--mono)}
+.market-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.market-stat{padding:19px}.market-stat .number{font-size:clamp(27px,3vw,42px)}.market-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.segment{padding:17px 18px}.segment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.segment-chip{font-size:11px;color:#d2cdda;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055)}
+.table-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(12,12,17,.7)}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b9a2ed;background:rgba(139,92,246,.1);padding:12px 13px}td{padding:12px 13px;color:#c9c4d0;border-top:1px solid rgba(168,85,247,.12);vertical-align:top;line-height:1.45}td:first-child{color:#f3eff8;font-weight:600;white-space:nowrap}.table-strong{color:#fff}.table-note{font-size:9px;color:#8b8494;margin-top:9px;line-height:1.45}.usp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;flex:1}.usp-card{padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:175px}.usp-card .big{font:22px var(--mono);color:#c4a5fd;margin-bottom:17px}.usp-card p{font-size:12px;color:#bdb8c5;line-height:1.5;margin-bottom:0}.revenue-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1}.revenue-card{min-height:142px;position:relative}.revenue-card .eyebrow{color:#bb9df8}.revenue-card p{font-size:11px;line-height:1.5;color:#beb9c5}.revenue-card .revenue-label{font:12px var(--mono);color:#fff;margin-bottom:9px}.rev-tag{position:absolute;right:14px;top:14px;font:9px var(--mono);color:#8b8397}
+.cost-layout{display:grid;grid-template-columns:1.22fr .78fr;gap:18px;flex:1;min-height:0}.cost-rows{display:flex;flex-direction:column;gap:8px}.cost-row{display:grid;grid-template-columns:1fr 78px;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(168,85,247,.15);border-radius:10px;background:rgba(14,14,20,.7);font-size:11px;color:#d4cfdb}.cost-row b{font:11px var(--mono);color:#f8fafc;text-align:right}.cost-total{padding:15px;border:1px solid rgba(168,85,247,.42);background:rgba(139,92,246,.12);border-radius:13px;display:flex;justify-content:space-between;align-items:center;margin-top:5px}.cost-total b{font:20px var(--mono);color:#fff}.unit-econ{display:flex;flex-direction:column;justify-content:space-between}.econ-stat{padding:14px 15px;border-bottom:1px solid rgba(168,85,247,.14)}.econ-stat:last-child{border-bottom:0}.econ-stat .number{font-size:27px}.econ-stat .stat-label{margin-top:3px}
+.channel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}.channel{padding:18px;display:flex;flex-direction:column;justify-content:space-between}.channel .num{font:11px var(--mono);color:var(--purple2)}.channel p{font-size:11px;color:#bdb8c5;line-height:1.5}.channel h3{font-size:14px}.finance-table td,.finance-table th{text-align:right}.finance-table td:first-child,.finance-table th:first-child{text-align:left}.finance-table td{padding:11px 13px}.finance-table tr:last-child td{color:#fff;font-weight:600}.metric-band{display:flex;gap:12px;margin-top:13px}.metric-band .card{flex:1;padding:13px 15px}.metric-band .number{font-size:21px}.bar-chart{display:flex;flex-direction:column;gap:12px;margin-top:14px}.barline{display:grid;grid-template-columns:62px 1fr 60px;align-items:center;gap:10px;font:10px var(--mono);color:#bfb8ca}.bartrack{height:9px;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden}.barfill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6d28d9,#c084fc);box-shadow:0 0 12px rgba(168,85,247,.28)}
+.roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;margin-top:25px}.roadmap:before{content:"";position:absolute;top:20px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,#6d28d9,#c084fc);opacity:.55}.phase{padding-top:39px;position:relative}.phase:before{content:"";position:absolute;top:12px;left:16px;width:16px;height:16px;border-radius:50%;background:#160f22;border:2px solid var(--purple2);box-shadow:0 0 16px rgba(168,85,247,.45)}.phase .time{font:10px var(--mono);color:#c4a5fd;margin-bottom:10px}.phase h3{font-size:13px}.phase p{font-size:10px;line-height:1.5;color:#b8b2c1}.funding-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;flex:1;align-items:center}.funding-total{font:clamp(44px,6vw,78px) var(--mono);letter-spacing:-.08em;color:#fff;text-shadow:0 0 32px rgba(168,85,247,.16)}.funding-bars{display:flex;flex-direction:column;gap:12px}.funding-row{display:grid;grid-template-columns:145px 1fr 50px;gap:10px;align-items:center;font-size:11px;color:#d0cad8}.funding-track{height:9px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.funding-track span{height:100%;display:block;background:linear-gradient(90deg,#6d28d9,#c084fc)}.close-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;flex:1}.ask-panel{padding:26px;border-radius:22px;border:1px solid rgba(168,85,247,.38);background:linear-gradient(145deg,rgba(48,22,76,.48),rgba(12,12,18,.9));box-shadow:0 20px 60px rgba(0,0,0,.3)}.ask-panel .amount{font:clamp(36px,4.6vw,62px) var(--mono);color:#fff;letter-spacing:-.06em}.ask-panel p{font-size:12px;color:#c7c1d0;line-height:1.55}.close-points{display:flex;flex-direction:column;gap:11px;margin-top:20px}.close-point{display:flex;gap:10px;align-items:center;font-size:12px;color:#ded9e5}.check{width:21px;height:21px;display:grid;place-items:center;border-radius:7px;background:rgba(74,222,128,.1);color:var(--green);font:11px var(--mono)}
+
+@media(max-width:900px){.slide{padding-left:28px;padding-right:42px}.hero-inner,.split,.split-wide,.problem-grid,.product-layout,.cost-layout,.funding-layout,.close-layout{grid-template-columns:1fr}.hero-visual{display:none}.product-layout{grid-template-columns:.8fr 1.2fr}.step-grid{grid-template-columns:repeat(3,1fr)}.market-bottom{grid-template-columns:1fr}.nav-rail{right:7px}.usp-grid{grid-template-columns:repeat(2,1fr)}.topbar{left:28px;right:35px}.slide-foot{left:28px;right:35px}}
+@media(max-width:640px){.slide{padding:54px 20px 76px;overflow-y:auto}.slide.active{display:flex}.topbar{left:20px;right:20px;top:14px}.top-meta{display:none}.slide-foot{left:20px;right:20px;bottom:15px}.nav-rail{display:none}.cols-2,.cols-3,.cols-4,.market-stats,.problem-tiles,.usp-grid,.revenue-grid,.channel-grid,.step-grid{grid-template-columns:1fr 1fr}.hero-inner{display:block}.hero h1{font-size:70px}.hero-visual{display:none}.product-layout{grid-template-columns:1fr}.model-shell{min-height:330px}.model-shell iframe{min-height:330px}.step-grid{grid-template-columns:1fr 1fr}.flow{flex-wrap:wrap}.flowbox{min-width:28%}.cost-layout{grid-template-columns:1fr}.funding-layout{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr 1fr;gap:6px}.roadmap:before{display:none}.phase{padding-top:12px;padding-left:26px}.phase:before{top:11px;left:0;width:12px;height:12px}.table-wrap{overflow-x:auto}table{min-width:580px}.funding-row{grid-template-columns:110px 1fr 42px}.metric-band{flex-wrap:wrap}.metric-band .card{min-width:40%}.problem-statement{font-size:27px}.split{gap:16px}.foot-left{font-size:8px}.key-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Vollery deck refinements */
+.center-stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:0}
+.how-center{padding:6px 0 2px}.how-center .step-grid{margin-top:12px}.how-center .step{min-height:150px}.operating-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.operating-checks>div{padding:12px 14px;border:1px solid rgba(168,85,247,.18);border-radius:11px;background:rgba(15,15,22,.58)}.operating-checks b{display:block;font:10px var(--mono);color:#c4a5fd;letter-spacing:.06em;margin-bottom:5px}.operating-checks span{display:block;font-size:10px;line-height:1.45;color:#bdb7c7}
+.market-center{gap:14px}.market-center .market-bottom{margin-top:0}.market-center .market-stat{min-height:112px}.market-center .segment{min-height:175px}
+.competitor-center{gap:12px}.competitor-center .table-wrap{margin-top:0!important}.competitor-center td{padding-top:11px;padding-bottom:11px}.comparison-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.comparison-strip>div{padding:11px 12px;border:1px solid rgba(168,85,247,.16);border-radius:10px;background:rgba(15,15,22,.56)}.comparison-strip b{display:block;font:10px var(--mono);color:#c4a5fd;margin-bottom:5px}.comparison-strip span{display:block;color:#bdb7c7;font-size:10px;line-height:1.4}
+.stage-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:15px;flex:1;min-height:0;align-items:stretch}.stage-main{padding:22px 23px}.stage-main h3{font-size:21px;margin:5px 0 7px}.stage-main>p{max-width:680px}.stage-sequence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.stage-step{display:flex;gap:11px;padding:12px;border:1px solid rgba(168,85,247,.16);border-radius:12px;background:rgba(255,255,255,.025)}.stage-step>span{flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:rgba(168,85,247,.15);display:grid;place-items:center;color:#d8c6ff;font:11px var(--mono)}.stage-step b{font-size:12px;color:#f2edf8}.stage-step p{font-size:10.5px;line-height:1.45;color:#bdb7c7;margin:5px 0 0}.stage-side{display:flex;flex-direction:column;gap:12px}.stage-benefit{flex:1}.stage-benefit h3{font-size:17px;line-height:1.2}.stage-benefit .list{margin-top:12px}.scope-callout{padding:13px 15px;border:1px solid rgba(251,191,36,.26);border-radius:12px;background:rgba(120,78,12,.12)}.scope-callout b{display:block;font:10px var(--mono);letter-spacing:.08em;color:#fbbf24;margin-bottom:6px}.scope-callout p{font-size:10px;line-height:1.5;color:#d2c9ba;margin:0}.stage-kpis{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:12px;padding:11px 14px;border:1px solid rgba(168,85,247,.16);border-radius:12px;background:rgba(139,92,246,.055)}.stage-kpis span{font:9px var(--mono);letter-spacing:.07em;color:#9d94a9}.stage-kpis b{font-size:10px;color:#ded7e9;font-weight:500}
+.consumer-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:9px;align-items:stretch;margin-top:7px}.consumer-step{padding:17px 16px;border:1px solid rgba(168,85,247,.2);border-radius:14px;background:linear-gradient(145deg,rgba(17,17,25,.94),rgba(10,10,15,.85));min-height:185px}.consumer-index{font:10px var(--mono);color:#c4a5fd;margin-bottom:15px}.consumer-step h3{font-size:14px;line-height:1.25}.consumer-step p{font-size:10.5px;line-height:1.5;color:#bdb7c7;margin:0}.consumer-arrow{display:grid;place-items:center;color:#a855f7;font:20px var(--mono)}.consumer-bottom{display:grid;grid-template-columns:.9fr 1.1fr;gap:13px;margin-top:13px}.consumer-bottom .card{padding:16px 18px}.consumer-bottom h3{font-size:15px;margin-bottom:6px}.consumer-gate{padding:15px 17px;border:1px solid rgba(168,85,247,.2);border-radius:14px;background:rgba(139,92,246,.07)}.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gate-grid span{padding:8px 9px;border-radius:8px;background:rgba(255,255,255,.04);font-size:10px;line-height:1.4;color:#d2cdda}.consumer-note{margin-top:11px}.consumer-note p{font-size:10px}
+@media(max-width:900px){.stage-layout{grid-template-columns:1fr}.stage-side{display:grid;grid-template-columns:1fr 1fr}.stage-kpis{flex-wrap:wrap}.consumer-flow{grid-template-columns:1fr 1fr}.consumer-arrow{display:none}.consumer-step{min-height:140px}.comparison-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.operating-checks{grid-template-columns:1fr}.stage-layout{display:block}.stage-side{display:flex;margin-top:12px}.stage-sequence{grid-template-columns:1fr}.stage-kpis{justify-content:flex-start}.consumer-flow{grid-template-columns:1fr}.consumer-step{min-height:auto}.consumer-bottom{grid-template-columns:1fr}.gate-grid{grid-template-columns:1fr}.market-center .market-stats{grid-template-columns:1fr}.market-center .market-bottom{grid-template-columns:1fr}.competitor-center{justify-content:flex-start}.comparison-strip{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div id="deck" aria-label="Vollery pitch deck">
+  <div class="topbar"><div class="brand"><span class="brand-mark"></span> TEAM VOLLERY <span style="color:#736b80;font-weight:400"></span></div><div class="top-meta">IIT BOMBAY E-CELL</div></div>
+
+  <section class="slide hero active" data-title="Company Introduction">
+    <div class="hero-inner">
+      <div>
+        <div class="kicker">01 / COMPANY INTRODUCTION</div>
+        <h1>VOLLERY</h1>
+        <p class="hero-sub">DC fast charging that moves with the operation.</p>
+        <p class="lede" style="max-width:650px;margin-top:16px">A relocatable, 3-phase powered DC charging unit designed for fleet yards, service bays and sites where charging access needs to be flexible.</p>
+        <div class="pill-row"><span class="tag"><span class="tag-dot"></span> MOBILE DC CHARGING</span><span class="tag">30–40 kW DESIGN TARGET*</span><span class="tag">CCS2 DC</span></div>
+        <div style="margin-top:34px;font:10px var(--mono);letter-spacing:.12em;color:#77717f">TEAM VOLLERY · IIT BOMBAY E-CELL</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><div class="orb"></div><div class="hero-device"><div class="device-handle"></div><div class="device-top"></div><div class="device-screen"><b>DC FAST CHARGER</b>750 V · 120 A<br>READY / ONLINE</div><div class="device-body"></div><div class="device-rfid"></div><div class="device-vent"></div><div class="device-cable"></div><div class="device-gun"></div><div class="device-wheel left"></div><div class="device-wheel right"></div></div><div class="visual-caption">RELOCATABLE DC CHARGING / VOLLERY</div></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">*PROVISIONAL OUTPUT TARGET · SUBJECT TO ENGINEERING VALIDATION</div><div class="foot-right"><span class="key-hint">PRESS → TO BEGIN</span></div></div>
+  </section>
+
+  <section class="slide" data-title="The Problem">
+    <div class="kicker">02 / THE PROBLEM</div><h2>Charging infrastructure is fixed.<br><span class="accent">Operations are not.</span></h2>
+    <div class="problem-grid">
+      <div class="problem-main"><p class="problem-statement">When the vehicle moves between bays, depots or work zones, the charging point often stays exactly where it was installed.</p><div class="rule"></div><p class="lede" style="font-size:15px">For multi-bay and distributed operations, this can create idle time, under-used equipment and avoidable site-planning friction.</p></div>
+      <div class="problem-tiles">
+        <div class="card problem-tile"><div class="num">01 / FIXED LOCATION</div><h3>One charger. One bay.</h3><p>Fixed installations may not follow vehicles as they move across a large site.</p></div>
+        <div class="card problem-tile"><div class="num">02 / UTILISATION</div><h3>Uneven demand.</h3><p>Peak charging demand can shift between vehicles, teams and operating windows.</p></div>
+        <div class="card problem-tile"><div class="num">03 / DEPLOYMENT</div><h3>Site work adds friction.</h3><p>Permanent installations can require electrical, civil and layout planning.</p></div>
+        <div class="card problem-tile"><div class="num">04 / DOWNTIME</div><h3>Failure blocks access.</h3><p>A faulty fixed point can leave a particular charging position unavailable.</p></div>
+      </div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">CUSTOMER PROBLEM HYPOTHESES · TO BE VALIDATED IN PILOTS</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Our Solution">
+    <div class="kicker">03 / OUR SOLUTION</div><h2>Bring the charger<br><span class="accent">to the vehicle.</span></h2>
+    <div class="split">
+      <div><p class="lede">Vollery is a wheeled DC charger designed to be repositioned around a facility and connected to a suitable 3-phase AC supply.</p><ul class="list" style="margin-top:24px"><li><span class="bullet">✓</span><span><b>Relocatable on-site:</b> wheel the unit between compatible charging positions.</span></li><li><span class="bullet">✓</span><span><b>DC output:</b> CCS2 connector design for compatible EVs.</span></li><li><span class="bullet">✓</span><span><b>Simple access:</b> RFID/NFC authentication and an on-unit status display.</span></li><li><span class="bullet">✓</span><span><b>Operational visibility:</b> display voltage, current, state of charge and session diagnostics.</span></li></ul></div>
+      <div class="card" style="padding:23px"><div class="eyebrow">THE Vollery DEPLOYMENT LOGIC</div><div class="solution-path"><div class="solution-node">3-phase<br>AC supply</div><span class="solution-arrow">→</span><div class="solution-node">Mobile<br>DC unit</div><span class="solution-arrow">→</span><div class="solution-node">EV at<br>work bay</div></div><div class="rule"></div><div class="grid cols-2"><div><div class="eyebrow">DESIGN TARGET</div><div class="number">30–40 kW*</div><div class="stat-label">Indicative DC output range</div></div><div><div class="eyebrow">OUTPUT CONNECTOR</div><div class="number">CCS2</div><div class="stat-label">Up to 150 A connector target in source model</div></div></div><div class="rule"></div><p class="small"><b class="purple">Power requirement:</b> the shown design uses a suitable 3-phase mains supply and is relocatable within a site. Initial roadside-assistance deployments therefore fit partner depots, workshops and service hubs. On-road rescue charging would require a separate onboard power solution.</p></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">POSITIONING: MOBILE WITHIN A FACILITY · NOT OFF-GRID</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Product Overview">
+    <div class="kicker">04 / PRODUCT OVERVIEW</div><h2>Designed around the operator.</h2>
+    <div class="product-layout">
+      <div class="product-features">
+        <p class="small" style="margin-bottom:2px">Interactive product model · drag to rotate and select a labelled module to inspect.</p>
+        <div class="feature-row"><div class="feature-icon">01</div><div><strong>7″ anti-glare HMI</strong><span>Voltage, current, SOC and session diagnostics.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">02</div><div><strong>RFID / NFC reader</strong><span>Contactless authentication with illuminated status bezel.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">03</div><div><strong>CCS2 DC connector</strong><span>Up to 150 A connector target in the supplied design model.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">04</div><div><strong>Thermal management</strong><span>Forced-air ventilation design for internal power modules.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">05</div><div><strong>Mobility hardware</strong><span>Rear wheels, front swivel casters and a push handle.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">06</div><div><strong>3-phase AC input</strong><span>380–480 V AC, 3P+N+PE input target; site compatibility must be checked.</span></div></div>
+        <div class="footnote">Design specifications shown from the supplied 3D model. They are not certification or verified performance claims.</div>
+      </div>
+      <div class="model-shell"><iframe src="charger-model.html" title="Interactive Vollery 3D charger model" loading="eager" allow="fullscreen"></iframe><div class="model-label">LIVE 3D MODEL · INTERACTIVE</div></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">PRODUCT MODEL · INTERACTIVE 3D VIEW</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="How It Works">
+    <div class="kicker">05 / HOW IT WORKS</div><h2>Five steps. One flexible charging point.</h2>
+    <div class="center-stage how-center">
+    <div class="step-grid">
+      <div class="card step"><div class="step-num">STEP / 01</div><h3>Position</h3><p>Position the unit beside a compatible EV in a designated, approved charging bay.</p></div>
+      <div class="card step"><div class="step-num">STEP / 02</div><h3>Connect AC</h3><p>Connect the industrial input to a site supply checked for voltage, current capacity and earthing.</p></div>
+      <div class="card step"><div class="step-num">STEP / 03</div><h3>Authenticate</h3><p>Connect the CCS2 nozzle, then authorise the session using an RFID/NFC credential.</p></div>
+      <div class="card step"><div class="step-num">STEP / 04</div><h3>Charge</h3><p>The power stage regulates DC output while the HMI displays live session information.</p></div>
+      <div class="card step"><div class="step-num">STEP / 05</div><h3>Release & move</h3><p>End the session, follow the safe isolation sequence, stow the cable and move the unit.</p></div>
+    </div>
+    <div class="eyebrow" style="margin-top:21px">ENERGY PATH</div>
+    <div class="flow"><div class="flowbox"><b>INPUT</b>380–480 V AC<br>3-phase*</div><span class="flowarr">→</span><div class="flowbox"><b>CONVERSION</b>AC/DC power<br>electronics</div><span class="flowarr">→</span><div class="flowbox"><b>CONTROL</b>Protection +<br>charge control</div><span class="flowarr">→</span><div class="flowbox"><b>OUTPUT</b>Regulated DC<br>via CCS2</div><span class="flowarr">→</span><div class="flowbox"><b>VEHICLE</b>Compatible<br>EV battery</div></div>
+    <p class="footnote" style="margin-top:12px">*Input range and 30–40 kW output are design targets from the supplied model. Electrical design, communications and safety protections require engineering validation and testing before operation.</p>
+    <div class="operating-checks"><div><b>BEFORE CONNECTION</b><span>Verify site supply, earthing and electrical capacity.</span></div><div><b>BEFORE CHARGING</b><span>Confirm vehicle compatibility and connector condition.</span></div><div><b>AFTER CHARGING</b><span>End the session, isolate safely and stow the cable.</span></div></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">OPERATING FLOW · ENGINEERING VALIDATION REQUIRED</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Market Opportunity">
+    <div class="kicker">06 / MARKET OPPORTUNITY</div><h2>A growing EV base.<br><span class="accent">A focused B2B wedge.</span></h2>
+    <div class="center-stage market-center">
+    <div class="market-stats">
+      <div class="card market-stat"><div class="eyebrow">INDIA EV SALES · CY2025</div><div class="number">2.3M</div><div class="stat-label">EVs sold in 2025, according to PIB</div></div>
+      <div class="card market-stat"><div class="eyebrow">PUBLIC CHARGING SITES</div><div class="number">52,718</div><div class="stat-label">Public charging stations as of July 2026</div></div>
+      <div class="card market-stat"><div class="eyebrow">FAST-CHARGER SITES</div><div class="number">16,561</div><div class="stat-label">Stations equipped with fast EV chargers for cars</div></div>
+    </div>
+    <div class="market-bottom">
+      <div class="card segment"><div class="eyebrow">INITIAL BUYER WEDGE</div><h3>Roadside-assistance partners</h3><div class="segment-grid"><div class="segment-chip">Roadside-assistance companies</div><div class="segment-chip">EV service hubs & workshops</div><div class="segment-chip">Partner depots</div><div class="segment-chip">Dealer / service networks</div></div><p class="small" style="margin-top:11px">Start with operators that can provide a compatible 3-phase supply at their operating sites.</p></div>
+      <div class="card segment"><div class="eyebrow">WHY NOW</div><h3>EV infrastructure is scaling.</h3><ul class="list"><li><span class="bullet">↗</span><span>A larger EV base increases the need for dependable charging access and support.</span></li><li><span class="bullet">₹</span><span>PM E-DRIVE includes a ₹2,000 crore allocation for public charging infrastructure.</span></li><li><span class="bullet">◎</span><span>India's 2024 charging guidelines cover private, semi-restricted and public settings.</span></li></ul></div>
+    </div>
+    <div class="footnote" style="margin-top:10px">Sources: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2294688&lang=1&reg=48" target="_blank" rel="noreferrer">PIB — India EV Scorecard (2025 sales)</a> · <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287125&lang=1&reg=48" target="_blank" rel="noreferrer">PIB — public charging stations (21 Jul 2026)</a> · <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2199445&lang=1&reg=3" target="_blank" rel="noreferrer">PIB — PM E-DRIVE charging allocation</a>. Market context only; no TAM/SAM/SOM estimate is claimed here. The initial addressable segment is narrower: partner businesses with compatible vehicles and 3-phase sites.</div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">INDIA MARKET CONTEXT · INITIAL WEDGE = ROADSIDE-ASSISTANCE PARTNERS</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Competitor Analysis">
+    <div class="kicker">07 / COMPETITOR ANALYSIS</div><h2>Compete on deployment flexibility.</h2>
+    <div class="center-stage competitor-center">
+    <div class="table-wrap" style="margin-top:14px">
+      <table><thead><tr><th>Player / alternative</th><th>Published positioning</th><th>Strength</th><th>Vollery opening</th></tr></thead><tbody>
+        <tr><td>Delta Electronics</td><td>DC charger portfolio from 15 kW to 240 kW, across commercial and public use cases.</td><td>Broad power range and established power-electronics expertise.</td><td>Differentiate on a wheeled, repositionable unit for multi-bay sites.</td></tr>
+        <tr><td>Statiq</td><td>DC fast chargers listed from 60 kW to 360 kW; network and fleet deployment focus.</td><td>Higher-power fixed-site infrastructure and network integration.</td><td>Serve smaller, site-level use cases where repositioning matters more than peak output.</td></tr>
+        <tr><td>Zevpoint</td><td>Publicly lists a 30 kW, single-CCS2 DC charger at ₹2.95 lakh before GST (charger only).</td><td>Low published hardware price reference for fixed-site equipment.</td><td>Prove whether the portability premium produces measurable utilisation or downtime value.</td></tr>
+        <tr><td>Fixed chargers / charging networks</td><td>Installed chargers at designated parking bays or charging locations.</td><td>Permanent infrastructure, network access and familiar workflows.</td><td>Complement fixed infrastructure for movable demand within a site; not replace public networks.</td></tr>
+      </tbody></table>
+    </div>
+    <div class="grid cols-2" style="margin-top:13px"><div class="card subtle"><div class="eyebrow">OUR POSITION</div><h3>Not a power race.</h3><p class="small">The proposed advantage is flexible placement and multi-bay utility, not the highest kW rating or the largest public network.</p></div><div class="card subtle"><div class="eyebrow">VALIDATION GAP</div><h3>Prove the premium.</h3><p class="small">Run head-to-head site pilots to measure set-up time, utilisation, availability, total cost and buyer willingness to pay.</p></div></div>
+    <div class="comparison-strip"><div><b>UTILISATION</b><span>Can one unit serve more than one eligible bay?</span></div><div><b>DEPLOYMENT</b><span>How quickly can it be positioned and connected?</span></div><div><b>ECONOMICS</b><span>Does mobility create value beyond fixed equipment?</span></div><div><b>RELIABILITY</b><span>Can uptime and service quality match buyer needs?</span></div></div>
+    <div class="footnote" style="margin-top:8px">Sources: <a href="https://www.deltaelectronicsindia.com/en-IN/solutions/EV-Charging-Solutions/" target="_blank" rel="noreferrer">Delta</a> · <a href="https://www.statiq.in/dc-chargers" target="_blank" rel="noreferrer">Statiq</a> · <a href="https://www.zevpoint.com/blogs/guides/dc-charger-price-india" target="_blank" rel="noreferrer">Zevpoint price listing</a>. Product scope and prices can change; competitor descriptions are not independently audited.</div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">ADJACENT COMPETITORS · FIXED-SITE ALTERNATIVES</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Unique Selling Proposition">
+    <div class="kicker">08 / UNIQUE SELLING PROPOSITION</div><h2>One unit. Multiple charging positions.</h2>
+    <div class="usp-grid" style="margin-top:18px">
+      <div class="card usp-card"><div><div class="big">01 / MOVE</div><h3>Relocatable hardware</h3></div><p>Wheels, swivel casters and a push handle are built into the concept for movement inside a site.</p></div>
+      <div class="card usp-card"><div><div class="big">02 / DC</div><h3>Fast-charge format</h3></div><p>CCS2 output concept designed around a 30–40 kW target, subject to power-electronics validation.</p></div>
+      <div class="card usp-card"><div><div class="big">03 / ACCESS</div><h3>Operator-friendly</h3></div><p>RFID/NFC authentication and a 7-inch anti-glare display support a simple session flow.</p></div>
+      <div class="card usp-card"><div><div class="big">04 / VIEW</div><h3>Visible session data</h3></div><p>Voltage, current, SOC and session diagnostics are part of the proposed HMI experience.</p></div>
+      <div class="card usp-card"><div><div class="big">05 / SITE</div><h3>Multi-bay utility</h3></div><p>Potential to serve multiple compatible positions across shifts without installing a charger at each point.</p></div>
+      <div class="card usp-card"><div><div class="big">06 / B2B</div><h3>Designed for operators</h3></div><p>Target fleets, workshops and depots where charging access is a workflow and uptime issue.</p></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">USP HYPOTHESIS · MEASURE AND VALIDATE THROUGH PILOTS</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Business & Revenue Model">
+    <div class="kicker">09 / BUSINESS & REVENUE MODEL</div><h2>Hardware first. Recurring services next.</h2>
+    <div class="revenue-grid" style="margin-top:18px">
+      <div class="card revenue-card"><div class="rev-tag">CORE</div><div><div class="revenue-label">01 / DIRECT SALE</div><h3>Sell the unit</h3></div><p>Initial sales to roadside-assistance companies for compatible service hubs, workshops and depots. Includes commissioning and operator handover.</p></div>
+      <div class="card revenue-card"><div class="rev-tag">RECURRING</div><div><div class="revenue-label">02 / LEASE OR RENTAL</div><h3>Charge by month</h3></div><p>Monthly or seasonal rental for customers with temporary demand, pilots or limited capital budgets.</p></div>
+      <div class="card revenue-card"><div class="rev-tag">ATTACH RATE</div><div><div class="revenue-label">03 / AMC & SERVICE</div><h3>Support the installed base</h3></div><p>Annual maintenance, preventive inspection, connector and cable replacements, repairs and uptime support.</p></div>
+      <div class="card revenue-card"><div class="rev-tag">FUTURE</div><div><div class="revenue-label">04 / SOFTWARE & REPORTING</div><h3>Operational visibility</h3></div><p>Optional fleet dashboard for sessions, utilisation, fault logs and service reminders, subject to software development.</p></div>
+    </div>
+    <div class="card subtle" style="margin-top:13px;display:flex;justify-content:space-between;align-items:center;gap:18px"><div><div class="eyebrow">GO-TO-MARKET MODEL</div><b style="font-size:13px">Roadside-assistance partners first; consumer sales after validation</b></div><div class="tag">B2B FIRST → B2C NEXT</div></div>
+    <div class="slide-foot"><div class="foot-left">ILLUSTRATIVE COMMERCIAL MODEL · PRICING TO BE TESTED WITH BUYERS</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Manufacturing & Cost Analysis">
+    <div class="kicker">10 / MANUFACTURING & COST ANALYSIS</div><h2>Design for modular assembly.</h2>
+    <div class="cost-layout" style="margin-top:15px">
+      <div><div class="eyebrow" style="margin-bottom:10px">PRELIMINARY TARGET BOM / UNIT</div><div class="cost-rows">
+        <div class="cost-row"><span>Power electronics + protection stack</span><b>₹2.10L</b></div>
+        <div class="cost-row"><span>CCS2 gun, DC cable and holster</span><b>₹0.45L</b></div>
+        <div class="cost-row"><span>Controller, HMI and RFID/NFC</span><b>₹0.25L</b></div>
+        <div class="cost-row"><span>Enclosure, chassis, wheels and handle</span><b>₹0.35L</b></div>
+        <div class="cost-row"><span>AC input, wiring and thermal parts</span><b>₹0.25L</b></div>
+        <div class="cost-row"><span>Assembly, QC and contingency</span><b>₹0.20L</b></div>
+        <div class="cost-total"><span><b style="font:11px var(--mono);color:#d9c9ff">TARGET BUILD COST</b><div class="small">Per unit · ex-GST</div></span><b>₹3.60L</b></div>
+      </div></div>
+      <div class="card unit-econ"><div><div class="eyebrow">ILLUSTRATIVE UNIT ECONOMICS</div><div class="econ-stat"><div class="number">₹4.80L</div><div class="stat-label">Target selling price / unit</div></div><div class="econ-stat"><div class="number">₹3.60L</div><div class="stat-label">Target manufacturing cost / unit</div></div><div class="econ-stat"><div class="number green">₹1.20L</div><div class="stat-label">Gross contribution / unit</div></div><div class="econ-stat"><div class="number">25%</div><div class="stat-label">Target gross margin</div></div></div><div class="tag" style="align-self:flex-start">ESTIMATES — NOT QUOTATIONS</div></div>
+    </div>
+    <p class="footnote" style="margin-top:9px">Excludes site electrical upgrades, installation/civil work, GST, warranty reserve beyond the contingency, freight, finance costs and certification programme costs. Confirm actual power-module cost and buyer willingness to pay before committing to unit economics.</p>
+    <div class="slide-foot"><div class="foot-left">COST MODEL V0.1 · REPLACE WITH SUPPLIER QUOTES</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Marketing Strategy">
+    <div class="kicker">11 / MARKETING STRATEGY</div><h2>Win trust at the site level.</h2>
+    <div class="channel-grid" style="margin-top:20px">
+      <div class="card channel"><div><div class="num">01 / FIRST BUYERS</div><h3>Roadside-assistance companies</h3></div><p>Approach established operators that already support EV owners and run service hubs, workshops or depots.</p><div class="tag">B2B BEACHHEAD</div></div>
+      <div class="card channel"><div><div class="num">02 / DEPLOYMENT</div><h3>Service hubs & depots</h3></div><p>Qualify partner sites for 3-phase supply, compatible EVs, safe positioning and practical charging workflows.</p><div class="tag">SITE QUALIFICATION</div></div>
+      <div class="card channel"><div><div class="num">03 / PROOF</div><h3>Paid partner pilots</h3></div><p>Run supervised trials and record sessions, utilisation, downtime, operating cost and partner feedback.</p><div class="tag">MEASURE RESULTS</div></div>
+      <div class="card channel"><div><div class="num">04 / CHANNEL</div><h3>EV service networks</h3></div><p>Build referrals through workshops, dealerships, EV service centres and electrical installation partners.</p><div class="tag">PARTNER-LED</div></div>
+      <div class="card channel"><div><div class="num">05 / PIPELINE</div><h3>Account-based outreach</h3></div><p>Use direct meetings, LinkedIn and industry associations to reach operations heads and fleet decision-makers.</p><div class="tag">NARROW ICP</div></div>
+      <div class="card channel"><div><div class="num">06 / SCALE</div><h3>Case studies & referrals</h3></div><p>Turn verified pilot results into repeat orders, partner referrals and a regional maintenance network.</p><div class="tag">REPEATABLE SALES</div></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">B2B FIRST: PARTNER PILOTS → REPEAT ORDERS → CONSUMER READINESS</div><div class="foot-right"></div></div>
+  </section>
+
+
+  <section class="slide" data-title="Expansion Strategy — B2B First">
+    <div class="kicker">12 / EXPANSION STRATEGY · PHASE 1</div><h2>Build capital through B2B partners.</h2>
+    <p class="lede" style="font-size:15px;margin-bottom:15px">Our first customers will be roadside-assistance companies. Their existing EV-support operations give Vollery a focused route to paid deployments, operating data and early revenue.</p>
+    <div class="stage-layout">
+      <div class="card stage-main">
+        <div class="eyebrow">PHASE 1 · INITIAL CUSTOMER</div>
+        <h3>Sell to roadside-assistance operators first.</h3>
+        <p class="small">Start with organisations that already serve EV owners and have fixed operating bases where a mains-powered mobile DC charger can be used.</p>
+        <div class="stage-sequence">
+          <div class="stage-step"><span>01</span><div><b>Secure anchor partners</b><p>Approach established roadside-assistance providers and agree on a small number of supervised pilot locations.</p></div></div>
+          <div class="stage-step"><span>02</span><div><b>Deploy at qualified sites</b><p>Place units at partner depots, service hubs and workshops with compatible three-phase supply and vehicles.</p></div></div>
+          <div class="stage-step"><span>03</span><div><b>Convert pilots into orders</b><p>Use measured performance to negotiate repeat purchases, batch orders, maintenance and service agreements.</p></div></div>
+          <div class="stage-step"><span>04</span><div><b>Reinvest and improve</b><p>Use early revenue and field feedback to strengthen production, reliability, support and product design.</p></div></div>
+        </div>
+      </div>
+      <div class="stage-side">
+        <div class="card stage-benefit"><div class="eyebrow">WHY START B2B?</div><h3>One partner can create multiple deployments.</h3><ul class="list"><li><span class="bullet">01</span><span>Reach several operating locations through a single business relationship.</span></li><li><span class="bullet">02</span><span>Build capital through paid pilots and equipment orders before consumer marketing.</span></li><li><span class="bullet">03</span><span>Collect real operating data and establish credibility with a known service provider.</span></li></ul></div>
+        <div class="scope-callout"><b>POWER-SUPPLY REQUIREMENT</b><p>The current design uses 380–480 V, three-phase AC. Initial deployments should be at partner depots, workshops and service hubs with verified supply. On-road rescue charging would require an onboard generator/battery or another approved power source; that is not part of the current design.</p></div>
+      </div>
+    </div>
+    <div class="stage-kpis"><span>EARLY SUCCESS METRICS</span><b>Paid pilots</b><b>Partner locations</b><b>Sessions per unit</b><b>Uptime</b><b>Repeat orders</b></div>
+    <div class="slide-foot"><div class="foot-left">PHASE 1 · B2B REVENUE, VALIDATION & CAPITAL FORMATION</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Expansion Strategy — Consumer Market">
+    <div class="kicker">13 / EXPANSION STRATEGY · PHASE 2</div><h2>Use B2B traction to enter the consumer market.</h2>
+    <p class="lede" style="font-size:15px;margin-bottom:17px">Once the product is proven, supply is dependable and the service network is in place, Vollery can move from institutional buyers to selected EV owners.</p>
+    <div class="consumer-flow">
+      <div class="consumer-step"><div class="consumer-index">01 / REINVEST</div><h3>Build on B2B cash flow</h3><p>Use partner revenue, repeat orders and field data to improve reliability, reduce build cost and fund customer support.</p></div>
+      <div class="consumer-arrow">→</div>
+      <div class="consumer-step"><div class="consumer-index">02 / ADAPT</div><h3>Create a consumer-ready offer</h3><p>Simplify setup and user experience, define installation requirements and evaluate a home-compatible electrical variant.</p></div>
+      <div class="consumer-arrow">→</div>
+      <div class="consumer-step"><div class="consumer-index">03 / DISTRIBUTE</div><h3>Open consumer channels</h3><p>Work with EV dealerships, installers and service centres, supported by direct online enquiries and sales.</p></div>
+      <div class="consumer-arrow">→</div>
+      <div class="consumer-step"><div class="consumer-index">04 / EXPAND</div><h3>Reach eligible EV owners</h3><p>Start with owners and private communities that have suitable electrical infrastructure, then widen only as compatible variants are ready.</p></div>
+    </div>
+    <div class="consumer-bottom">
+      <div class="card"><div class="eyebrow">INITIAL CONSUMER SEGMENT</div><h3>Selected, infrastructure-ready EV owners</h3><p class="small">Examples include premium homes, private EV communities and multi-vehicle households where charging power, parking and installation conditions can be verified.</p></div>
+      <div class="consumer-gate"><div class="eyebrow">GATE BEFORE B2C LAUNCH</div><div class="gate-grid"><span>Product reliability proven</span><span>Applicable testing & compliance complete</span><span>Consumer-compatible power option defined</span><span>Installation and after-sales network ready</span></div></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">PHASE 2 · CONSUMER EXPANSION AFTER B2B VALIDATION</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Financial Projections">
+    <div class="kicker">14 / FINANCIAL PROJECTIONS</div><h2>Illustrative B2B-first scale scenario.</h2>
+    <div class="split split-wide" style="margin-top:13px;align-items:start">
+      <div class="table-wrap"><table class="finance-table"><thead><tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead><tbody>
+        <tr><td>Units sold</td><td>30</td><td>100</td><td>250</td></tr>
+        <tr><td>Revenue</td><td>₹1.44 Cr</td><td>₹4.80 Cr</td><td>₹12.00 Cr</td></tr>
+        <tr><td>Gross profit</td><td>₹0.36 Cr</td><td>₹1.20 Cr</td><td>₹3.00 Cr</td></tr>
+        <tr><td>Operating expense</td><td>₹0.70 Cr</td><td>₹1.05 Cr</td><td>₹1.80 Cr</td></tr>
+        <tr><td>EBITDA*</td><td style="color:#fb7185">−₹0.34 Cr</td><td style="color:#4ade80">₹0.15 Cr</td><td style="color:#4ade80">₹1.20 Cr</td></tr>
+      </tbody></table><div class="table-note">*Simplified EBITDA = gross profit − operating expense. Hardware revenue only; excludes service revenue.</div></div>
+      <div class="card"><div class="eyebrow">REVENUE RAMP</div><div class="bar-chart"><div class="barline"><span>YEAR 1</span><div class="bartrack"><div class="barfill" style="width:12%"></div></div><span>₹1.44Cr</span></div><div class="barline"><span>YEAR 2</span><div class="bartrack"><div class="barfill" style="width:40%"></div></div><span>₹4.80Cr</span></div><div class="barline"><span>YEAR 3</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div><span>₹12Cr</span></div></div><div class="rule"></div><div class="eyebrow">MODEL ASSUMPTIONS</div><div class="grid cols-2"><div><div class="number">₹4.8L</div><div class="stat-label">ASP / unit</div></div><div><div class="number">₹3.6L</div><div class="stat-label">COGS / unit</div></div></div><p class="small" style="margin-top:13px">At ₹1.2L contribution per unit, an annual operating cost of ₹1.05 Cr implies roughly 88 units for operating break-even.</p></div>
+    </div>
+    <div class="footnote" style="margin-top:9px">Illustrative scenario only, not a forecast or commitment. Assumes roadside-assistance B2B sales first, followed by a limited consumer launch only after product and service readiness. Excludes GST, tax, depreciation, financing, working capital, capex and service revenue.</div>
+    <div class="slide-foot"><div class="foot-left">BASE CASE / ILLUSTRATIVE · ₹ INR · NOT A FORECAST</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Future Roadmap">
+    <div class="kicker">15 / FUTURE ROADMAP</div><h2>From design to a validated product.</h2>
+    <div class="roadmap">
+      <div class="phase"><div class="time">0–3 MONTHS</div><h3>Design freeze</h3><p>Customer discovery, power-module selection, electrical architecture, risk analysis and supplier quotations.</p></div>
+      <div class="phase"><div class="time">3–6 MONTHS</div><h3>Engineering prototype</h3><p>Build EVT unit, integrate controller/HMI, validate thermal behaviour and protection systems in lab.</p></div>
+      <div class="phase"><div class="time">6–9 MONTHS</div><h3>Controlled pilots</h3><p>Deploy at 2–3 supervised sites after relevant safety and compliance gates are cleared.</p></div>
+      <div class="phase"><div class="time">9–12 MONTHS</div><h3>Pre-series build</h3><p>Design for manufacture, field reliability fixes, supplier qualification and applicable certification/testing.</p></div>
+      <div class="phase"><div class="time">12–18 MONTHS</div><h3>B2B launch & learn</h3><p>Convert roadside-assistance partners, establish service coverage and scale the first repeatable production batch.</p></div>
+    </div>
+    <div class="grid cols-4" style="margin-top:25px"><div class="card subtle"><div class="eyebrow">PRODUCT GATE</div><h3>Safe DC output</h3><p class="small">Validated electrical design, protection and communication.</p></div><div class="card subtle"><div class="eyebrow">CUSTOMER GATE</div><h3>Paid B2B pilots</h3><p class="small">2–3 roadside-assistance partners and measurable usage data.</p></div><div class="card subtle"><div class="eyebrow">BUSINESS GATE</div><h3>Repeatable economics</h3><p class="small">Supplier-backed BOM, service plan and target gross margin.</p></div><div class="card subtle"><div class="eyebrow">CONSUMER GATE</div><h3>Home-market readiness</h3><p class="small">Compatible product variant, installation path and after-sales network.</p></div></div>
+    <div class="slide-foot"><div class="foot-left">18-MONTH B2B PLAN · CONSUMER EXPANSION AFTER VALIDATION</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Funding Requirements">
+    <div class="kicker">16 / FUNDING REQUIREMENTS</div><h2>Capital to prove the product.</h2>
+    <div class="funding-layout" style="margin-top:14px">
+      <div><div class="eyebrow">INDICATIVE PRE-SEED ASK</div><div class="funding-total">₹1.20 Cr</div><p class="lede" style="font-size:16px">18 months to engineer the product, validate it with roadside-assistance partners and prepare for repeatable B2B production.</p><div class="pill-row"><span class="tag">18-MONTH PLAN</span><span class="tag">MILESTONE-BASED</span></div></div>
+      <div class="card"><div class="eyebrow">USE OF FUNDS</div><div class="funding-bars" style="margin-top:19px">
+        <div class="funding-row"><span>Engineering & validation</span><div class="funding-track"><span style="width:40%"></span></div><b>₹48L</b></div>
+        <div class="funding-row"><span>Pilot tooling & builds</span><div class="funding-track"><span style="width:25%"></span></div><b>₹30L</b></div>
+        <div class="funding-row"><span>Compliance & testing</span><div class="funding-track"><span style="width:15%"></span></div><b>₹18L</b></div>
+        <div class="funding-row"><span>Team & field ops</span><div class="funding-track"><span style="width:15%"></span></div><b>₹18L</b></div>
+        <div class="funding-row"><span>Go-to-market</span><div class="funding-track"><span style="width:5%"></span></div><b>₹6L</b></div>
+      </div><div class="rule"></div><div class="eyebrow">MILESTONES FUNDED</div><p class="small">Working prototype → engineering and safety validation → 2–3 roadside-assistance partner pilots → pre-series design and supplier readiness.</p></div>
+    </div>
+    <div class="footnote" style="margin-top:8px">Funding ask and allocation are indicative planning assumptions. A detailed monthly cash-flow budget, contingency and hiring plan should be prepared before fundraising.</div>
+    <div class="slide-foot"><div class="foot-left">INDICATIVE ASK · SUBJECT TO BUDGET AND MILESTONE REVIEW</div><div class="foot-right"></div></div>
+  </section>
+
+  <section class="slide" data-title="Conclusion & Investment Opportunity">
+    <div class="kicker">17 / CONCLUSION & INVESTMENT OPPORTUNITY</div>
+    <div class="close-layout">
+      <div><h2 style="font-size:clamp(40px,5.2vw,72px)">Make charging<br><span class="accent">move.</span></h2><p class="lede">Vollery aims to make DC charging more adaptable, starting with roadside-assistance partners and expanding to consumers after validation.</p><div class="close-points"><div class="close-point"><span class="check">✓</span> A focused first market: roadside-assistance companies and their service hubs</div><div class="close-point"><span class="check">✓</span> A tangible hardware concept with an interactive 3D model</div><div class="close-point"><span class="check">✓</span> A staged expansion path: B2B capital first, consumer market next</div></div></div>
+      <div class="ask-panel"><div class="eyebrow">THE ASK</div><div class="amount">₹1.20 Cr</div><p>Indicative funding to build, validate and deploy the first Vollery units with B2B partners.</p><div class="rule"></div><div class="eyebrow">ALSO SEEKING</div><p style="margin:8px 0 0"><b>2–3 roadside-assistance partners</b><br>Companies with service hubs, workshops or depots, compatible EVs and suitable 3-phase supply.</p><div class="pill-row"><span class="tag"><span class="tag-dot"></span> LET'S PILOT</span></div></div>
+    </div>
+    <div class="slide-foot"><div class="foot-left">TEAM VOLLERY · B2B FIRST, CONSUMERS NEXT</div><div class="foot-right"><span class="key-hint">THANK YOU</span></div></div>
+  </section>
+
+  <nav class="nav-rail" id="navRail" aria-label="Slide navigation"></nav>
+  <div class="slide-foot" id="globalFoot" style="pointer-events:none"><div class="foot-left" id="sectionName">COMPANY INTRODUCTION</div><div class="foot-right"><span class="key-hint">← → / SPACE NAVIGATE · F FULLSCREEN</span><div class="controls" style="pointer-events:auto"><button class="ctrl" id="prevBtn" aria-label="Previous slide">←</button><span class="mono" id="counter" style="font-size:10px;color:#a59cab;min-width:48px;text-align:center">01 / 17</span><button class="ctrl" id="nextBtn" aria-label="Next slide">→</button><button class="ctrl" id="fullBtn" aria-label="Toggle fullscreen">⛶</button></div></div></div>
+  <div class="progress"><span id="progressBar"></span></div>
+</div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const rail = document.getElementById('navRail');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progressBar');
+  const sectionName = document.getElementById('sectionName');
+  let index = 0;
+  slides.forEach((slide, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    b.type = 'button'; b.textContent = String(i + 1).padStart(2, '0');
+    b.title = `${String(i + 1).padStart(2, '0')} · ${slide.dataset.title}`;
+    b.setAttribute('aria-label', `Go to slide ${i + 1}: ${slide.dataset.title}`);
+    b.addEventListener('click', () => go(i));
+    rail.appendChild(b);
+  });
+  const dots = [...rail.children];
+  function go(next) {
+    index = Math.max(0, Math.min(slides.length - 1, next));
+    slides.forEach((s, i) => { s.classList.toggle('active', i === index); s.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+    sectionName.textContent = (slides[index].dataset.title || '').toUpperCase();
+    document.getElementById('prevBtn').disabled = index === 0;
+    document.getElementById('nextBtn').disabled = index === slides.length - 1;
+    history.replaceState(null, '', `#slide-${index + 1}`);
+  }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.();
+  }
+  document.getElementById('prevBtn').addEventListener('click', () => go(index - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(index + 1));
+  document.getElementById('fullBtn').addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', e => {
+    if (['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(index + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+  });
+  const initial = Number((location.hash.match(/slide-(\d+)/) || [])[1]);
+  go(initial > 0 && initial <= slides.length ? initial - 1 : 0);
+})();
+</script>
+</body>
+</html>
