@@ -8,7 +8,7 @@
   <title>Vollery — Carry confidence further</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;1000&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #09090d;
@@ -70,15 +70,15 @@
     .nav-wrap { width:min(1360px,calc(100% - 48px)); height:82px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:28px; }
     .brand { display:flex; align-items:center; gap:11px; flex-shrink:0; }
     .brand img { width:37px; height:37px; object-fit:contain; }
-    .brand-name { font:1000 18px/1 Manrope,sans-serif; letter-spacing:-.055em; }
+    .brand-name { font:800 18px/1 Manrope,sans-serif; letter-spacing:-.055em; }
     .brand-sub { display:block; margin-top:5px; color:var(--quiet); font-size:8px; line-height:1; letter-spacing:.16em; text-transform:uppercase; }
     .nav-links { display:flex; align-items:center; gap:clamp(15px,2.35vw,34px); color:#b9b4c0; font-size:12px; font-weight:600; }
     .nav-links a { transition:color .2s ease; white-space:nowrap; }
     .nav-links a:hover,.nav-links a.active { color:#fff; }
     .nav-cta { min-height:40px; padding:0 16px; font-size:11px; }
     .menu-toggle { display:none; border:1px solid var(--line-strong); color:var(--text); background:rgba(255,255,255,.04); border-radius:50%; width:42px; height:42px; align-items:center; justify-content:center; cursor:pointer; }
-    .hero { min-height:790px; padding:142px 0 100px; display:flex; align-items:center; overflow:hidden; position:relative; }
-    .hero::before { content:""; position:absolute; width:7100px; height:7100px; right:-100px; top:70px; border-radius:50%; background:radial-gradient(circle,rgba(105,81,149,.17),rgba(105,81,149,0) 68%); pointer-events:none; }
+    .hero { min-height:790px; padding:142px 0 80px; display:flex; align-items:center; overflow:hidden; position:relative; }
+    .hero::before { content:""; position:absolute; width:780px; height:780px; right:-80px; top:70px; border-radius:50%; background:radial-gradient(circle,rgba(105,81,149,.17),rgba(105,81,149,0) 68%); pointer-events:none; }
     .hero-grid { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:center; gap:34px; position:relative; z-index:1; }
     .hero-copy { padding:28px 0 40px; }
     .hero-kicker { display:inline-flex; align-items:center; gap:9px; color:#c7c0d3; border:1px solid var(--line-strong); background:rgba(255,255,255,.025); border-radius:99px; padding:8px 12px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
@@ -87,7 +87,7 @@
     .hero-copy .lead { max-width:510px; }
     .hero-note { margin-top:20px; color:var(--quiet); font-size:11px; max-width:460px; line-height:1.7; }
     .hero-viewer-wrap { position:relative; min-width:0; }
-    .viewer-shell { position:relative; overflow:hidden; height:610px; border:1px solid rgba(195,1100,222,.2); border-radius:28px; background:#0b0a0f; box-shadow:var(--shadow); isolation:isolate; }
+    .viewer-shell { position:relative; overflow:hidden; height:610px; border:1px solid rgba(195,180,222,.2); border-radius:28px; background:#0b0a0f; box-shadow:var(--shadow); isolation:isolate; }
     .viewer-shell::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:1; border-radius:inherit; box-shadow:inset 0 0 90px rgba(0,0,0,.13); }
     .viewer-topline { position:absolute; z-index:3; top:17px; left:20px; right:20px; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
     .viewer-tag { color:#c3bacf; border:1px solid rgba(255,255,255,.13); background:rgba(10,9,14,.64); border-radius:99px; padding:7px 10px; font-size:9px; letter-spacing:.14em; text-transform:uppercase; backdrop-filter:blur(10px); }
@@ -101,7 +101,7 @@
     .hero-stat span { display:block; margin-top:6px; color:var(--quiet); font-size:10px; line-height:1.5; }
     .hero-stat small { color:#9a91a7; font-size:9px; }
     .marquee-band { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.018); overflow:hidden; }
-    .marquee-inner { width:min(12100px,calc(100% - 64px)); margin:auto; display:flex; justify-content:space-between; gap:30px; padding:19px 0; color:#928c9a; text-transform:uppercase; letter-spacing:.17em; font-size:9px; white-space:nowrap; }
+    .marquee-inner { width:min(1280px,calc(100% - 64px)); margin:auto; display:flex; justify-content:space-between; gap:30px; padding:19px 0; color:#928c9a; text-transform:uppercase; letter-spacing:.17em; font-size:9px; white-space:nowrap; }
     .marquee-inner span { display:inline-flex; align-items:center; gap:12px; }
     .marquee-inner span::before { content:"✳"; color:#8d7ba9; font-size:10px; }
     .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
@@ -114,7 +114,7 @@
     .pain-card h3 { font:650 17px/1.3 Manrope,sans-serif; letter-spacing:-.03em; margin-bottom:6px; }
     .pain-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
     .quote-line { margin-top:31px; padding-left:18px; border-left:2px solid #8c79b5; color:#e5ddef; font:600 20px/1.45 Manrope,sans-serif; letter-spacing:-.035em; max-width:470px; }
-    .solution-section { background:linear-gradient(1100deg,#0d0d12,#101017 55%,#0d0d12); }
+    .solution-section { background:linear-gradient(180deg,#0d0d12,#101017 55%,#0d0d12); }
     .solution-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:72px; align-items:center; }
     .solution-image { position:relative; overflow:hidden; border:1px solid var(--line-strong); border-radius:25px; background:#121116; box-shadow:var(--shadow); }
     .solution-image img { width:100%; aspect-ratio:1.2/1; object-fit:cover; filter:saturate(.76) contrast(.97); }
@@ -200,11 +200,11 @@
     .vision p { max-width:660px; margin:0 auto; color:#b6aeba; font-size:15px; line-height:1.85; }
     .slogan { margin:49px auto 0; max-width:900px; font:700 clamp(1.35rem,2.4vw,2.1rem)/1.35 Manrope,sans-serif; letter-spacing:-.04em; color:#e8dff4; }
     .slogan span { color:var(--accent-strong); }
-    .footer { padding:35px 0; border-top:1px solid var(--line); background:#0100100b; }
+    .footer { padding:35px 0; border-top:1px solid var(--line); background:#08080b; }
     .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:25px; }
     .footer-left { display:flex; align-items:center; gap:11px; }
     .footer-left img { width:29px; height:29px; object-fit:contain; }
-    .footer-left strong { font:1000 15px Manrope,sans-serif; }
+    .footer-left strong { font:800 15px Manrope,sans-serif; }
     .footer-note { color:var(--quiet); font-size:10px; }
     .footer-links { display:flex; gap:20px; color:#a49eaa; font-size:10px; }
     .footer-links a:hover { color:#fff; }
@@ -219,7 +219,7 @@
       .hero-grid { grid-template-columns:.9fr 1.1fr; gap:20px; }
       .viewer-shell { height:550px; }
       .use-grid { grid-template-columns:repeat(3,1fr); }
-      .use-card:nth-child(4),.use-card:nth-child(5) { min-height:1100px; }
+      .use-card:nth-child(4),.use-card:nth-child(5) { min-height:180px; }
     }
     @media (max-width:850px) {
       .container { width:min(100% - 42px,var(--max)); }
@@ -233,7 +233,7 @@
       .hero { padding-top:125px; min-height:auto; }
       .hero-grid { grid-template-columns:1fr; gap:38px; }
       .hero-copy { padding:12px 0 0; }
-      .hero h1 { max-width:7100px; font-size:clamp(3.5rem,9vw,5.2rem); }
+      .hero h1 { max-width:780px; font-size:clamp(3.5rem,9vw,5.2rem); }
       .hero-stats { margin-top:35px; }
       .viewer-shell { height:min(68vw,590px); min-height:420px; }
       .problem-grid,.solution-grid,.business-grid { grid-template-columns:1fr; gap:42px; }
@@ -249,7 +249,7 @@
       .roadmap-dot { box-shadow:0 0 0 6px var(--bg); }
     }
     @media (max-width:600px) {
-      html { scroll-padding-top:100px; }
+      html { scroll-padding-top:80px; }
       .container { width:calc(100% - 36px); }
       .section { padding:78px 0; }
       .section.tight { padding:65px 0; }
@@ -273,7 +273,7 @@
       .spec { padding:17px; }
       .spec strong { font-size:23px; }
       .use-grid { grid-template-columns:1fr 1fr; }
-      .use-card { min-height:1100px; padding:17px 15px; }
+      .use-card { min-height:180px; padding:17px 15px; }
       .use-card:last-child { grid-column:1/-1; min-height:150px; }
       .compare-table-wrap { overflow-x:auto; }
       .compare-table { min-width:650px; }
@@ -311,7 +311,7 @@
     .solution-image img { width:100%; }
     .social-link { display:inline-flex; align-items:center; gap:8px; color:#c8b9e2; }
     .social-link svg { width:14px; height:14px; }
-    .survey-section { background:linear-gradient(1100deg,#0c0c11,#101017 50%,#0d0d12); }
+    .survey-section { background:linear-gradient(180deg,#0c0c11,#101017 50%,#0d0d12); }
     .survey-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
     .survey-card { border:1px solid var(--line); background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); border-radius:22px; padding:25px; min-width:0; }
     .survey-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding-bottom:18px; border-bottom:1px solid var(--line); }
@@ -369,7 +369,7 @@
       .hero h1 { font-size:clamp(2.8rem,12vw,4.1rem); }
       .hero h1 span { width:auto; }
       .interest-viz { flex-direction:column; gap:22px; }
-      .interest-legend { width:100%; max-width:2100px; }
+      .interest-legend { width:100%; max-width:280px; }
       .survey-card { padding:19px; }
       .survey-metrics { gap:8px; }
       .survey-metric { padding:13px; }
@@ -381,6 +381,31 @@
       .problem-aside { align-self:stretch; }
     }
 
+
+    /* Four-question local survey dashboard */
+    .survey-grid-four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .survey-grid-four .survey-card { min-width:0; }
+    .survey-grid-four .survey-card-head { min-height:72px; }
+    .survey-grid-four .survey-card-head h3 { max-width:390px; font-size:clamp(14px,1.35vw,17px); line-height:1.35; }
+    .survey-grid-four .interest-viz { justify-content:flex-start; gap:20px; }
+    .survey-grid-four .interest-donut { width:150px; height:150px; flex:0 0 150px; }
+    .survey-grid-four .interest-donut::after { inset:19px; }
+    .survey-grid-four .donut-center strong { font-size:29px; }
+    .survey-grid-four .interest-legend { min-width:0; flex:1; gap:12px; }
+    .survey-grid-four .legend-row { grid-template-columns:8px minmax(0,1fr) auto; gap:8px; font-size:10px; }
+    .survey-grid-four .legend-row > div { overflow-wrap:anywhere; }
+    .survey-grid-four .legend-row strong { font-size:11px; }
+    @media (max-width:850px) {
+      .survey-grid-four { grid-template-columns:1fr 1fr; }
+      .survey-grid-four .interest-viz { flex-direction:column; }
+      .survey-grid-four .interest-legend { width:100%; }
+    }
+    @media (max-width:600px) {
+      .survey-grid-four { grid-template-columns:1fr; }
+      .survey-grid-four .interest-viz { flex-direction:row; }
+      .survey-grid-four .interest-legend { width:auto; }
+      .survey-grid-four .survey-card-head { min-height:0; }
+    }
   </style>
 </head>
 <body>
@@ -417,10 +442,11 @@
             <a class="btn primary" href="#solution">Discover the concept <span aria-hidden="true">↘</span></a>
             <a class="btn secondary" href="#economics">View the business case <span aria-hidden="true">↗</span></a>
           </div>
+          <p class="hero-note">A development-stage concept. Specifications shown across this presentation are working targets, not certified product claims.</p>
           <div class="hero-stats">
             <div class="hero-stat"><strong>15 kWh</strong><span>Target stored energy</span><small>Concept target</small></div>
             <div class="hero-stat"><strong>12 kW</strong><span>DC output target</span><small>Concept target</small></div>
-            <div class="hero-stat"><strong>100 km</strong><span>Potential added range</span><small>Estimate to validate</small></div>
+            <div class="hero-stat"><strong>80 km</strong><span>Potential added range</span><small>Estimate to validate</small></div>
           </div>
         </div>
         <div class="hero-viewer-wrap reveal delay-1">
@@ -431,7 +457,7 @@
             </div>
             <iframe src="charger-model.html?embed=1" title="Interactive 3D model of the Vollery portable DC charger" loading="eager" allow="fullscreen"></iframe>
           </div>
-          <div class="viewer-foot"><span></span><a href="charger-model.html" target="_blank" rel="noopener">Open full model ↗</a></div>
+          <div class="viewer-foot"><span>Interactive visual concept · Component labels are design placeholders, not certified specifications</span><a href="charger-model.html" target="_blank" rel="noopener">Open full model ↗</a></div>
         </div>
       </div>
     </section>
@@ -444,9 +470,9 @@
           <p>We are building a practical answer to a simple question: how can EV charging feel less restrictive?</p>
         </div>
         <div class="team-grid">
-          <div class="team-card reveal"><div class="team-avatar">N</div><div><strong>Nirbhay Kadian</strong><span>Team Vollery</span></div></div>
-          <div class="team-card reveal delay-1"><div class="team-avatar">S</div><div><strong>Shlok Tripathi</strong><span>Team Vollery</span></div></div>
-          <div class="team-card reveal delay-2"><div class="team-avatar">A</div><div><strong>Aayan Basel</strong><span>Team Vollery</span></div></div>
+          <div class="team-card reveal"><div class="team-avatar">N</div><div><strong>Nirbhay</strong><span>Vollery team</span></div></div>
+          <div class="team-card reveal delay-1"><div class="team-avatar">S</div><div><strong>Shlok Tripathi</strong><span>Vollery team</span></div></div>
+          <div class="team-card reveal delay-2"><div class="team-avatar">A</div><div><strong>Aayan Basel</strong><span>Vollery team</span></div></div>
         </div>
       </div>
     </section>
@@ -476,7 +502,7 @@
       <div class="container">
         <div class="solution-grid">
           <div class="solution-image reveal">
-            <img src="assets/lsc1-battery-concept.png" alt="Conceptual close-up of a graphite battery enclosure with metal fittings and a restrained purple accent" loading="lazy">
+            <img src="hero 2.png" alt="Vollery portable EV charging product concept" loading="lazy">
           </div>
           <div class="reveal delay-1">
             <span class="eyebrow">03 / Our solution</span>
@@ -522,30 +548,40 @@
         <div class="section-head reveal">
           <span class="eyebrow">05 / Customer discovery</span>
           <h2>Start with people. Let the data shape the product.</h2>
-          <p>We plan to use customer surveys to understand purchase interest, age profile, and the situations in which portable EV charging would be most useful. This dashboard is ready for Google Forms response exports.</p>
+          <p>These charts read directly from the four customer questions in the local <strong>Poll.csv</strong> file. They update automatically whenever the file is refreshed.</p>
         </div>
-        <div class="survey-grid">
-          <article class="survey-card reveal">
-            <div class="survey-card-head"><div><span class="mini-label">Interest overview</span><h3>Would people use it?</h3></div><span class="survey-state" id="surveyState">Awaiting responses</span></div>
+        <div class="survey-grid survey-grid-four">
+          <article class="survey-card reveal" data-survey-card="car">
+            <div class="survey-card-head"><div><span class="mini-label">01 / Vehicle ownership</span><h3>Do you own a car?</h3></div><span class="survey-state" id="carStatus">Loading Poll.csv</span></div>
             <div class="interest-viz">
-              <div class="interest-donut" id="interestChart" role="img" aria-label="Survey interest chart; awaiting responses"><div class="donut-center"><strong id="interestTotal">0</strong><span>responses</span></div></div>
-              <div class="interest-legend" aria-live="polite">
-                <div class="legend-row"><i class="legend-dot" style="background:#c6b4e6"></i><div>Interested<small id="yesPct">0% of responses</small></div><strong id="yesCount">—</strong></div>
-                <div class="legend-row"><i class="legend-dot" style="background:#81738f"></i><div>Maybe<small id="maybePct">0% of responses</small></div><strong id="maybeCount">—</strong></div>
-                <div class="legend-row"><i class="legend-dot" style="background:#514b59"></i><div>Not interested<small id="noPct">0% of responses</small></div><strong id="noCount">—</strong></div>
-              </div>
+              <div class="interest-donut" id="carChart" role="img" aria-label="Car ownership survey chart awaiting local data"><div class="donut-center"><strong id="carTotal">—</strong><span>responses</span></div></div>
+              <div class="interest-legend" id="carLegend" aria-live="polite"><p class="survey-empty">Loading responses…</p></div>
             </div>
-            <p class="survey-hint" id="interestHint">The chart will populate when actual survey responses are imported. No customer interest figures have been assumed.</p>
+            <p class="survey-hint" id="carHint">Reading the “Do you own a car?” column.</p>
           </article>
-          <article class="survey-card reveal delay-1">
-            <div class="survey-card-head"><div><span class="mini-label">Respondent profile</span><h3>Who are we hearing from?</h3></div><span class="survey-state">Live summary</span></div>
-            <div class="survey-metrics">
-              <div class="survey-metric"><strong id="responseMetric">—</strong><span>Responses analysed</span></div>
-              <div class="survey-metric"><strong id="medianAgeMetric">—</strong><span>Median respondent age</span></div>
-              <div class="survey-metric"><strong id="interestMetric">—</strong><span>Interested respondents</span></div>
-              <div class="survey-metric"><strong id="ageGroupMetric">—</strong><span>Largest age group</span></div>
+          <article class="survey-card reveal delay-1" data-survey-card="ev">
+            <div class="survey-card-head"><div><span class="mini-label">02 / EV ownership</span><h3>Do you own a EV?</h3></div><span class="survey-state" id="evStatus">Loading Poll.csv</span></div>
+            <div class="interest-viz">
+              <div class="interest-donut" id="evChart" role="img" aria-label="EV ownership survey chart awaiting local data"><div class="donut-center"><strong id="evTotal">—</strong><span>responses</span></div></div>
+              <div class="interest-legend" id="evLegend" aria-live="polite"><p class="survey-empty">Loading responses…</p></div>
             </div>
-            <div class="age-profile"><h4>Age distribution</h4><div class="age-bars" id="ageBars"><p class="survey-empty">Age distribution will appear once an age column is imported.</p></div></div>
+            <p class="survey-hint" id="evHint">Reading the “Do you own a EV?” column.</p>
+          </article>
+          <article class="survey-card reveal" data-survey-card="buy">
+            <div class="survey-card-head"><div><span class="mini-label">03 / Purchase intent</span><h3>Would you be willing to buy a EV?</h3></div><span class="survey-state" id="buyStatus">Loading Poll.csv</span></div>
+            <div class="interest-viz">
+              <div class="interest-donut" id="buyChart" role="img" aria-label="EV purchase intent survey chart awaiting local data"><div class="donut-center"><strong id="buyTotal">—</strong><span>responses</span></div></div>
+              <div class="interest-legend" id="buyLegend" aria-live="polite"><p class="survey-empty">Loading responses…</p></div>
+            </div>
+            <p class="survey-hint" id="buyHint">Reading the “Would you be willing to buy a EV?” column.</p>
+          </article>
+          <article class="survey-card reveal delay-1" data-survey-card="extra">
+            <div class="survey-card-head"><div><span class="mini-label">04 / Added emergency range</span><h3>Would you be more willing to buy a EV if you could get extra kilometers without going to a charging station in case of an emergency or otherwise?</h3></div><span class="survey-state" id="extraStatus">Loading Poll.csv</span></div>
+            <div class="interest-viz">
+              <div class="interest-donut" id="extraChart" role="img" aria-label="Emergency range purchase intent survey chart awaiting local data"><div class="donut-center"><strong id="extraTotal">—</strong><span>responses</span></div></div>
+              <div class="interest-legend" id="extraLegend" aria-live="polite"><p class="survey-empty">Loading responses…</p></div>
+            </div>
+            <p class="survey-hint" id="extraHint">Reading the final emergency-range question from Poll.csv.</p>
           </article>
         </div>
       </div>
@@ -611,9 +647,11 @@
         </div>
         <div class="validation-grid">
           <article class="validation-card reveal"><span class="index">01 / FORM FACTOR</span><h3>Portable, but not hand-held</h3><p>The brief estimates a 100–115 kg battery weight. At that scale, the product is better conceived as a wheeled trolley—not a unit that a driver lifts into a car.</p></article>
-          <article class="validation-card reveal delay-1"><span class="index">02 / POWER & RANGE</span><h3>Prove usable energy</h3><p>The 15 kWh capacity, 12 kW DC output, one-hour session, and 100 km additional-range target need to be demonstrated together on a real vehicle under defined conditions.</p></article>
+          <article class="validation-card reveal delay-1"><span class="index">02 / POWER & RANGE</span><h3>Prove usable energy</h3><p>The 15 kWh capacity, 12 kW DC output, one-hour session, and 80 km additional-range target need to be demonstrated together on a real vehicle under defined conditions.</p></article>
           <article class="validation-card reveal delay-2"><span class="index">03 / SAFETY</span><h3>Design for controlled operation</h3><p>A qualified BMS, temperature monitoring, current and voltage protection, thermal management, mechanical restraint, and electrical isolation are essential.</p></article>
         </div>
+        <div class="engineering-note reveal"><strong>Battery chemistry clarification:</strong> the financial brief's initial requirements table mentions NMC, while its final recommended configuration specifies LFP. This presentation uses LFP as the current working direction. The separate LSC-1 LFP–silicon-carbon chemistry is a theoretical proposal only; it is not a validated or production-ready cell. Final chemistry, pack design, vehicle compatibility, and applicable certification remain open development decisions.</div>
+        <div class="engineering-note reveal delay-1"><strong>One more dependency:</strong> the concept is intended to deliver stored energy without needing a fixed charging station at the point of use. The practical method, time, and infrastructure for recharging the portable unit between uses still need to be defined.</div>
       </div>
     </section>
 
@@ -645,6 +683,8 @@
           <article class="roadmap-item reveal delay-1"><span class="roadmap-dot">02</span><h3>Build & measure</h3><p>Prototype the battery pack and power electronics. Measure usable energy, weight, output, efficiency, and thermal behaviour.</p></article>
           <article class="roadmap-item reveal delay-2"><span class="roadmap-dot">03</span><h3>Validate safely</h3><p>Test CCS2 interoperability, vehicle charging behaviour, electrical protection, environmental performance, and required standards.</p></article>
           <article class="roadmap-item reveal delay-3"><span class="roadmap-dot">04</span><h3>Run a pilot</h3><p>Trial with selected EV owners or fleet partners, gather usage data, and revise the product and economics before scaling.</p></article>
+        </div>
+      </div>
     </section>
 
 
@@ -666,6 +706,8 @@
         <div class="footer-left"><img src="logo.png" alt="Vollery logo"><div><strong>vollery</strong><div class="footer-note">Power, carried forward.</div></div></div>
         <div class="footer-links"><a href="#team">Team</a><a href="#challenge">Challenge</a><a href="#solution">Solution</a><a href="#insights">Survey</a><a href="#economics">Economics</a><a class="social-link" href="https://www.instagram.com/vollerybatteries/" target="_blank" rel="noopener noreferrer" aria-label="Vollery on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Instagram ↗</a></div>
         <div class="footer-note">Power, carried forward.</div>
+      </div>
+     </div>
   </footer>
 
   <script>
@@ -712,16 +754,22 @@
       }
 
 
-      // Survey analytics: upload a Google Forms CSV export. No sample or fabricated values are shown.
-      const surveyInput = document.getElementById('surveyCsvInput');
-      const ageSelect = document.getElementById('ageColumnSelect');
-      const interestSelect = document.getElementById('interestColumnSelect');
-      const surveyMapping = document.getElementById('surveyMapping');
-      const surveyUploadStatus = document.getElementById('surveyUploadStatus');
-      const surveyRows = { headers: [], records: [] };
+      // Survey analytics: load the local Google Forms export from Poll.csv.
+      // Keep Poll.csv in the same directory as index.html and run the site through start-preview.bat.
+      const surveySourceStatus = document.getElementById('surveySourceStatus');
+      const surveyQuestions = [
+        { key: 'car', header: 'Do you own a car?' },
+        { key: 'ev', header: 'Do you own a EV?' },
+        { key: 'buy', header: 'Would you be willing to buy a EV?' },
+        { key: 'extra', header: 'Would you be more willing to buy a EV if you could get extra kilometers without going to a charging station in case of an emergency or otherwise?' }
+      ];
+      const chartColors = ['#c6b4e6', '#8e7ca8', '#6d627e', '#514b59', '#b6c7b7', '#bd927f', '#7f9ca0'];
 
       function parseCSV(text) {
-        const rows = []; let row = []; let field = ''; let quoted = false;
+        const rows = [];
+        let row = [];
+        let field = '';
+        let quoted = false;
         for (let i = 0; i < text.length; i++) {
           const ch = text[i];
           if (quoted) {
@@ -734,140 +782,119 @@
           else if (ch !== '\r') field += ch;
         }
         if (field.length || row.length) { row.push(field); rows.push(row); }
-        return rows.filter(r => r.some(cell => String(cell).trim() !== ''));
+        return rows.filter(cells => cells.some(cell => String(cell).trim() !== ''));
       }
 
-      function populateColumnSelect(select, headers, preferredIndex) {
-        select.replaceChildren();
-        select.add(new Option('Select a column', '-1'));
-        headers.forEach((header, index) => select.add(new Option(`${header || `Column ${index + 1}`}`, String(index))));
-        select.value = preferredIndex >= 0 ? String(preferredIndex) : '-1';
+      function answerCategory(value) {
+        const raw = String(value ?? '').trim();
+        if (!raw) return null;
+        const lower = raw.toLowerCase();
+        if (/\b(maybe|not sure|unsure|depends|possibly|perhaps|neutral)\b/.test(lower)) return 'Maybe / depends';
+        if (/^(no\b|not\b)|\b(do not|don't|would not|wouldn't|not interested|never|unlikely)\b/.test(lower)) return 'No';
+        if (/^(yes\b)|\b(definitely|certainly|absolutely|likely|i do|i would|would buy|would use)\b/.test(lower)) return 'Yes';
+        return raw;
       }
 
-      function findHeader(headers, pattern) {
-        return headers.findIndex(header => pattern.test(String(header || '').toLowerCase()));
-      }
+      function renderSurveyCard(question, headers, records) {
+        const card = question.key;
+        const headerIndex = headers.findIndex(header => header.trim().toLowerCase() === question.header.toLowerCase());
+        const chart = document.getElementById(`${card}Chart`);
+        const totalNode = document.getElementById(`${card}Total`);
+        const legend = document.getElementById(`${card}Legend`);
+        const status = document.getElementById(`${card}Status`);
+        const hint = document.getElementById(`${card}Hint`);
 
-      function parseNumericAge(value) {
-        const cleaned = String(value ?? '').trim();
-        if (!/^\d{1,2}(?:\s*(?:years?|yrs?))?$/i.test(cleaned)) return null;
-        const n = Number.parseInt(cleaned, 10);
-        return n >= 10 && n <= 100 ? n : null;
-      }
-
-      function classifyInterest(value) {
-        const v = String(value ?? '').trim().toLowerCase();
-        if (!v) return null;
-        if (/\b(no|not interested|unlikely|would not|do not|don't|never)\b/.test(v)) return 'no';
-        if (/\b(maybe|not sure|unsure|possibly|perhaps|might|depends|neutral)\b/.test(v)) return 'maybe';
-        if (/\b(yes|interested|likely|definitely|would use|would buy|very interested)\b/.test(v)) return 'yes';
-        return 'maybe';
-      }
-
-      function median(values) {
-        if (!values.length) return null;
-        const sorted = [...values].sort((a, b) => a - b);
-        const mid = Math.floor(sorted.length / 2);
-        return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-      }
-
-      function updateSurvey() {
-        if (!surveyRows.records.length) return;
-        const ageIndex = Number(ageSelect.value);
-        const interestIndex = Number(interestSelect.value);
-        const counts = { yes: 0, maybe: 0, no: 0 };
-        if (interestIndex < 0) {
-          const chart = document.getElementById('interestChart');
+        if (headerIndex < 0) {
+          status.textContent = 'Column not found';
+          totalNode.textContent = '—';
           chart.style.background = 'conic-gradient(#383440 0deg 360deg)';
-          chart.setAttribute('aria-label', 'Survey interest chart; select an interest-response column');
-          document.getElementById('interestTotal').textContent = '—';
-          document.getElementById('yesCount').textContent = '—';
-          document.getElementById('maybeCount').textContent = '—';
-          document.getElementById('noCount').textContent = '—';
-          document.getElementById('yesPct').textContent = 'awaiting column';
-          document.getElementById('maybePct').textContent = 'awaiting column';
-          document.getElementById('noPct').textContent = 'awaiting column';
-          document.getElementById('responseMetric').textContent = '—';
-          document.getElementById('interestMetric').textContent = '—';
-          document.getElementById('medianAgeMetric').textContent = '—';
-          document.getElementById('ageGroupMetric').textContent = '—';
-          document.getElementById('ageBars').innerHTML = '<p class="survey-empty">Choose the age column to calculate the respondent profile.</p>';
-          document.getElementById('surveyState').textContent = 'Select interest column';
-          document.getElementById('interestHint').textContent = 'Choose the column containing the answer to your interest question.';
-          return;
+          chart.setAttribute('aria-label', `${question.header} column not found in Poll.csv`);
+          legend.replaceChildren();
+          const message = document.createElement('p');
+          message.className = 'survey-empty';
+          message.textContent = 'The matching question header was not found in Poll.csv.';
+          legend.append(message);
+          hint.textContent = 'Check that the CSV header matches the Google Forms question exactly.';
+          return { total: 0, missing: true };
         }
-        const ages = [];
-        surveyRows.records.forEach(record => {
-          const category = classifyInterest(record[interestIndex]);
-          if (category) counts[category]++;
-          const age = parseNumericAge(record[ageIndex]);
-          if (age !== null) ages.push(age);
-        });
-        const total = counts.yes + counts.maybe + counts.no;
-        const yesPct = total ? counts.yes / total * 100 : 0;
-        const maybePct = total ? counts.maybe / total * 100 : 0;
-        const noPct = total ? counts.no / total * 100 : 0;
-        const chart = document.getElementById('interestChart');
-        chart.style.background = total
-          ? `conic-gradient(#c6b4e6 0% ${yesPct}%, #81738f ${yesPct}% ${yesPct + maybePct}%, #514b59 ${yesPct + maybePct}% 100%)`
-          : 'conic-gradient(#383440 0deg 360deg)';
-        chart.setAttribute('aria-label', `Survey responses: ${counts.yes} interested, ${counts.maybe} maybe, ${counts.no} not interested`);
-        document.getElementById('interestTotal').textContent = total;
-        document.getElementById('yesCount').textContent = counts.yes;
-        document.getElementById('maybeCount').textContent = counts.maybe;
-        document.getElementById('noCount').textContent = counts.no;
-        document.getElementById('yesPct').textContent = `${yesPct.toFixed(1)}% of responses`;
-        document.getElementById('maybePct').textContent = `${maybePct.toFixed(1)}% of responses`;
-        document.getElementById('noPct').textContent = `${noPct.toFixed(1)}% of responses`;
-        document.getElementById('responseMetric').textContent = total || '0';
-        document.getElementById('interestMetric').textContent = `${counts.yes}`;
-        const med = median(ages);
-        document.getElementById('medianAgeMetric').textContent = med === null ? '—' : (Number.isInteger(med) ? med : med.toFixed(1));
 
-        const bands = [
-          { label: 'Under 18', test: age => age < 18 },
-          { label: '18–24', test: age => age >= 18 && age <= 24 },
-          { label: '25–34', test: age => age >= 25 && age <= 34 },
-          { label: '35–44', test: age => age >= 35 && age <= 44 },
-          { label: '45+', test: age => age >= 45 }
-        ];
-        const bandCounts = bands.map(band => ({ label: band.label, count: ages.filter(band.test).length }));
-        const maxBand = bandCounts.reduce((best, item) => item.count > best.count ? item : best, { label: '—', count: 0 });
-        document.getElementById('ageGroupMetric').textContent = maxBand.count ? maxBand.label : '—';
-        document.getElementById('ageBars').innerHTML = ages.length
-          ? bandCounts.map(item => `<div class="age-row"><span>${item.label}</span><div class="age-track"><div class="age-fill" style="width:${ages.length ? item.count / ages.length * 100 : 0}%"></div></div><span class="age-count">${item.count}</span></div>`).join('')
-          : '<p class="survey-empty">No numeric ages found in the selected column. Choose a column with individual ages to calculate the median.</p>';
-        document.getElementById('surveyState').textContent = `${total} analysed`;
-        document.getElementById('interestHint').textContent = total
-          ? `Based on ${total} usable interest responses from the uploaded file. ${ages.length} numeric age entries were available for the respondent profile.`
-          : 'No usable interest responses were found in the selected column.';
+        const counts = new Map();
+        records.forEach(record => {
+          const category = answerCategory(record[headerIndex]);
+          if (category) counts.set(category, (counts.get(category) || 0) + 1);
+        });
+        const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+        const total = sorted.reduce((sum, entry) => sum + entry[1], 0);
+        totalNode.textContent = String(total);
+        status.textContent = total ? `${total} responses` : 'No responses';
+        legend.replaceChildren();
+
+        if (!total) {
+          chart.style.background = 'conic-gradient(#383440 0deg 360deg)';
+          chart.setAttribute('aria-label', `${question.header}: no responses`);
+          const message = document.createElement('p');
+          message.className = 'survey-empty';
+          message.textContent = 'No non-empty answers for this question yet.';
+          legend.append(message);
+          hint.textContent = 'Blank answers are not included in the question total.';
+          return { total: 0, missing: false };
+        }
+
+        let offset = 0;
+        const stops = [];
+        sorted.forEach(([label, count], index) => {
+          const start = offset;
+          offset += count / total * 100;
+          stops.push(`${chartColors[index % chartColors.length]} ${start.toFixed(3)}% ${offset.toFixed(3)}%`);
+
+          const row = document.createElement('div');
+          row.className = 'legend-row';
+          const dot = document.createElement('i');
+          dot.className = 'legend-dot';
+          dot.style.background = chartColors[index % chartColors.length];
+          const labelWrap = document.createElement('div');
+          labelWrap.textContent = label;
+          const percent = document.createElement('small');
+          percent.textContent = `${(count / total * 100).toFixed(1)}%`;
+          labelWrap.append(percent);
+          const amount = document.createElement('strong');
+          amount.textContent = String(count);
+          row.append(dot, labelWrap, amount);
+          legend.append(row);
+        });
+
+        chart.style.background = `conic-gradient(${stops.join(', ')})`;
+        chart.setAttribute('aria-label', `${question.header}: ${sorted.map(([label, count]) => `${label} ${count}`).join(', ')}`);
+        hint.textContent = `${total} non-empty answers counted. Percentages are based only on people who answered this question.`;
+        return { total, missing: false };
       }
 
-      if (surveyInput) {
-        surveyInput.addEventListener('change', async event => {
-          const file = event.target.files && event.target.files[0];
-          if (!file) return;
-          try {
-            const text = await file.text();
-            const parsed = parseCSV(text.replace(/^\uFEFF/, ''));
-            if (parsed.length < 2) throw new Error('The CSV needs a header row and at least one response row.');
-            surveyRows.headers = parsed[0].map((header, i) => String(header || `Column ${i + 1}`).trim());
-            surveyRows.records = parsed.slice(1).map(row => surveyRows.headers.map((_, i) => row[i] ?? ''));
-            const guessedAge = findHeader(surveyRows.headers, /\bage\b|how old/);
-            const guessedInterest = findHeader(surveyRows.headers, /interest|would you.*(use|buy|purchase)|portable.*(use|buy)/);
-            populateColumnSelect(ageSelect, surveyRows.headers, guessedAge);
-            populateColumnSelect(interestSelect, surveyRows.headers, guessedInterest >= 0 ? guessedInterest : 0);
-            surveyMapping.classList.add('visible');
-            surveyUploadStatus.textContent = `${file.name} · ${surveyRows.records.length} rows loaded`;
-            updateSurvey();
-          } catch (error) {
-            surveyUploadStatus.textContent = error.message || 'Could not read this CSV file.';
-          }
-        });
-        ageSelect.addEventListener('change', updateSurvey);
-        interestSelect.addEventListener('change', updateSurvey);
+      async function loadPollCSV() {
+        try {
+          const response = await fetch('Poll.csv', { cache: 'no-store' });
+          if (!response.ok) throw new Error(`Poll.csv could not be loaded (HTTP ${response.status}).`);
+          const csvText = (await response.text()).replace(/^\uFEFF/, '');
+          const rows = parseCSV(csvText);
+          if (!rows.length) throw new Error('Poll.csv is empty.');
+
+          const headers = rows[0].map(value => String(value ?? '').trim());
+          const records = rows.slice(1).map(row => headers.map((_, index) => row[index] ?? ''));
+          const summaries = surveyQuestions.map(question => renderSurveyCard(question, headers, records));
+          const missingCount = summaries.filter(item => item.missing).length;
+          const totalRows = records.length;
+          surveySourceStatus.textContent = missingCount
+            ? `Poll.csv loaded · ${totalRows} response rows · ${missingCount} of the four requested question columns could not be matched.`
+            : `Source: Poll.csv · ${totalRows} response rows loaded · All four charts are calculated from the local file.`;
+        } catch (error) {
+          surveySourceStatus.textContent = `${error.message} Keep Poll.csv in the same folder as index.html and open the website using start-preview.bat (not by double-clicking index.html).`;
+          surveyQuestions.forEach(question => {
+            document.getElementById(`${question.key}Status`).textContent = 'CSV unavailable';
+            document.getElementById(`${question.key}Hint`).textContent = 'Waiting for the local Poll.csv file.';
+          });
+        }
       }
 
+      loadPollCSV();
 
       if ('IntersectionObserver' in window) {
         const sectionObserver = new IntersectionObserver(entries => {
