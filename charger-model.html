@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vollery // 3D Mobile DC EV Charger</title>
+    <title>Vollery // 3D Car DC EV Charger</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -189,9 +189,25 @@
             background: rgba(139, 92, 246, 0.35);
             border-radius: 4px;
         }
+    
+        /* Embedded presentation mode: the site supplies the surrounding brand UI. */
+        .embed-mode, .embed-mode body { width:100%; height:100%; overflow:hidden; background:#0a090d; }
+        .embed-mode #canvas-container { position:absolute; inset:0; width:100%; height:100%; }
+        .embed-mode header, .embed-mode #toggle-labels-btn, .embed-mode #toggle-rotate-btn,
+        .embed-mode #toggle-ref-btn, .embed-mode #ref-photo-card, .embed-mode #camera-pad,
+        .embed-mode #part-pills-container { display:none !important; }
+        .embed-mode #labels-layer { position:absolute; inset:0; }
+        .embed-mode .pin-badge { font-size:10px; padding:4px 8px; }
+        .embed-mode #info-card { top:auto; bottom:18px; left:18px; width:min(310px,calc(100vw - 36px)); }
+        @media (max-width:600px) {
+          .embed-mode .pin-badge { display:none; }
+          .embed-mode .pin-dot { width:10px; height:10px; }
+          .embed-mode #info-card { bottom:12px; left:12px; padding:12px; }
+        }
     </style>
 </head>
 <body>
+    <script>if(new URLSearchParams(location.search).has("embed")){document.documentElement.classList.add("embed-mode");}</script>
 
     <!-- 3D WebGL Canvas -->
     <div id="canvas-container"></div>
@@ -205,7 +221,7 @@
             <div class="flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#A855F7] shadow-[0_0_12px_#8B5CF6]"></span>
                 <h1 class="text-sm sm:text-base font-semibold tracking-wide text-white">
-                    DC MOBILE CHARGER <span class="text-[#A855F7] font-mono text-xs ml-1">3D</span>
+                    DC CAR CHARGER <span class="text-[#A855F7] font-mono text-xs ml-1">3D</span>
                 </h1>
             </div>
             <p class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-relaxed">
@@ -249,7 +265,7 @@
             </button>
         </div>
         <div class="rounded-xl overflow-hidden bg-white/95 border border-purple-500/30 aspect-square flex items-center justify-center">
-            <img id="ref-img" src="image_efbfe8.png" alt="Mobile DC EV Charger Reference" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/300x300/13131A/A855F7?text=DC+Charger+Ref'">
+            <img id="ref-img" src="assets/lsc1-battery-concept.png" alt="CAR DC EV Charger Reference" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/300x300/13131A/A855F7?text=DC+Charger+Ref'">
         </div>
     </div>
 
@@ -283,7 +299,7 @@
     </div>
 
     <!-- Bottom-Right Directional Camera Pad (Left, Right, Up, Back, Front, Reset) -->
-    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 glass-panel rounded-2xl p-2.5 flex flex-col items-center gap-1.5">
+    <div id="camera-pad" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 glass-panel rounded-2xl p-2.5 flex flex-col items-center gap-1.5">
         <div class="text-[9px] font-mono uppercase tracking-widest text-purple-400/80 mb-0.5">Camera View</div>
         <div class="grid grid-cols-3 gap-1.5">
             <!-- Top-Left: Front View -->
@@ -332,10 +348,10 @@
             {
                 id: 'lcd-display',
                 code: 'MOD // 01',
-                name: 'Top Shrouded LCD Display',
-                shortName: 'LCD Display',
-                description: 'Sun-shielded upper visor protecting a recessed high-brightness touch HMI screen for real-time voltage, current (A), SOC %, and charging session diagnostics.',
-                spec: '7" Anti-Glare HMI Touch',
+                name: 'Top Status Display Concept',
+                shortName: 'Status Display',
+                description: 'Recessed interface concept for operating status, state-of-charge information and session prompts. Final screen size and feature set remain to be specified.',
+                spec: 'Interface layout to be validated',
                 anchor: new THREE.Vector3(0, 1.56, 0.14),
                 camPos: new THREE.Vector3(-0.85, 2.25, 1.15),
                 camTarget: new THREE.Vector3(0, 1.48, 0.12),
@@ -344,10 +360,10 @@
             {
                 id: 'rfid-module',
                 code: 'MOD // 02',
-                name: 'RFID Reader & Status Bezel',
-                shortName: 'RFID Module',
-                description: 'Front sloped authentication unit featuring an illuminated neon-green LED status ring, tempered black glass faceplate, and ISO 14443 contactless card reader.',
-                spec: 'NFC / RFID + RGB Status LED',
+                name: 'User Access & Status Bezel',
+                shortName: 'Status Module',
+                description: 'Front-mounted status panel concept. Reader technology, authentication, lighting and final feature set are not yet part of the validated product requirements.',
+                spec: 'Feature set to be defined',
                 anchor: new THREE.Vector3(0, 1.14, 0.56),
                 camPos: new THREE.Vector3(-0.95, 1.45, 1.65),
                 camTarget: new THREE.Vector3(0, 1.08, 0.45),
@@ -356,10 +372,10 @@
             {
                 id: 'ccs2-gun',
                 code: 'MOD // 03',
-                name: 'CCS2 DC Charging Connector',
-                shortName: 'CCS2 Nozzle',
-                description: 'Ergonomic high-power DC fast-charging pistol grip with dual high-current HV+/HV- pins, communication pilot pins, and top mechanical locking latch.',
-                spec: 'CCS2 Combo // Up to 150A DC',
+                name: 'CCS2 DC Output Connector',
+                shortName: 'CCS2 Connector',
+                description: 'Target output interface from the business brief. Pin configuration, cable rating, interlock and vehicle-protocol compatibility require engineering validation.',
+                spec: 'CCS2 // current rating TBD',
                 anchor: new THREE.Vector3(-0.56, 0.94, 0.62),
                 camPos: new THREE.Vector3(-1.55, 1.15, 1.45),
                 camTarget: new THREE.Vector3(-0.52, 0.92, 0.58),
@@ -370,8 +386,8 @@
                 code: 'MOD // 04',
                 name: 'High-Voltage Output Cable',
                 shortName: 'DC Cable',
-                description: 'Heavy-duty double-insulated flexible black elastomeric DC output cable coiled cleanly around the front holster bracket for tangle-free deployment.',
-                spec: '2×35mm² + Signal // 1000V DC',
+                description: 'Flexible insulated output cable concept routed to the connector holster. Conductor sizing, insulation system, thermal limits and bend radius remain to be engineered.',
+                spec: 'Cable assembly // rating TBD',
                 anchor: new THREE.Vector3(0.32, 0.85, 0.66),
                 camPos: new THREE.Vector3(1.15, 1.15, 1.65),
                 camTarget: new THREE.Vector3(0.15, 0.88, 0.55),
@@ -383,7 +399,7 @@
                 name: 'Ergonomic Push Handle',
                 shortName: 'Push Handle',
                 description: 'Reinforced powder-coated tubular steel rear maneuver bar engineered for effortless single-operator positioning across workshops and fleet depots.',
-                spec: 'Ø28mm Tubular Alloy Steel',
+                spec: 'Trolley handle // geometry TBD',
                 anchor: new THREE.Vector3(0, 1.68, -0.58),
                 camPos: new THREE.Vector3(1.25, 2.05, -1.35),
                 camTarget: new THREE.Vector3(0, 1.55, -0.45),
@@ -392,10 +408,10 @@
             {
                 id: 'ac-plug',
                 code: 'MOD // 06',
-                name: 'Rear 3-Phase AC Input Plug',
-                shortName: '3-Phase Plug',
-                description: 'Industrial IP67 red/orange CEE 5-pin 3-phase input connector and coiled supply cord feeding the internal SiC AC/DC power conversion rectifiers.',
-                spec: '380–480V AC // 3P+N+PE',
+                name: 'Energy Recharge Input Concept',
+                shortName: 'Recharge Input',
+                description: 'Input connection concept for replenishing the internal energy store between uses. The charging source, input power, recharge time and site requirements remain to be designed.',
+                spec: 'Recharge pathway TBD',
                 anchor: new THREE.Vector3(0.45, 1.12, -0.54),
                 camPos: new THREE.Vector3(1.55, 1.35, -1.25),
                 camTarget: new THREE.Vector3(0.35, 1.10, -0.48),
@@ -404,10 +420,10 @@
             {
                 id: 'cooling-vent',
                 code: 'MOD // 07',
-                name: 'Side Thermal Cooling Vent',
-                shortName: 'Cooling Vent',
-                description: 'Perforated honeycomb acoustic-damped ventilation grille enabling forced-air crossflow cooling across internal IGBT/SiC power modules.',
-                spec: 'IP54 Forced-Air Louver Mesh',
+                name: 'Thermal Management Module',
+                shortName: 'Thermal Module',
+                description: 'Ventilation feature shown as a visual placeholder for the pack and power-electronics thermal-management system. Cooling architecture and environmental rating require validation.',
+                spec: 'Thermal design / rating TBD',
                 anchor: new THREE.Vector3(0.37, 0.58, -0.04),
                 camPos: new THREE.Vector3(1.65, 0.85, 0.45),
                 camTarget: new THREE.Vector3(0.35, 0.60, -0.05),
@@ -416,10 +432,10 @@
             {
                 id: 'wheel-assembly',
                 code: 'MOD // 08',
-                name: 'Rear Wheels & Swivel Casters',
-                shortName: 'Mobility Wheels',
+                name: 'Trolley Wheel Assembly',
+                shortName: 'Trolley Wheels',
                 description: 'Dual large-diameter solid rubber rear wheels paired with 360° front swivel polyurethane casters and steel fork brackets for stable mobility.',
-                spec: 'Ø200mm Rear + Ø75mm Front',
+                spec: 'Load rating and geometry TBD',
                 anchor: new THREE.Vector3(0.39, 0.20, -0.36),
                 camPos: new THREE.Vector3(1.45, 0.55, 0.85),
                 camTarget: new THREE.Vector3(0.1, 0.22, -0.1),
@@ -503,7 +519,7 @@
             ctx.fillRect(24, 24, 464, 42);
             ctx.fillStyle = '#F8FAFC';
             ctx.font = 'bold 18px Inter, sans-serif';
-            ctx.fillText('DC FAST CHARGER  //  READY', 40, 51);
+            ctx.fillText('VOLLERY  //  PORTABLE DC CONCEPT', 40, 51);
 
             // Status pill
             ctx.fillStyle = '#22C55E';
@@ -512,7 +528,7 @@
             ctx.fill();
             ctx.fillStyle = '#052E16';
             ctx.font = 'bold 13px monospace';
-            ctx.fillText('ONLINE', 408, 50);
+            ctx.fillText('CONCEPT', 400, 50);
 
             // Telemetry cards
             ctx.fillStyle = '#CBD5E1';
@@ -523,18 +539,18 @@
 
             ctx.fillStyle = '#334155';
             ctx.font = 'bold 16px sans-serif';
-            ctx.fillText('OUTPUT VOLTAGE', 44, 120);
-            ctx.fillText('MAX CURRENT', 286, 120);
+            ctx.fillText('TARGET STORED ENERGY', 44, 120);
+            ctx.fillText('TARGET DC OUTPUT', 286, 120);
 
             ctx.fillStyle = '#0F172A';
             ctx.font = 'bold 46px monospace';
-            ctx.fillText('750 V', 44, 185);
-            ctx.fillText('120 A', 286, 185);
+            ctx.fillText('15 kWh', 44, 185);
+            ctx.fillText('12 kW', 286, 185);
 
             ctx.fillStyle = '#6D28D9';
             ctx.font = '600 15px sans-serif';
-            ctx.fillText('CCS2 CONNECTOR STANDBY', 44, 245);
-            ctx.fillText('TAP RFID TO START', 286, 245);
+            ctx.fillText('CCS2 OUTPUT TARGET', 44, 245);
+            ctx.fillText('SPECS UNDER VALIDATION', 286, 245);
 
             const tex = new THREE.CanvasTexture(canvas);
             tex.anisotropy = 4;
@@ -653,7 +669,7 @@
         scene.add(gridHelper);
 
         // =========================================================================
-        // 4. HIGH-DETAIL 3D PROCEDURAL MODEL OF THE MOBILE DC EV CHARGER
+        // 4. HIGH-DETAIL 3D PROCEDURAL MODEL OF THE CAR DC EV CHARGER
         // =========================================================================
         const chargerGroup = new THREE.Group();
         scene.add(chargerGroup);
@@ -1182,7 +1198,8 @@
         const infoSpec = document.getElementById('info-spec');
 
         let labelsVisible = true;
-        let autoRotateEnabled = false;
+        let autoRotateEnabled = document.documentElement.classList.contains("embed-mode");
+        if (autoRotateEnabled) { controls.autoRotate = true; controls.autoRotateSpeed = 0.55; }
         let activePartId = null;
 
         // Smooth camera flight interpolation state

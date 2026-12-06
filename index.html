@@ -1,226 +1,885 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07070a">
-<title>VOLLERY | Team Vollery — IIT Bombay E-Cell</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07070a;--surface:#0d0d12;--surface2:#12121a;--purple:#8b5cf6;--purple2:#a855f7;--glow:rgba(168,85,247,.32);--text:#f8fafc;--muted:#a6a0af;--line:rgba(168,85,247,.22);--green:#4ade80;--mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans)}body{background:radial-gradient(ellipse at 75% 18%,rgba(91,33,182,.17),transparent 34%),radial-gradient(ellipse at 15% 85%,rgba(126,34,206,.1),transparent 34%),var(--bg)}
-button{font:inherit;color:inherit}#deck{position:relative;width:100%;height:100%;isolation:isolate}.slide{display:none;position:absolute;inset:0;padding:clamp(30px,4.1vw,62px) clamp(30px,5.3vw,82px) 78px;overflow:hidden;animation:rise .36s ease both}.slide.active{display:flex;flex-direction:column}.slide:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(139,92,246,.05),transparent 42%),radial-gradient(circle at 90% 100%,rgba(168,85,247,.08),transparent 30%)}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.topbar{position:absolute;left:clamp(30px,5.3vw,82px);right:clamp(30px,5.3vw,82px);top:17px;display:flex;align-items:center;justify-content:space-between;z-index:20;pointer-events:none}.brand{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.17em;font-weight:800;color:#eadfff}.brand-mark{width:9px;height:9px;background:var(--purple2);border-radius:3px;transform:rotate(45deg);box-shadow:0 0 16px var(--purple2)}.top-meta{font:9px var(--mono);color:#827b8e;letter-spacing:.12em}
-.kicker{display:flex;align-items:center;gap:9px;color:var(--purple2);font:600 9px var(--mono);letter-spacing:.2em;text-transform:uppercase;margin-bottom:11px}.kicker:before{content:"";height:1px;width:25px;background:var(--purple2);box-shadow:0 0 9px var(--purple2)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(58px,9.5vw,132px);letter-spacing:-.075em;line-height:.9;font-weight:800;margin-bottom:18px}h2{font-size:clamp(30px,3.6vw,51px);letter-spacing:-.055em;line-height:1.01;font-weight:700;margin-bottom:12px}h3{font-size:16px;letter-spacing:-.03em;margin-bottom:7px}.lede{font-size:clamp(14px,1.42vw,19px);line-height:1.55;color:#c9c4d1;max-width:760px}.small{font-size:11px;line-height:1.55;color:var(--muted)}.eyebrow{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#a79bb7}.accent{color:var(--purple2)}.green{color:var(--green)}.mono{font-family:var(--mono)}
-.grid{display:grid;gap:13px}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,rgba(17,17,25,.94),rgba(10,10,15,.88));border:1px solid var(--line);border-radius:17px;padding:17px 18px;box-shadow:0 14px 35px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.025);min-width:0}.card.subtle{background:rgba(13,13,18,.58);box-shadow:none}.card p:last-child{margin-bottom:0}.card .eyebrow{margin-bottom:8px}.number{font:500 clamp(25px,2.6vw,36px) var(--mono);letter-spacing:-.07em;color:#fff}.stat-label{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;border:1px solid rgba(168,85,247,.28);background:rgba(139,92,246,.1);font:9px var(--mono);color:#ddceff;letter-spacing:.04em}.tag-dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 9px var(--green)}
-.hero{justify-content:center}.hero-inner{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:center;flex:1}.hero h1{font-size:clamp(70px,11vw,150px);margin-bottom:14px}.hero h1 span{display:block;color:var(--purple2);text-shadow:0 0 44px rgba(168,85,247,.3)}.hero-sub{font-size:clamp(16px,1.8vw,24px);line-height:1.35;color:#e2dce9;max-width:660px}.hero-visual{position:relative;min-height:370px;display:grid;place-items:center}.orb{position:absolute;width:min(36vw,440px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(168,85,247,.25);box-shadow:0 0 70px rgba(139,92,246,.12),inset 0 0 60px rgba(139,92,246,.08)}.orb:before,.orb:after{content:"";position:absolute;inset:10%;border:1px dashed rgba(168,85,247,.24);border-radius:50%;transform:rotateX(67deg) rotateZ(-24deg)}.orb:after{inset:22%;transform:rotateX(67deg) rotateZ(38deg)}.hero-device{position:relative;width:230px;height:320px;filter:drop-shadow(0 30px 42px rgba(0,0,0,.7));transform:perspective(900px) rotateY(-22deg) rotateX(4deg)}.device-body{position:absolute;left:39px;top:57px;width:151px;height:221px;border-radius:13px 13px 18px 18px;background:linear-gradient(110deg,#3e434a,#737982 24%,#4a5057 70%,#25282e);border:1px solid #959ba4;box-shadow:inset 10px 0 16px rgba(255,255,255,.08),inset -12px 0 15px rgba(0,0,0,.35)}.device-top{position:absolute;left:52px;top:30px;width:126px;height:45px;background:linear-gradient(110deg,#666d76,#30343b);border:1px solid #8a929b;border-radius:8px 8px 3px 3px;transform:skewY(-4deg)}.device-screen{position:absolute;left:76px;top:45px;width:82px;height:38px;background:#d9e2e8;border:4px solid #252a32;border-radius:3px;font:6px var(--mono);color:#182331;padding:5px}.device-screen b{display:block;font-size:7px;margin-bottom:3px}.device-rfid{position:absolute;left:82px;top:111px;width:70px;height:84px;border:3px solid #4ade80;border-radius:11px;background:linear-gradient(130deg,#1a1b22,#07080a);box-shadow:0 0 20px rgba(74,222,128,.26)}.device-rfid:after{content:") ))";position:absolute;inset:25px 0 auto;text-align:center;font:18px var(--mono);color:#eef2f5;transform:rotate(90deg)}.device-vent{position:absolute;right:22px;top:139px;width:8px;height:76px;background:repeating-linear-gradient(180deg,#17191d 0 4px,#888f98 4px 5px);border-radius:2px}.device-wheel{position:absolute;top:265px;width:39px;height:39px;border-radius:50%;background:radial-gradient(circle,#717985 0 27%,#20242a 29% 52%,#08090b 55% 100%);border:2px solid #555d67}.device-wheel.left{left:35px}.device-wheel.right{right:24px}.device-cable{position:absolute;left:13px;top:153px;width:83px;height:99px;border:8px solid #101216;border-left-color:transparent;border-radius:50%;transform:rotate(30deg)}.device-gun{position:absolute;left:5px;top:198px;width:23px;height:72px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#101215,#3b4149,#111317);transform:rotate(18deg);border:1px solid #555}.device-handle{position:absolute;left:82px;top:8px;width:115px;height:47px;border:7px solid #333940;border-bottom:0;border-radius:19px 19px 0 0}.visual-caption{position:absolute;bottom:2px;right:0;font:9px var(--mono);letter-spacing:.13em;color:#827a8d}
-.slide-foot{position:absolute;bottom:19px;left:clamp(30px,5.3vw,82px);right:clamp(30px,5.3vw,82px);display:flex;align-items:center;justify-content:space-between;z-index:20}.foot-left{font:8px var(--mono);letter-spacing:.13em;color:#756d80}.foot-right{display:flex;align-items:center;gap:10px}.nav-rail{position:absolute;right:17px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:5px}.nav-dot{border:0;background:transparent;width:22px;height:14px;display:grid;place-items:center;cursor:pointer;padding:0;color:#625b6c;font:7px var(--mono)}.nav-dot:before{content:"";height:3px;width:6px;border-radius:4px;background:#554d60;transition:.2s}.nav-dot.active{color:#d8c6ff}.nav-dot.active:before{width:18px;background:var(--purple2);box-shadow:0 0 9px var(--purple2)}.controls{display:flex;align-items:center;gap:7px}.ctrl{border:1px solid rgba(168,85,247,.25);background:rgba(15,15,22,.88);border-radius:9px;padding:7px 10px;font:10px var(--mono);color:#c5bdce;cursor:pointer}.ctrl:hover{border-color:var(--purple2);background:rgba(139,92,246,.15);color:#fff}.ctrl:disabled{opacity:.3;cursor:default}.progress{height:2px;background:rgba(255,255,255,.07);position:absolute;bottom:0;left:0;right:0;z-index:30}.progress span{display:block;height:100%;width:12.5%;background:linear-gradient(90deg,var(--purple),var(--purple2));box-shadow:0 0 14px var(--purple2);transition:width .3s ease}
-.problem-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;flex:1;align-items:center}.problem-lead{padding:25px 26px;border:1px solid rgba(168,85,247,.24);border-radius:19px;background:linear-gradient(140deg,rgba(50,25,77,.34),rgba(13,13,18,.75))}.problem-lead .bigline{font-size:clamp(22px,2.5vw,34px);line-height:1.14;letter-spacing:-.05em;font-weight:650}.problem-cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.problem-card{min-height:154px}.problem-card .icon{font:10px var(--mono);color:#c4a5fd;margin-bottom:17px}.problem-card p{font-size:11px;line-height:1.5;color:#bcb6c5;margin:0}
-.product-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:17px;flex:1;min-height:0}.product-features{display:flex;flex-direction:column;gap:8px;min-height:0}.feature-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(168,85,247,.16);border-radius:12px;background:rgba(16,16,22,.68)}.feature-icon{width:26px;height:26px;display:grid;place-items:center;flex:0 0 26px;border-radius:8px;background:rgba(168,85,247,.14);color:#c4a5fd;font:10px var(--mono)}.feature-row strong{display:block;font-size:11px;margin-bottom:3px}.feature-row span{display:block;font-size:9.5px;color:var(--muted);line-height:1.4}.model-shell{position:relative;border:1px solid rgba(168,85,247,.35);border-radius:17px;overflow:hidden;background:#07070a;min-height:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}.model-shell iframe{display:block;border:0;width:100%;height:100%;min-height:360px;background:#07070a}.model-label{position:absolute;left:11px;bottom:9px;z-index:2;padding:6px 9px;border:1px solid rgba(168,85,247,.3);border-radius:8px;background:rgba(7,7,10,.82);font:8px var(--mono);color:#cbb4ff;pointer-events:none}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step-card{min-height:150px;position:relative}.step-no{font:10px var(--mono);color:#bd9cff;margin-bottom:17px}.step-card p{font-size:11px;color:#bdb7c7;line-height:1.5;margin:0}.step-arrow{position:absolute;right:15px;top:15px;color:#a855f7;font:18px var(--mono)}.rsa-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;flex:1;align-items:stretch;margin-top:12px}.rsa-list{display:grid;gap:9px}.rsa-row{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid rgba(168,85,247,.19);border-radius:13px;background:rgba(14,14,20,.8)}.rsa-no{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:rgba(168,85,247,.16);color:#d4bcff;font:10px var(--mono);flex:0 0 27px}.rsa-row b{display:block;font-size:12px;margin:1px 0 4px}.rsa-row p{font-size:10px;color:#aaa4b4;line-height:1.45;margin:0}.rsa-metric{display:flex;flex-direction:column;justify-content:space-between}.rsa-metric .number{font-size:46px}.metric-bottom{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric-bottom .card{padding:13px}.metric-bottom .number{font-size:24px}
-.expansion{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;flex:1}.phase-card{padding:18px 18px 17px;display:flex;flex-direction:column;min-height:245px}.phase-card .phase-year{font:10px var(--mono);letter-spacing:.12em;color:#bd9cff;margin-bottom:18px}.phase-card .phase-vol{font:500 clamp(30px,3.2vw,43px) var(--mono);letter-spacing:-.07em}.phase-card p{font-size:11px;line-height:1.5;color:#bdb7c7;margin:12px 0 0}.phase-card .tag{margin-top:auto;align-self:flex-start}.phase-arrow{font-size:23px;color:#a855f7;text-align:center;margin-top:8px}.scale-banner{margin-top:13px;padding:14px 18px;border:1px solid rgba(168,85,247,.27);border-radius:14px;background:linear-gradient(90deg,rgba(88,28,135,.24),rgba(15,15,22,.7));display:flex;justify-content:space-between;align-items:center;gap:16px}.scale-banner b{font-size:13px}.scale-banner span{font:10px var(--mono);color:#d4bcff}
-.econ-table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:14px}.econ-table th{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#95899f;text-align:left;padding:0 10px 5px}.econ-table td{background:rgba(17,17,25,.9);border-top:1px solid rgba(168,85,247,.18);border-bottom:1px solid rgba(168,85,247,.18);padding:13px 10px;font-size:11px;color:#d9d3e0;vertical-align:middle}.econ-table td:first-child{border-left:1px solid rgba(168,85,247,.18);border-radius:11px 0 0 11px;font-weight:650}.econ-table td:last-child{border-right:1px solid rgba(168,85,247,.18);border-radius:0 11px 11px 0}.econ-table .strong{font:500 13px var(--mono);color:white}.econ-table .green{color:var(--green)}.unit-note{font-size:10px;line-height:1.45;color:#aaa2b1;margin-top:9px}.cost-curve{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.cost-point{padding:12px 14px;border:1px solid rgba(168,85,247,.18);border-radius:12px;background:rgba(13,13,18,.75)}.cost-point .number{font-size:25px}.cost-point p{font-size:9px;color:#aaa4b4;margin:4px 0 0;line-height:1.4}
-.projection-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;flex:1;align-items:stretch;margin-top:14px}.projection-table{width:100%;border-collapse:collapse}.projection-table th{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#95899f;text-align:left;padding:10px 8px;border-bottom:1px solid rgba(168,85,247,.22)}.projection-table td{font-size:12px;padding:14px 8px;border-bottom:1px solid rgba(168,85,247,.12);color:#d8d2e0}.projection-table td:first-child{font-weight:650}.projection-table .money{font:500 13px var(--mono);color:white}.projection-total{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.projection-total .card{padding:14px}.projection-total .number{font-size:24px}.revenue-card{display:flex;flex-direction:column;justify-content:space-between}.revenue-card p{font-size:11px;color:#bdb7c7;line-height:1.5}.revenue-card .number{font-size:37px}.bar-set{display:grid;gap:13px;margin-top:18px}.bar-row{display:grid;grid-template-columns:115px 1fr 45px;gap:10px;align-items:center;font-size:10px;color:#d3cdda}.bar-bg{height:9px;border-radius:20px;background:#24202d;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6d28d9,#c084fc)}
-.ask-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;flex:1;align-items:center}.ask-amount{font:600 clamp(46px,6vw,78px) var(--mono);letter-spacing:-.08em;color:white;text-shadow:0 0 35px rgba(168,85,247,.22)}.ask-points{display:grid;gap:9px;margin-top:18px}.ask-point{display:flex;gap:10px;align-items:center;font-size:12px;color:#d4cedb}.ask-point i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(168,85,247,.17);font:10px var(--mono);color:#cfb7ff;font-style:normal}.fund-bars{display:grid;gap:14px;margin-top:15px}.fund-row{display:grid;grid-template-columns:145px 1fr 47px;gap:11px;align-items:center;font-size:10px;color:#d8d2df}.fund-row b{font:500 11px var(--mono);text-align:right}.fund-track{height:8px;border-radius:30px;background:#26212f;overflow:hidden}.fund-track span{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:30px}.closing-line{font-size:clamp(22px,3vw,38px);font-weight:650;letter-spacing:-.05em;line-height:1.12;margin-bottom:12px}.closing-metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.closing-card{padding:18px;border:1px solid rgba(168,85,247,.24);border-radius:16px;background:rgba(17,17,25,.85)}
-@media(max-width:900px){.slide{padding:42px 38px 72px}.hero-inner,.problem-layout,.rsa-layout,.projection-layout,.ask-layout{grid-template-columns:1fr}.hero-visual{display:none}.product-layout{grid-template-columns:1fr}.model-shell{min-height:320px}.product-features{display:grid;grid-template-columns:1fr 1fr}.expansion{gap:8px}.phase-card{padding:14px;min-height:240px}.nav-rail{display:none}.slide-foot{left:34px;right:34px}}
-@media(max-width:620px){.slide{padding:42px 22px 66px}.topbar{left:22px;right:22px}.top-meta{display:none}.hero-inner{display:block}.hero h1{font-size:64px}.hero-visual{display:none}.problem-layout{display:block}.problem-cards,.product-features,.steps,.expansion{grid-template-columns:1fr}.problem-lead{margin-bottom:12px}.problem-card{min-height:0}.product-layout{display:flex;flex-direction:column}.model-shell{min-height:280px}.feature-row{padding:8px}.phase-card{min-height:0}.scale-banner{align-items:flex-start;flex-direction:column}.econ-table{font-size:9px}.econ-table th,.econ-table td{padding:8px 5px}.projection-layout{display:flex;flex-direction:column}.ask-layout{display:block}.fund-row{grid-template-columns:105px 1fr 42px}.slide-foot{left:22px;right:22px}.foot-left{font-size:7px}.foot-right{gap:5px}.ctrl{padding:6px 8px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Vollery is developing a portable, battery-based DC charging solution designed to give electric vehicle drivers more flexibility on the road.">
+  <title>Vollery — Carry confidence further</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090d;
+      --bg-2: #0e0e13;
+      --panel: #14141b;
+      --panel-2: #191820;
+      --line: rgba(255,255,255,.085);
+      --line-strong: rgba(255,255,255,.14);
+      --text: #f3f1f7;
+      --muted: #a6a1ae;
+      --quiet: #77727f;
+      --accent: #a994d6;
+      --accent-strong: #c2b1ed;
+      --accent-soft: rgba(169,148,214,.12);
+      --green: #b6c7b7;
+      --max: 1240px;
+      --radius: 24px;
+      --shadow: 0 28px 90px rgba(0,0,0,.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--bg); }
+    body { margin:0; color:var(--text); background:var(--bg); font-family:'DM Sans',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.19; background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px); background-size:72px 72px; mask-image:linear-gradient(to bottom,black,transparent 72%); }
+    img { display:block; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    ::selection { background:rgba(169,148,214,.35); color:#fff; }
+    .progress { position:fixed; top:0; left:0; width:0; height:2px; z-index:1000; background:linear-gradient(90deg,#8170b4,var(--accent-strong)); box-shadow:0 0 12px rgba(169,148,214,.5); }
+    .container { width:min(var(--max),calc(100% - 64px)); margin-inline:auto; }
+    .section { position:relative; padding:118px 0; border-top:1px solid rgba(255,255,255,.045); }
+    .section.tight { padding:88px 0; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--accent-strong); font:600 10px/1.2 'DM Sans',sans-serif; letter-spacing:.19em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:22px; height:1px; background:var(--accent); opacity:.9; }
+    h1,h2,h3,h4,p { margin-top:0; }
+    h1,h2,h3 { font-family:Manrope,sans-serif; letter-spacing:-.045em; }
+    h1 { font-size:clamp(3.3rem,6vw,5.9rem); line-height:.99; font-weight:700; margin:24px 0 25px; max-width:700px; }
+    h2 { font-size:clamp(2.4rem,4.4vw,4.15rem); line-height:1.05; font-weight:650; margin:18px 0 20px; }
+    h3 { font-size:1.25rem; line-height:1.25; font-weight:650; margin-bottom:12px; }
+    .lead { color:#c5c0cc; font-size:clamp(1.03rem,1.35vw,1.2rem); line-height:1.8; max-width:590px; }
+    .muted { color:var(--muted); }
+    .quiet { color:var(--quiet); }
+    .accent-text { color:var(--accent-strong); }
+    .gradient-text { color:var(--accent-strong); background:linear-gradient(110deg,#e0d6f4 0%,#a994d6 55%,#8d83a4 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .section-head { max-width:760px; margin-bottom:54px; }
+    .section-head.center { text-align:center; margin-inline:auto; }
+    .section-head.center .eyebrow { justify-content:center; }
+    .section-head p { max-width:640px; color:var(--muted); font-size:1.04rem; line-height:1.8; }
+    .section-head.center p { margin-inline:auto; }
+    .btn-row { display:flex; flex-wrap:wrap; align-items:center; gap:13px; margin-top:31px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:49px; padding:0 19px; border-radius:999px; font-size:.88rem; font-weight:700; border:1px solid transparent; transition:transform .25s ease, background .25s ease,border-color .25s ease; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn.primary { background:#e9e3f3; color:#17131e; box-shadow:0 8px 26px rgba(169,148,214,.12); }
+    .btn.primary:hover { background:#fff; }
+    .btn.secondary { border-color:var(--line-strong); color:#e6e1ed; background:rgba(255,255,255,.025); }
+    .btn.secondary:hover { border-color:rgba(194,177,237,.55); background:var(--accent-soft); }
+    .btn svg { width:15px; height:15px; }
+    .site-header { position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid transparent; transition:background .3s ease,border-color .3s ease; }
+    .site-header.scrolled { background:rgba(9,9,13,.82); border-color:var(--line); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .nav-wrap { width:min(1360px,calc(100% - 48px)); height:82px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { display:flex; align-items:center; gap:11px; flex-shrink:0; }
+    .brand img { width:37px; height:37px; object-fit:contain; }
+    .brand-name { font:1000 18px/1 Manrope,sans-serif; letter-spacing:-.055em; }
+    .brand-sub { display:block; margin-top:5px; color:var(--quiet); font-size:8px; line-height:1; letter-spacing:.16em; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:clamp(15px,2.35vw,34px); color:#b9b4c0; font-size:12px; font-weight:600; }
+    .nav-links a { transition:color .2s ease; white-space:nowrap; }
+    .nav-links a:hover,.nav-links a.active { color:#fff; }
+    .nav-cta { min-height:40px; padding:0 16px; font-size:11px; }
+    .menu-toggle { display:none; border:1px solid var(--line-strong); color:var(--text); background:rgba(255,255,255,.04); border-radius:50%; width:42px; height:42px; align-items:center; justify-content:center; cursor:pointer; }
+    .hero { min-height:790px; padding:142px 0 100px; display:flex; align-items:center; overflow:hidden; position:relative; }
+    .hero::before { content:""; position:absolute; width:7100px; height:7100px; right:-100px; top:70px; border-radius:50%; background:radial-gradient(circle,rgba(105,81,149,.17),rgba(105,81,149,0) 68%); pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:center; gap:34px; position:relative; z-index:1; }
+    .hero-copy { padding:28px 0 40px; }
+    .hero-kicker { display:inline-flex; align-items:center; gap:9px; color:#c7c0d3; border:1px solid var(--line-strong); background:rgba(255,255,255,.025); border-radius:99px; padding:8px 12px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+    .hero-kicker span { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(169,148,214,.12); }
+    .hero h1 span { display:block; }
+    .hero-copy .lead { max-width:510px; }
+    .hero-note { margin-top:20px; color:var(--quiet); font-size:11px; max-width:460px; line-height:1.7; }
+    .hero-viewer-wrap { position:relative; min-width:0; }
+    .viewer-shell { position:relative; overflow:hidden; height:610px; border:1px solid rgba(195,1100,222,.2); border-radius:28px; background:#0b0a0f; box-shadow:var(--shadow); isolation:isolate; }
+    .viewer-shell::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:1; border-radius:inherit; box-shadow:inset 0 0 90px rgba(0,0,0,.13); }
+    .viewer-topline { position:absolute; z-index:3; top:17px; left:20px; right:20px; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
+    .viewer-tag { color:#c3bacf; border:1px solid rgba(255,255,255,.13); background:rgba(10,9,14,.64); border-radius:99px; padding:7px 10px; font-size:9px; letter-spacing:.14em; text-transform:uppercase; backdrop-filter:blur(10px); }
+    .viewer-drag { display:flex; align-items:center; gap:7px; color:#aaa2b4; font-size:10px; }
+    .viewer-drag svg { width:14px; height:14px; color:var(--accent); }
+    .viewer-shell iframe { display:block; width:100%; height:100%; border:0; background:#0a090d; }
+    .viewer-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 4px 0; color:var(--quiet); font-size:10px; }
+    .viewer-foot a { color:#c9bddf; border-bottom:1px solid rgba(194,177,237,.35); padding-bottom:2px; }
+    .hero-stats { position:relative; z-index:2; margin-top:62px; padding-top:25px; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:585px; }
+    .hero-stat strong { display:block; color:#f1edf6; font:700 24px/1.2 Manrope,sans-serif; letter-spacing:-.04em; }
+    .hero-stat span { display:block; margin-top:6px; color:var(--quiet); font-size:10px; line-height:1.5; }
+    .hero-stat small { color:#9a91a7; font-size:9px; }
+    .marquee-band { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.018); overflow:hidden; }
+    .marquee-inner { width:min(12100px,calc(100% - 64px)); margin:auto; display:flex; justify-content:space-between; gap:30px; padding:19px 0; color:#928c9a; text-transform:uppercase; letter-spacing:.17em; font-size:9px; white-space:nowrap; }
+    .marquee-inner span { display:inline-flex; align-items:center; gap:12px; }
+    .marquee-inner span::before { content:"✳"; color:#8d7ba9; font-size:10px; }
+    .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+    .problem-copy { position:sticky; top:130px; }
+    .problem-copy p { max-width:520px; color:var(--muted); font-size:1.02rem; line-height:1.85; }
+    .problem-aside { padding-top:5px; }
+    .pain-card { display:grid; grid-template-columns:44px 1fr; gap:18px; padding:23px 0; border-bottom:1px solid var(--line); }
+    .pain-card:first-child { border-top:1px solid var(--line); }
+    .pain-index { color:#8d829e; font:600 11px/1.8 'DM Sans',sans-serif; }
+    .pain-card h3 { font:650 17px/1.3 Manrope,sans-serif; letter-spacing:-.03em; margin-bottom:6px; }
+    .pain-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
+    .quote-line { margin-top:31px; padding-left:18px; border-left:2px solid #8c79b5; color:#e5ddef; font:600 20px/1.45 Manrope,sans-serif; letter-spacing:-.035em; max-width:470px; }
+    .solution-section { background:linear-gradient(1100deg,#0d0d12,#101017 55%,#0d0d12); }
+    .solution-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:72px; align-items:center; }
+    .solution-image { position:relative; overflow:hidden; border:1px solid var(--line-strong); border-radius:25px; background:#121116; box-shadow:var(--shadow); }
+    .solution-image img { width:100%; aspect-ratio:1.2/1; object-fit:cover; filter:saturate(.76) contrast(.97); }
+    .image-caption { display:flex; justify-content:space-between; gap:15px; padding:13px 16px; color:#a7a0ad; font-size:10px; border-top:1px solid var(--line); }
+    .image-caption span:last-child { color:#c0b2dc; }
+    .feature-list { margin-top:30px; display:grid; gap:0; }
+    .feature { display:grid; grid-template-columns:36px 1fr; gap:14px; padding:17px 0; border-bottom:1px solid var(--line); }
+    .feature-icon { width:32px; height:32px; display:grid; place-items:center; color:var(--accent-strong); background:var(--accent-soft); border:1px solid rgba(169,148,214,.16); border-radius:11px; }
+    .feature-icon svg { width:16px; height:16px; }
+    .feature strong { display:block; font:650 14px Manrope,sans-serif; margin-bottom:4px; }
+    .feature p { margin:0; color:var(--muted); font-size:12px; line-height:1.7; }
+    .spec-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; border:1px solid var(--line); border-radius:18px; background:var(--line); overflow:hidden; margin-top:48px; }
+    .spec { padding:21px 20px; background:#111117; }
+    .spec strong { display:block; font:700 26px/1.2 Manrope,sans-serif; letter-spacing:-.05em; }
+    .spec span { color:var(--muted); display:block; font-size:10px; margin-top:7px; }
+    .spec small { display:block; color:var(--quiet); font-size:9px; margin-top:3px; }
+    .use-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .use-card { min-height:205px; padding:21px 18px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); transition:transform .3s ease,border-color .3s ease,background .3s ease; }
+    .use-card:hover { transform:translateY(-5px); border-color:rgba(169,148,214,.32); background:linear-gradient(145deg,rgba(169,148,214,.11),rgba(255,255,255,.02)); }
+    .use-num { color:#8b7b9f; font-size:10px; letter-spacing:.12em; margin-bottom:25px; }
+    .use-card h3 { font-size:15px; }
+    .use-card p { color:var(--muted); font-size:11px; line-height:1.7; margin:0; }
+    .market-note { color:var(--quiet); font-size:10px; margin-top:19px; }
+    .compare-section { background:#0e0e13; }
+    .compare-table-wrap { border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#111117; }
+    .compare-table { width:100%; border-collapse:collapse; text-align:left; }
+    .compare-table th { padding:17px 20px; background:#191821; color:#aaa2b4; font-size:10px; letter-spacing:.13em; text-transform:uppercase; font-weight:600; }
+    .compare-table td { padding:18px 20px; border-top:1px solid var(--line); color:#b9b3c0; font-size:12px; line-height:1.65; vertical-align:top; }
+    .compare-table td:first-child { width:23%; color:#eee9f3; font:650 13px Manrope,sans-serif; }
+    .compare-table tr:last-child td { background:rgba(169,148,214,.065); }
+    .compare-table tr:last-child td:first-child { color:#d6c8ef; }
+    .compare-footnote { color:var(--quiet); font-size:10px; margin-top:16px; }
+    .business-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:start; }
+    .business-copy p { color:var(--muted); font-size:14px; line-height:1.85; }
+    .model-steps { display:grid; gap:18px; margin-top:31px; }
+    .model-step { display:flex; gap:13px; align-items:flex-start; color:#d7d1df; font-size:13px; }
+    .step-mark { flex-shrink:0; width:25px; height:25px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(169,148,214,.3); color:#c7b7e3; font-size:10px; }
+    .finance-panel { background:linear-gradient(145deg,#191720,#111117); border:1px solid rgba(194,177,237,.18); border-radius:24px; padding:28px; box-shadow:var(--shadow); }
+    .finance-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+    .finance-top .label { color:#a69cac; font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+    .finance-top .price { display:block; font:700 clamp(2.4rem,4vw,3.6rem)/1.1 Manrope,sans-serif; letter-spacing:-.065em; margin-top:7px; }
+    .target-tag { padding:7px 10px; color:#d6c9eb; background:rgba(169,148,214,.1); border:1px solid rgba(169,148,214,.2); border-radius:99px; font-size:9px; white-space:nowrap; }
+    .cost-lines { display:grid; gap:13px; padding:22px 0; }
+    .cost-row { display:flex; justify-content:space-between; gap:15px; color:#b8b2c0; font-size:12px; }
+    .cost-row strong { color:#f0ebf5; font-weight:600; }
+    .cost-row.total { padding-top:15px; border-top:1px solid var(--line); color:#e4dbea; }
+    .cost-row.total strong { color:#fff; font:700 17px Manrope,sans-serif; }
+    .finance-bottom { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .finance-metric { background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:15px; padding:15px; }
+    .finance-metric strong { display:block; font:700 22px Manrope,sans-serif; letter-spacing:-.04em; }
+    .finance-metric span { display:block; color:var(--muted); font-size:10px; margin-top:5px; }
+    .finance-caveat { color:#8e8795; font-size:10px; line-height:1.7; margin:18px 0 0; }
+    .validation-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .validation-card { padding:23px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.025); }
+    .validation-card .index { display:block; color:#9886b9; font:600 10px 'DM Sans',sans-serif; letter-spacing:.13em; margin-bottom:23px; }
+    .validation-card h3 { font-size:16px; }
+    .validation-card p { color:var(--muted); font-size:12px; line-height:1.75; margin:0; }
+    .engineering-note { margin-top:22px; border:1px solid rgba(169,148,214,.2); background:rgba(169,148,214,.055); border-radius:17px; padding:18px 20px; color:#bcb4c6; font-size:11px; line-height:1.8; }
+    .engineering-note strong { color:#e3d9f3; }
+    .swot-grid { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:22px; overflow:hidden; gap:1px; background:var(--line); }
+    .swot-card { background:#111117; min-height:235px; padding:27px; }
+    .swot-head { display:flex; align-items:center; gap:12px; margin-bottom:17px; }
+    .swot-letter { width:33px; height:33px; display:grid; place-items:center; border-radius:10px; background:var(--accent-soft); color:#d0c0eb; font:700 14px Manrope,sans-serif; }
+    .swot-head h3 { margin:0; font-size:16px; }
+    .swot-card ul { margin:0; padding-left:17px; color:var(--muted); font-size:12px; line-height:1.9; }
+    .roadmap { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin-top:55px; }
+    .roadmap::before { content:""; position:absolute; top:16px; left:4%; right:4%; height:1px; background:linear-gradient(90deg,#685a82,rgba(169,148,214,.17)); }
+    .roadmap-item { position:relative; padding:0 22px 0 0; }
+    .roadmap-dot { width:33px; height:33px; display:grid; place-items:center; position:relative; z-index:1; border-radius:50%; background:#18151f; color:#d1c3e9; border:1px solid rgba(169,148,214,.45); box-shadow:0 0 0 7px var(--bg); font-size:10px; }
+    .roadmap-item h3 { font-size:15px; margin:24px 0 8px; }
+    .roadmap-item p { color:var(--muted); font-size:11px; line-height:1.75; margin:0; }
+    .roadmap-caption { margin-top:35px; color:var(--quiet); font-size:10px; }
+    .team-section { background:#0e0e13; }
+    .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:860px; margin:auto; }
+    .team-card { display:flex; align-items:center; gap:17px; border:1px solid var(--line); background:#131319; border-radius:18px; padding:22px; }
+    .team-avatar { flex-shrink:0; width:45px; height:45px; display:grid; place-items:center; border-radius:14px; background:linear-gradient(145deg,#65567d,#30293b); color:#eee7f7; font:700 14px Manrope,sans-serif; }
+    .team-card strong { display:block; font:650 14px Manrope,sans-serif; }
+    .team-card span { display:block; color:var(--quiet); font-size:10px; margin-top:4px; }
+    .vision { padding:130px 0 115px; text-align:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at center 110%,rgba(102,78,145,.25),transparent 60%),#0a090e; border-top:1px solid var(--line); }
+    .vision::before { content:""; position:absolute; inset:0; background-image:linear-gradient(90deg,transparent 49.9%,rgba(255,255,255,.025) 50%,transparent 50.1%); pointer-events:none; }
+    .vision .container { position:relative; }
+    .vision h2 { max-width:900px; margin:20px auto 23px; font-size:clamp(2.8rem,6.5vw,6rem); }
+    .vision p { max-width:660px; margin:0 auto; color:#b6aeba; font-size:15px; line-height:1.85; }
+    .slogan { margin:49px auto 0; max-width:900px; font:700 clamp(1.35rem,2.4vw,2.1rem)/1.35 Manrope,sans-serif; letter-spacing:-.04em; color:#e8dff4; }
+    .slogan span { color:var(--accent-strong); }
+    .footer { padding:35px 0; border-top:1px solid var(--line); background:#0100100b; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .footer-left { display:flex; align-items:center; gap:11px; }
+    .footer-left img { width:29px; height:29px; object-fit:contain; }
+    .footer-left strong { font:1000 15px Manrope,sans-serif; }
+    .footer-note { color:var(--quiet); font-size:10px; }
+    .footer-links { display:flex; gap:20px; color:#a49eaa; font-size:10px; }
+    .footer-links a:hover { color:#fff; }
+    .fine-print { margin:16px 0 0; color:#706b76; font-size:9px; line-height:1.7; }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in-view { opacity:1; transform:translateY(0); }
+    .reveal.delay-1 { transition-delay:.1s; }
+    .reveal.delay-2 { transition-delay:.2s; }
+    .reveal.delay-3 { transition-delay:.3s; }
+    @media (max-width:1100px) {
+      .nav-links { gap:15px; font-size:11px; }
+      .hero-grid { grid-template-columns:.9fr 1.1fr; gap:20px; }
+      .viewer-shell { height:550px; }
+      .use-grid { grid-template-columns:repeat(3,1fr); }
+      .use-card:nth-child(4),.use-card:nth-child(5) { min-height:1100px; }
+    }
+    @media (max-width:850px) {
+      .container { width:min(100% - 42px,var(--max)); }
+      .nav-wrap { width:calc(100% - 36px); height:72px; }
+      .menu-toggle { display:flex; }
+      .nav-cta { display:none; }
+      .nav-links { display:none; position:absolute; top:72px; left:18px; right:18px; padding:17px; background:rgba(15,14,20,.97); border:1px solid var(--line-strong); border-radius:18px; box-shadow:var(--shadow); flex-direction:column; align-items:stretch; gap:0; }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:12px 9px; border-bottom:1px solid var(--line); font-size:13px; }
+      .nav-links a:last-child { border-bottom:0; }
+      .hero { padding-top:125px; min-height:auto; }
+      .hero-grid { grid-template-columns:1fr; gap:38px; }
+      .hero-copy { padding:12px 0 0; }
+      .hero h1 { max-width:7100px; font-size:clamp(3.5rem,9vw,5.2rem); }
+      .hero-stats { margin-top:35px; }
+      .viewer-shell { height:min(68vw,590px); min-height:420px; }
+      .problem-grid,.solution-grid,.business-grid { grid-template-columns:1fr; gap:42px; }
+      .problem-copy { position:static; }
+      .solution-grid { gap:35px; }
+      .solution-image { max-width:700px; }
+      .section { padding:92px 0; }
+      .section.tight { padding:75px 0; }
+      .validation-grid { grid-template-columns:1fr 1fr; }
+      .roadmap { grid-template-columns:1fr 1fr; row-gap:42px; }
+      .roadmap::before { display:none; }
+      .roadmap-item { padding-right:15px; }
+      .roadmap-dot { box-shadow:0 0 0 6px var(--bg); }
+    }
+    @media (max-width:600px) {
+      html { scroll-padding-top:100px; }
+      .container { width:calc(100% - 36px); }
+      .section { padding:78px 0; }
+      .section.tight { padding:65px 0; }
+      h2 { font-size:2.55rem; }
+      .section-head { margin-bottom:37px; }
+      .hero { padding:112px 0 55px; }
+      .hero h1 { font-size:clamp(3rem,13vw,4.2rem); }
+      .hero-copy .lead { font-size:1rem; }
+      .hero-stats { gap:13px; margin-top:33px; padding-top:21px; }
+      .hero-stat strong { font-size:20px; }
+      .hero-stat span { font-size:9px; }
+      .viewer-shell { height:440px; min-height:0; border-radius:20px; }
+      .viewer-topline { top:12px; left:12px; right:12px; }
+      .viewer-tag { font-size:8px; }
+      .viewer-drag { font-size:0; }
+      .viewer-foot { font-size:9px; }
+      .marquee-inner { width:calc(100% - 36px); overflow:auto; justify-content:flex-start; gap:26px; }
+      .pain-card { grid-template-columns:30px 1fr; gap:12px; }
+      .solution-image img { aspect-ratio:1/1; }
+      .spec-strip { grid-template-columns:1fr 1fr; }
+      .spec { padding:17px; }
+      .spec strong { font-size:23px; }
+      .use-grid { grid-template-columns:1fr 1fr; }
+      .use-card { min-height:1100px; padding:17px 15px; }
+      .use-card:last-child { grid-column:1/-1; min-height:150px; }
+      .compare-table-wrap { overflow-x:auto; }
+      .compare-table { min-width:650px; }
+      .finance-panel { padding:21px; }
+      .finance-top { flex-direction:column; }
+      .validation-grid { grid-template-columns:1fr; }
+      .swot-grid { grid-template-columns:1fr; }
+      .swot-card { min-height:0; padding:22px; }
+      .roadmap { grid-template-columns:1fr; gap:28px; margin-top:37px; }
+      .roadmap-item { display:grid; grid-template-columns:36px 1fr; gap:0 13px; padding:0; }
+      .roadmap-dot { grid-row:1/3; }
+      .roadmap-item h3 { margin:2px 0 7px; }
+      .roadmap-item p { grid-column:2; }
+      .team-grid { grid-template-columns:1fr; max-width:420px; }
+      .vision { padding:92px 0 84px; }
+      .vision h2 { font-size:3rem; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .footer-links { flex-wrap:wrap; }
+      .btn-row .btn { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+
+    /* Brand mark: the supplied white-backed logo sits cleanly inside a compact circle. */
+    .brand img { width:38px; height:38px; flex:0 0 38px; object-fit:contain; border-radius:50%; background:#fff; padding:3px; border:1px solid rgba(255,255,255,.18); box-shadow:0 3px 16px rgba(0,0,0,.24); }
+    .footer-left img { width:30px; height:30px; flex:0 0 30px; object-fit:contain; border-radius:50%; background:#fff; padding:2px; }
+    .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
+    .hero-copy { min-width:0; }
+    .hero h1 { max-width:none; width:100%; font-size:clamp(3.05rem,4.75vw,5rem); letter-spacing:-.055em; overflow:visible; }
+    .hero h1 span { display:block; width:max-content; max-width:100%; padding-right:.08em; }
+    .problem-aside { align-self:center; padding-top:0; }
+    .solution-image { justify-self:center; width:100%; display:grid; place-items:center; }
+    .solution-image img { width:100%; }
+    .social-link { display:inline-flex; align-items:center; gap:8px; color:#c8b9e2; }
+    .social-link svg { width:14px; height:14px; }
+    .survey-section { background:linear-gradient(1100deg,#0c0c11,#101017 50%,#0d0d12); }
+    .survey-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
+    .survey-card { border:1px solid var(--line); background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); border-radius:22px; padding:25px; min-width:0; }
+    .survey-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .survey-card-head .mini-label { display:block; color:#9688aa; font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:7px; }
+    .survey-card-head h3 { margin:0; font-size:19px; }
+    .survey-state { flex:0 0 auto; border:1px solid rgba(169,148,214,.2); background:rgba(169,148,214,.08); color:#cbbde2; border-radius:99px; padding:7px 10px; font-size:9px; }
+    .interest-viz { display:flex; align-items:center; justify-content:center; gap:36px; padding:28px 6px 18px; }
+    .interest-donut { width:190px; height:190px; flex:0 0 190px; border-radius:50%; position:relative; display:grid; place-items:center; background:conic-gradient(#383440 0deg 360deg); transition:background .35s ease; }
+    .interest-donut::after { content:""; position:absolute; inset:24px; background:#15141b; border:1px solid rgba(255,255,255,.06); border-radius:50%; }
+    .donut-center { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    .donut-center strong { font:700 33px/1 Manrope,sans-serif; letter-spacing:-.06em; }
+    .donut-center span { color:var(--muted); font-size:10px; margin-top:7px; }
+    .interest-legend { display:grid; gap:15px; min-width:145px; }
+    .legend-row { display:grid; grid-template-columns:9px 1fr auto; gap:9px; align-items:center; color:#c5bfcc; font-size:11px; }
+    .legend-dot { width:8px; height:8px; border-radius:50%; }
+    .legend-row strong { color:#f2edf7; font:650 12px Manrope,sans-serif; }
+    .legend-row small { display:block; color:var(--quiet); font-size:9px; margin-top:3px; }
+    .survey-hint { color:var(--quiet); font-size:10px; line-height:1.65; margin:6px 0 0; }
+    .survey-metrics { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:19px; }
+    .survey-metric { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:15px; padding:16px; min-width:0; }
+    .survey-metric strong { display:block; color:#f0ebf5; font:700 25px/1.1 Manrope,sans-serif; letter-spacing:-.045em; overflow-wrap:anywhere; }
+    .survey-metric span { display:block; color:var(--muted); font-size:10px; margin-top:7px; line-height:1.45; }
+    .age-profile { margin-top:20px; padding-top:18px; border-top:1px solid var(--line); }
+    .age-profile h4 { margin:0 0 14px; color:#ddd6e7; font:650 12px Manrope,sans-serif; }
+    .age-bars { display:grid; gap:11px; }
+    .age-row { display:grid; grid-template-columns:65px 1fr 25px; gap:10px; align-items:center; color:var(--muted); font-size:9px; }
+    .age-track { height:7px; background:#292630; border-radius:99px; overflow:hidden; }
+    .age-fill { height:100%; width:0; background:linear-gradient(90deg,#76648f,#c3b2e4); border-radius:99px; transition:width .45s ease; }
+    .age-count { text-align:right; color:#d9d1e3; font-variant-numeric:tabular-nums; }
+    .survey-import { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; margin-top:17px; padding:22px 24px; border:1px solid rgba(169,148,214,.2); background:rgba(169,148,214,.055); border-radius:18px; }
+    .survey-import h3 { margin:0 0 6px; font-size:15px; }
+    .survey-import p { color:var(--muted); font-size:11px; line-height:1.7; margin:0; }
+    .survey-upload-controls { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+    .upload-btn { display:inline-flex; justify-content:center; align-items:center; gap:9px; border-radius:99px; padding:12px 17px; color:#1a1620; background:#e7e0f1; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; transition:transform .2s ease,background .2s ease; }
+    .upload-btn:hover { transform:translateY(-2px); background:#fff; }
+    .upload-status { color:#a89daf; font-size:9px; text-align:right; max-width:250px; }
+    .survey-mapping { display:none; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+    .survey-mapping.visible { display:grid; }
+    .mapping-field { display:grid; gap:6px; color:#bcb4c6; font-size:10px; }
+    .mapping-field select { width:100%; padding:10px 12px; background:#111017; color:#eee8f5; border:1px solid var(--line-strong); border-radius:10px; font:inherit; }
+    .survey-caveat { color:#77717e; font-size:9px; line-height:1.7; margin:14px 0 0; }
+    .survey-empty { color:var(--quiet); font-size:10px; }
+    @media (max-width:1100px) {
+      .hero h1 { font-size:clamp(3rem,4.5vw,4.7rem); }
+      .interest-viz { gap:20px; }
+      .interest-donut { width:160px; height:160px; flex-basis:160px; }
+    }
+    @media (max-width:850px) {
+      .hero-grid { grid-template-columns:1fr; }
+      .hero h1 { font-size:clamp(3.4rem,9vw,5.1rem); }
+      .survey-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .brand img { width:35px; height:35px; flex-basis:35px; }
+      .hero h1 { font-size:clamp(2.8rem,12vw,4.1rem); }
+      .hero h1 span { width:auto; }
+      .interest-viz { flex-direction:column; gap:22px; }
+      .interest-legend { width:100%; max-width:2100px; }
+      .survey-card { padding:19px; }
+      .survey-metrics { gap:8px; }
+      .survey-metric { padding:13px; }
+      .survey-metric strong { font-size:22px; }
+      .survey-import { grid-template-columns:1fr; gap:17px; padding:19px; }
+      .survey-upload-controls { align-items:flex-start; }
+      .upload-status { text-align:left; }
+      .survey-mapping { grid-template-columns:1fr; }
+      .problem-aside { align-self:stretch; }
+    }
+
+  </style>
 </head>
 <body>
-<div id="deck">
-  <div class="topbar"><div class="brand"><span class="brand-mark"></span> TEAM VOLLERY</div><div class="top-meta">IIT BOMBAY E-CELL</div></div>
-
-  <section class="slide hero active" data-title="Team Vollery">
-    <div class="hero-inner">
-      <div>
-        <div class="kicker">01 / TEAM VOLLERY</div>
-        <h1><span>VOLLERY</span></h1>
-        <p class="hero-sub">DC charging that moves with the operation.</p>
-        <p class="lede" style="max-width:630px;margin-top:14px">A relocatable DC charging unit built for EV service operations — starting with roadside-assistance partners and scaling into the consumer market.</p>
-        <div class="closing-metrics"><span class="tag"><span class="tag-dot"></span> MOBILE DC CHARGING</span><span class="tag">RSA FIRST → CONSUMERS NEXT</span></div>
-        <div style="margin-top:30px;font:9px var(--mono);letter-spacing:.14em;color:#82798d">7-MINUTE INVESTOR PRESENTATION · IIT BOMBAY E-CELL</div>
-      </div>
-      <div class="hero-visual" aria-hidden="true"><div class="orb"></div><div class="hero-device"><div class="device-handle"></div><div class="device-top"></div><div class="device-screen"><b>VOLLERY DC</b>750 V · 120 A<br>READY / ONLINE</div><div class="device-body"></div><div class="device-rfid"></div><div class="device-vent"></div><div class="device-cable"></div><div class="device-gun"></div><div class="device-wheel left"></div><div class="device-wheel right"></div></div><div class="visual-caption">RELOCATABLE DC CHARGING / VOLLERY</div></div>
+  <div class="progress" id="progress"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Vollery home">
+        <img src="logo.png" alt="Vollery logo">
+        <span><span class="brand-name">vollery</span><span class="brand-sub">Power, carried forward</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#team">Team</a>
+        <a href="#challenge">Challenge</a>
+        <a href="#solution">Solution</a>
+        <a href="#insights">Survey</a>
+        <a href="#market">Market</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <a class="btn primary nav-cta" href="#vision">Explore Vollery <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
-    <div class="slide-foot"><div class="foot-left"></div><div class="foot-right"><span class="mono" style="font-size:9px;color:#82798d"></span></div></div>
-  </section>
+  </header>
 
-  <section class="slide" data-title="The Opportunity">
-    <div class="kicker">02 / THE OPPORTUNITY</div><h2>Charging is fixed.<br><span class="accent">Operations keep moving.</span></h2>
-    <div class="problem-layout">
-      <div class="problem-lead"><div class="eyebrow">THE CUSTOMER GAP</div><div class="bigline">EV service operators need flexible charging access across multiple vehicles, bays and operating locations.</div><p class="lede" style="font-size:13px;margin:15px 0 0">Vollery brings the charging unit to the vehicle — instead of requiring every charging position to have its own permanent unit.</p></div>
-      <div class="problem-cards">
-        <div class="card problem-card"><div class="icon">01 / FIXED INFRASTRUCTURE</div><h3>One charger, one position</h3><p>Fixed charging points can leave other bays waiting when vehicle demand shifts.</p></div>
-        <div class="card problem-card"><div class="icon">02 / MULTI-VEHICLE OPERATIONS</div><h3>Demand moves around</h3><p>Workshops and service hubs handle different vehicles across changing work areas.</p></div>
-        <div class="card problem-card"><div class="icon">03 / RSA NETWORKS</div><h3>Partners need capability</h3><p>Roadside-assistance companies are building EV support into their service offering.</p></div>
-        <div class="card problem-card"><div class="icon">04 / OUR OPENING</div><h3>Flexible DC access</h3><p>A repositionable unit can support charging workflows across multiple suitable positions.</p></div>
-      </div>
-    </div>
-    <div class="slide-foot"><div class="foot-left">OUR WEDGE: EV SERVICE OPERATORS AND ROADSIDE-ASSISTANCE PARTNERS</div><div class="foot-right"></div></div>
-  </section>
-
-  <section class="slide" data-title="The Vollery Product">
-    <div class="kicker">03 / THE VOLLERY PRODUCT</div><h2>One mobile unit. A complete DC charging interface.</h2>
-    <div class="product-layout">
-      <div class="product-features">
-        <p class="small" style="margin:0 0 2px">Explore the interactive product model. Drag to rotate and select a label to inspect each module.</p>
-        <div class="feature-row"><div class="feature-icon">01</div><div><strong>7″ display</strong><span>Live charging information and session status.</span></div></div>
-        <div class="feature-row"><div class="feature-icon">02</div><div><strong>RFID / NFC access</strong><span>Contactless user authentication.</span></div></div>
-        <div class="feature-row"><div class="feature-icon">03</div><div><strong>CCS2 connector</strong><span>DC charging interface for compatible EVs.</span></div></div>
-        <div class="feature-row"><div class="feature-icon">04</div><div><strong>Integrated mobility</strong><span>Wheels, swivel casters and an ergonomic push handle.</span></div></div>
-        <div class="feature-row"><div class="feature-icon">05</div><div><strong>Thermal design</strong><span>Ventilated enclosure around the power electronics.</span></div></div>
-        <div class="feature-row"><div class="feature-icon">06</div><div><strong>Operator-ready layout</strong><span>Coiled cable, connector holster and status interface.</span></div></div>
-      </div>
-      <div class="model-shell"><iframe src="charger-model.html" title="Interactive Vollery 3D charger model" loading="lazy" allow="fullscreen"></iframe><div class="model-label">INTERACTIVE 3D PRODUCT MODEL</div></div>
-    </div>
-    <div class="slide-foot"><div class="foot-left">VOLLERY · MOBILE DC CHARGER</div><div class="foot-right"></div></div>
-  </section>
-
-  <section class="slide" data-title="RSA-First Go-to-Market">
-    <div class="kicker">04 / GO-TO-MARKET · PHASE 1</div><h2>Start with roadside-assistance companies.</h2>
-    <p class="lede" style="font-size:14px;margin-bottom:6px">Our first customers are established RSA operators. We sell directly to partners, deploy through their service networks and build capital through repeat unit orders.</p>
-    <div class="rsa-layout">
-      <div class="rsa-list">
-        <div class="rsa-row"><div class="rsa-no">01</div><div><b>Win anchor partners</b><p>Pitch operations heads and secure initial purchase commitments from roadside-assistance companies.</p></div></div>
-        <div class="rsa-row"><div class="rsa-no">02</div><div><b>Deploy the first batch</b><p>Supply units to partner service hubs, workshops and operating locations.</p></div></div>
-        <div class="rsa-row"><div class="rsa-no">03</div><div><b>Build repeat orders</b><p>Use partner experience and service performance to expand across their wider networks.</p></div></div>
-        <div class="rsa-row"><div class="rsa-no">04</div><div><b>Grow revenue around the installed base</b><p>Generate additional business through maintenance plans, service and replacement parts.</p></div></div>
-      </div>
-      <div class="card rsa-metric"><div><div class="eyebrow">YEAR 1 RSA SALES TARGET</div><div class="number">100 <span class="accent">units</span></div><p class="small" style="margin-top:7px">A focused first batch across a small group of partner accounts — creating revenue, operating history and a repeatable sales channel.</p></div><div class="metric-bottom"><div class="card subtle"><div class="eyebrow">FIRST CUSTOMER</div><div class="number">RSA</div><div class="stat-label">B2B partner channel</div></div><div class="card subtle"><div class="eyebrow">REVENUE ENGINE</div><div class="number">B2B</div><div class="stat-label">Unit sales + service</div></div></div></div>
-    </div>
-    <div class="slide-foot"><div class="foot-left">PARTNER SALES → MULTI-SITE DEPLOYMENT → REPEAT ORDERS</div><div class="foot-right"></div></div>
-  </section>
-
-  <section class="slide" data-title="Expansion Strategy">
-    <div class="kicker">05 / EXPANSION STRATEGY</div><h2>Use B2B momentum to unlock the consumer market.</h2>
-    <p class="lede" style="font-size:13px">Three stages: establish the RSA channel, expand production and partner coverage, then open direct consumer sales.</p>
-    <div class="expansion">
-      <div class="card phase-card"><div class="phase-year">YEAR 1 · RSA LAUNCH</div><div class="phase-vol">100 <span class="accent" style="font-size:16px">units</span></div><h3>Build the foundation</h3><p>Acquire initial RSA partners, establish facilities and tooling, launch the first batch and turn early deployments into repeat orders.</p><span class="tag">B2B FIRST</span></div>
-      <div class="card phase-card"><div class="phase-year">YEAR 2 · B2B SCALE</div><div class="phase-vol">250 <span class="accent" style="font-size:16px">units</span></div><h3>Expand the network</h3><p>Add RSA partners, standardise manufacturing, increase supplier volumes and lower the per-unit setup burden.</p><span class="tag">VOLUME PRODUCTION</span></div>
-      <div class="card phase-card"><div class="phase-year">YEAR 3 · CONSUMER ENTRY</div><div class="phase-vol">500 <span class="accent" style="font-size:16px">units</span></div><h3>Open the next market</h3><p>Launch consumer sales alongside the B2B channel, supported by a wider service and distribution network.</p><span class="tag">B2B + B2C</span></div>
-    </div>
-    <div class="scale-banner"><b>850 units across the first three years</b><span>RSA CAPITAL → LOWER UNIT COST → CONSUMER SCALE</span></div>
-    <div class="slide-foot"><div class="foot-left">STAGED EXPANSION · 100 → 250 → 500 UNITS</div><div class="foot-right"></div></div>
-  </section>
-
-  <section class="slide" data-title="Unit Economics">
-    <div class="kicker">06 / UNIT ECONOMICS</div><h2>Early setup costs fall as production scales.</h2>
-    <p class="lede" style="font-size:13px">The first RSA batch carries facility, tooling and launch costs. As volume rises, those costs are spread across more units and the build cost moves toward ₹50,000 per unit.</p>
-    <div style="overflow-x:auto">
-      <table class="econ-table">
-        <thead><tr><th>Stage</th><th>Units</th><th>Build cost</th><th>Setup allocation</th><th>Full unit cost</th><th>Avg. selling price</th><th>Contribution / unit</th></tr></thead>
-        <tbody>
-          <tr><td>RSA launch</td><td>100</td><td>₹65,000</td><td>₹20,000</td><td class="strong">₹85,000</td><td>₹1,10,000</td><td class="strong green">₹25,000</td></tr>
-          <tr><td>Partner scale</td><td>250</td><td>₹50,000</td><td>₹10,000</td><td class="strong">₹60,000</td><td>₹90,000</td><td class="strong green">₹30,000</td></tr>
-          <tr><td>Mass production</td><td>500</td><td>₹50,000</td><td>Absorbed</td><td class="strong">₹50,000</td><td>₹75,000</td><td class="strong green">₹25,000</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="cost-curve">
-      <div class="cost-point"><div class="eyebrow">YEAR 1 · FULL UNIT COST</div><div class="number">₹85K</div><p>Initial batch includes facility setup and tooling allocation.</p></div>
-      <div class="cost-point"><div class="eyebrow">YEAR 2 · FULL UNIT COST</div><div class="number">₹60K</div><p>Higher volumes reduce setup cost allocated to each unit.</p></div>
-      <div class="cost-point"><div class="eyebrow">YEAR 3 · UNIT COST TARGET</div><div class="number green">₹50K</div><p>Target steady-state production cost per unit.</p></div>
-    </div>
-    <div class="slide-foot"><div class="foot-left">EARLY RSA PRICING COVERS LAUNCH OVERHEAD · SCALE TARGET ≤ ₹50,000 / UNIT</div><div class="foot-right"></div></div>
-  </section>
-
-  <section class="slide" data-title="Sales & Financial Projections">
-    <div class="kicker">07 / SALES & FINANCIAL PROJECTIONS</div><h2>More units. Better unit economics.</h2>
-    <div class="projection-layout">
-      <div class="card">
-        <div class="eyebrow">THREE-YEAR SALES MODEL</div>
-        <table class="projection-table"><thead><tr><th>Year</th><th>Units sold</th><th>Avg. price</th><th>Revenue</th><th>Unit cost</th></tr></thead><tbody>
-          <tr><td>Year 1 · RSA</td><td>100</td><td>₹1.10L</td><td class="money">₹1.10 Cr</td><td>₹85K</td></tr>
-          <tr><td>Year 2 · B2B scale</td><td>250</td><td>₹90K</td><td class="money">₹2.25 Cr</td><td>₹60K</td></tr>
-          <tr><td>Year 3 · B2B + B2C</td><td>500</td><td>₹75K</td><td class="money">₹3.75 Cr</td><td>₹50K</td></tr>
-        </tbody></table>
-        <div class="projection-total"><div class="card subtle"><div class="eyebrow">CUMULATIVE SALES</div><div class="number">850</div><div class="stat-label">Units in 3 years</div></div><div class="card subtle"><div class="eyebrow">CUMULATIVE REVENUE</div><div class="number">₹7.10 Cr</div><div class="stat-label">Across three years</div></div></div>
-      </div>
-      <div class="card revenue-card"><div><div class="eyebrow">REVENUE GROWTH</div><div class="bar-set"><div class="bar-row"><span>Year 1</span><div class="bar-bg"><div class="bar-fill" style="width:29.3%"></div></div><b>1.10</b></div><div class="bar-row"><span>Year 2</span><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><b>2.25</b></div><div class="bar-row"><span>Year 3</span><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><b>3.75</b></div></div><div style="margin-top:24px"><div class="eyebrow">GROSS CONTRIBUTION</div><div class="number green">₹2.25 Cr</div><p class="small">Total contribution before operating expenses across the three-year plan.</p></div></div><div class="tag" style="align-self:flex-start">₹ CRORE · ILLUSTRATIVE SALES PLAN</div></div>
-    </div>
-    <div class="slide-foot"><div class="foot-left">VOLUME GROWS AS PRICE NORMALISES AND UNIT COST FALLS</div><div class="foot-right"></div></div>
-  </section>
-
-  <section class="slide" data-title="Funding Ask & Closing">
-    <div class="kicker">08 / FUNDING ASK</div>
-    <div class="ask-layout">
-      <div>
-        <div class="eyebrow">INITIAL CAPITAL REQUIREMENT</div>
-        <div class="ask-amount">₹75 Lakh</div>
-        <p class="lede" style="font-size:15px">To establish production, launch the first RSA batch and build the operating base for scale.</p>
-        <div class="ask-points"><div class="ask-point"><i>01</i> Set up tooling and initial manufacturing capacity</div><div class="ask-point"><i>02</i> Fund the first 100-unit RSA launch</div><div class="ask-point"><i>03</i> Build the partner sales and service network</div></div>
-        <div class="closing-metrics"><span class="tag">850-UNIT 3-YEAR PLAN</span><span class="tag">₹50K SCALE COST TARGET</span></div>
-      </div>
-      <div class="card">
-        <div class="eyebrow">USE OF FUNDS</div>
-        <div class="fund-bars">
-          <div class="fund-row"><span>Facility & tooling</span><div class="fund-track"><span style="width:100%"></span></div><b>₹20L</b></div>
-          <div class="fund-row"><span>Initial inventory</span><div class="fund-track"><span style="width:90%"></span></div><b>₹18L</b></div>
-          <div class="fund-row"><span>Engineering & systems</span><div class="fund-track"><span style="width:75%"></span></div><b>₹15L</b></div>
-          <div class="fund-row"><span>RSA pilots & sales</span><div class="fund-track"><span style="width:60%"></span></div><b>₹12L</b></div>
-          <div class="fund-row"><span>Operations & support</span><div class="fund-track"><span style="width:50%"></span></div><b>₹10L</b></div>
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span></span> Portable EV energy · A new way to stay moving</div>
+          <h1>Carry power.<span class="gradient-text">Keep moving.</span></h1>
+          <p class="lead">A portable, battery-based DC charging concept designed to give electric vehicle drivers another option when the nearest charging point is nowhere nearby.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#solution">Discover the concept <span aria-hidden="true">↘</span></a>
+            <a class="btn secondary" href="#economics">View the business case <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>15 kWh</strong><span>Target stored energy</span><small>Concept target</small></div>
+            <div class="hero-stat"><strong>12 kW</strong><span>DC output target</span><small>Concept target</small></div>
+            <div class="hero-stat"><strong>100 km</strong><span>Potential added range</span><small>Estimate to validate</small></div>
+          </div>
         </div>
-        <div style="height:1px;background:linear-gradient(90deg,#a855f7,transparent);margin:19px 0"></div>
-        <div class="closing-line">Build with partners.<br><span class="accent">Scale with people.</span></div>
-        <p class="small">Team Vollery is seeking capital and RSA partners to take the first step from product concept to commercial scale.</p>
+        <div class="hero-viewer-wrap reveal delay-1">
+          <div class="viewer-shell">
+            <div class="viewer-topline">
+              <span class="viewer-tag">Vollery · Portable DC concept</span>
+              <span class="viewer-drag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 12V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v8c0 4-3 7-7 7h-1c-3 0-5-2-6-4l-3-5a2 2 0 0 1 3-2l2 2"/></svg> Drag to inspect</span>
+            </div>
+            <iframe src="charger-model.html?embed=1" title="Interactive 3D model of the Vollery portable DC charger" loading="eager" allow="fullscreen"></iframe>
+          </div>
+          <div class="viewer-foot"><span></span><a href="charger-model.html" target="_blank" rel="noopener">Open full model ↗</a></div>
+        </div>
       </div>
-    </div>
-    <div class="slide-foot"><div class="foot-left">TEAM VOLLERY · THANK YOU</div><div class="foot-right"><span class="mono" style="font-size:9px;color:#82798d">QUESTIONS?</span></div></div>
-  </section>
+    </section>
 
-  <nav class="nav-rail" id="navRail" aria-label="Slide navigation"></nav>
-  <div class="slide-foot" id="globalFoot" style="pointer-events:none"><div class="foot-left" id="sectionName">TEAM VOLLERY</div><div class="foot-right"><span class="mono" style="font-size:8px;color:#756d80">← → NAVIGATE · F FULLSCREEN</span><div class="controls" style="pointer-events:auto"><button class="ctrl" id="prevBtn" aria-label="Previous slide">←</button><span class="mono" id="counter" style="font-size:9px;color:#a59cab;min-width:42px;text-align:center">01 / 08</span><button class="ctrl" id="nextBtn" aria-label="Next slide">→</button><button class="ctrl" id="fullBtn" aria-label="Toggle fullscreen">⛶</button></div></div></div>
-  <div class="progress"><span id="progressBar"></span></div>
-</div>
-<script>
-(() => {
-  const slides = [...document.querySelectorAll('.slide')];
-  const rail = document.getElementById('navRail');
-  const counter = document.getElementById('counter');
-  const progress = document.getElementById('progressBar');
-  const sectionName = document.getElementById('sectionName');
-  let index = 0;
-  slides.forEach((slide, i) => {
-    const b = document.createElement('button');
-    b.className = 'nav-dot' + (i === 0 ? ' active' : '');
-    b.type = 'button'; b.textContent = String(i + 1).padStart(2, '0');
-    b.title = `${String(i + 1).padStart(2, '0')} · ${slide.dataset.title}`;
-    b.setAttribute('aria-label', `Go to slide ${i + 1}: ${slide.dataset.title}`);
-    b.addEventListener('click', () => go(i)); rail.appendChild(b);
-  });
-  const dots = [...rail.children];
-  function go(next) {
-    index = Math.max(0, Math.min(slides.length - 1, next));
-    slides.forEach((s, i) => { s.classList.toggle('active', i === index); s.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
-    counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-    progress.style.width = `${((index + 1) / slides.length) * 100}%`;
-    sectionName.textContent = (slides[index].dataset.title || '').toUpperCase();
-    document.getElementById('prevBtn').disabled = index === 0;
-    document.getElementById('nextBtn').disabled = index === slides.length - 1;
-    history.replaceState(null, '', `#slide-${index + 1}`);
-  }
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-    else document.exitFullscreen?.();
-  }
-  document.getElementById('prevBtn').addEventListener('click', () => go(index - 1));
-  document.getElementById('nextBtn').addEventListener('click', () => go(index + 1));
-  document.getElementById('fullBtn').addEventListener('click', toggleFullscreen);
-  document.addEventListener('keydown', e => {
-    if (['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(index + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
-    else if (e.key === 'Home') go(0);
-    else if (e.key === 'End') go(slides.length - 1);
-    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
-  });
-  const initial = Number((location.hash.match(/slide-(\d+)/) || [])[1]);
-  go(initial > 0 && initial <= slides.length ? initial - 1 : 0);
-})();
-</script>
+    <section class="section team-section" id="team">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">01 / Meet the team</span>
+          <h2>The people behind Vollery.</h2>
+          <p>We are building a practical answer to a simple question: how can EV charging feel less restrictive?</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card reveal"><div class="team-avatar">N</div><div><strong>Nirbhay Kadian</strong><span>Team Vollery</span></div></div>
+          <div class="team-card reveal delay-1"><div class="team-avatar">S</div><div><strong>Shlok Tripathi</strong><span>Team Vollery</span></div></div>
+          <div class="team-card reveal delay-2"><div class="team-avatar">A</div><div><strong>Aayan Basel</strong><span>Team Vollery</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-band" aria-label="Vollery product principles">
+      <div class="marquee-inner"><span>Mobility-first charging</span><span>Stored energy on the move</span><span>Designed for EV drivers</span><span>Convenience beyond the network</span></div>
+    </div>
+
+    <section class="section" id="challenge">
+      <div class="container problem-grid">
+        <div class="problem-copy reveal">
+          <span class="eyebrow">02 / The challenge</span>
+          <h2>The road doesn't always lead to a charger.</h2>
+          <p>Electric mobility is becoming a practical choice for more drivers. But a journey can still become stressful when the battery runs low and a charging point is far away, occupied, or simply outside the route.</p>
+          <p>For drivers travelling beyond familiar routes, charging access can feel like a constraint on the freedom an electric vehicle is meant to provide.</p>
+          <div class="quote-line">The problem isn't just range. It's the uncertainty of where the next charge will come from.</div>
+        </div>
+        <div class="problem-aside reveal delay-1">
+          <article class="pain-card"><span class="pain-index">01</span><div><h3>Charging access is uneven</h3><p>Fixed charging infrastructure is tied to specific locations. That can leave gaps on less-served routes and in unfamiliar areas.</p></div></article>
+          <article class="pain-card"><span class="pain-index">02</span><div><h3>Detours cost time</h3><p>Searching for an available charger can disrupt a schedule, add distance, and turn a straightforward trip into a planning exercise.</p></div></article>
+          <article class="pain-card"><span class="pain-index">03</span><div><h3>Low-battery anxiety is real</h3><p>For drivers who depend on their vehicle for work or long-distance travel, uncertainty can affect confidence and peace of mind.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solution-section" id="solution">
+      <div class="container">
+        <div class="solution-grid">
+          <div class="solution-image reveal">
+            <img src="assets/lsc1-battery-concept.png" alt="Conceptual close-up of a graphite battery enclosure with metal fittings and a restrained purple accent" loading="lazy">
+          </div>
+          <div class="reveal delay-1">
+            <span class="eyebrow">03 / Our solution</span>
+            <h2>A charging reserve that travels with you.</h2>
+            <p class="lead">Vollery is developing a portable DC charging unit that carries stored energy with the vehicle, giving drivers an additional charging option when access to a fixed station is limited.</p>
+            <div class="feature-list">
+              <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M6 7V5h12v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></div><div><strong>Stored energy onboard</strong><p>A self-contained battery reserve is intended to provide DC power at the point of need.</p></div></div>
+              <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v5H7zM5 8h14v13H5zM9 12h6M9 16h6"/></svg></div><div><strong>CCS2 charging interface</strong><p>The current concept targets a CCS2 DC output. Vehicle compatibility and charging protocol behaviour must be verified.</p></div></div>
+              <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></div><div><strong>Designed around convenience</strong><p>The aim is to reduce reliance on finding a fixed charger for every immediate top-up—not to replace public charging networks.</p></div></div>
+              <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 7v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7zM9 12l2 2 4-4"/></svg></div><div><strong>Safety-led development</strong><p>Battery management, thermal control, electrical protection, and qualification are central development requirements.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="spec-strip reveal">
+          <div class="spec"><strong>15 kWh</strong><span>Target battery capacity</span><small>Approximate</small></div>
+          <div class="spec"><strong>12 kW</strong><span>Target DC output</span><small>Approximate</small></div>
+          <div class="spec"><strong>~1 hour</strong><span>Target charging session</span><small>Application-dependent</small></div>
+          <div class="spec"><strong>CCS2</strong><span>Planned output connector</span><small>Compatibility to validate</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="product">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 / Designed for real journeys</span>
+          <h2>Useful where the schedule can't wait.</h2>
+          <p>Vollery is intended for drivers and organisations that need more flexibility around charging—whether they are supporting a journey, a customer, or a working fleet.</p>
+        </div>
+        <div class="use-grid">
+          <article class="use-card reveal"><div class="use-num">01 — DRIVERS</div><h3>EV owners</h3><p>An additional energy option for drivers travelling longer distances or beyond familiar charging routes.</p></article>
+          <article class="use-card reveal delay-1"><div class="use-num">02 — ROADSIDE SUPPORT</div><h3>Roadside assistance (RSA) companies</h3><p>A potential mobile charging resource to support EV customers who need help away from a fixed station.</p></article>
+          <article class="use-card reveal delay-2"><div class="use-num">03 — AFTERSALES</div><h3>Auto shops & service centres</h3><p>Possible support for EV diagnostics, controlled top-ups, and customer assistance within service operations.</p></article>
+          <article class="use-card reveal"><div class="use-num">04 — OPERATIONS</div><h3>Delivery operators</h3><p>A contingency option for electric delivery fleets where avoidable downtime can disrupt daily routes.</p></article>
+          <article class="use-card reveal delay-1"><div class="use-num">05 — DISTRIBUTION</div><h3>EV dealerships</h3><p>A partnership channel for introducing portable charging support during vehicle sales, handovers, and aftersales.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section survey-section" id="insights">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 / Customer discovery</span>
+          <h2>Start with people. Let the data shape the product.</h2>
+          <p>We plan to use customer surveys to understand purchase interest, age profile, and the situations in which portable EV charging would be most useful. This dashboard is ready for Google Forms response exports.</p>
+        </div>
+        <div class="survey-grid">
+          <article class="survey-card reveal">
+            <div class="survey-card-head"><div><span class="mini-label">Interest overview</span><h3>Would people use it?</h3></div><span class="survey-state" id="surveyState">Awaiting responses</span></div>
+            <div class="interest-viz">
+              <div class="interest-donut" id="interestChart" role="img" aria-label="Survey interest chart; awaiting responses"><div class="donut-center"><strong id="interestTotal">0</strong><span>responses</span></div></div>
+              <div class="interest-legend" aria-live="polite">
+                <div class="legend-row"><i class="legend-dot" style="background:#c6b4e6"></i><div>Interested<small id="yesPct">0% of responses</small></div><strong id="yesCount">—</strong></div>
+                <div class="legend-row"><i class="legend-dot" style="background:#81738f"></i><div>Maybe<small id="maybePct">0% of responses</small></div><strong id="maybeCount">—</strong></div>
+                <div class="legend-row"><i class="legend-dot" style="background:#514b59"></i><div>Not interested<small id="noPct">0% of responses</small></div><strong id="noCount">—</strong></div>
+              </div>
+            </div>
+            <p class="survey-hint" id="interestHint">The chart will populate when actual survey responses are imported. No customer interest figures have been assumed.</p>
+          </article>
+          <article class="survey-card reveal delay-1">
+            <div class="survey-card-head"><div><span class="mini-label">Respondent profile</span><h3>Who are we hearing from?</h3></div><span class="survey-state">Live summary</span></div>
+            <div class="survey-metrics">
+              <div class="survey-metric"><strong id="responseMetric">—</strong><span>Responses analysed</span></div>
+              <div class="survey-metric"><strong id="medianAgeMetric">—</strong><span>Median respondent age</span></div>
+              <div class="survey-metric"><strong id="interestMetric">—</strong><span>Interested respondents</span></div>
+              <div class="survey-metric"><strong id="ageGroupMetric">—</strong><span>Largest age group</span></div>
+            </div>
+            <div class="age-profile"><h4>Age distribution</h4><div class="age-bars" id="ageBars"><p class="survey-empty">Age distribution will appear once an age column is imported.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section compare-section" id="market">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 / Competitors & market context</span>
+          <h2>Not another charging station.<br><span class="gradient-text">A different point of access.</span></h2>
+          <p>Vollery sits alongside the charging ecosystem. Its intended role is to bring stored energy closer to the driver, rather than asking every driver to travel to a fixed point.</p>
+        </div>
+        <div class="compare-table-wrap reveal">
+          <table class="compare-table">
+            <thead><tr><th>Solution category</th><th>Where the energy is</th><th>When it helps</th><th>Role in the ecosystem</th></tr></thead>
+            <tbody>
+              <tr><td>Public charging stations</td><td>At a designated charging location</td><td>Planned stops and route-based charging</td><td>Core infrastructure for everyday and long-distance EV use</td></tr>
+              <tr><td>Home / workplace charging</td><td>At a regular parking location</td><td>Routine charging while the vehicle is parked</td><td>Convenient base charging where access is available</td></tr>
+              <tr><td>Mobile assistance</td><td>With a dispatched service provider</td><td>When a driver requests help after an issue</td><td>Service-led support that depends on response and availability</td></tr>
+              <tr><td>Vollery concept</td><td>Stored in a portable unit carried with the vehicle</td><td>Potential emergency top-ups and additional route flexibility</td><td>A supplementary, driver-accessible energy reserve</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="strategy">
+      <div class="container business-grid">
+        <div class="business-copy reveal">
+          <span class="eyebrow">07 / Business model</span>
+          <h2>One product.<br>Multiple routes to market.</h2>
+          <p>Vollery can begin with direct sales to EV owners while building relationships with businesses that manage vehicles at scale. The aim is to pair a clear customer need with channels that already serve EV users.</p>
+          <div class="model-steps">
+            <div class="model-step"><span class="step-mark">01</span><span><strong>Direct-to-customer</strong><br>Online sales aimed at EV owners and frequent travellers.</span></div>
+            <div class="model-step"><span class="step-mark">02</span><span><strong>Automotive partnerships</strong><br>Dealership and EV-company relationships to reach customers at the point of vehicle purchase or service.</span></div>
+            <div class="model-step"><span class="step-mark">03</span><span><strong>Fleet & enterprise</strong><br>Business partnerships with taxi operators, delivery companies, and rental fleets.</span></div>
+          </div>
+        </div>
+        <div class="reveal delay-1">
+          <div class="finance-panel" id="economics">
+            <div class="finance-top"><div><span class="label">Proposed selling price</span><strong class="price">₹1,29,999</strong></div><span class="target-tag">Planning target</span></div>
+            <div class="cost-lines">
+              <div class="cost-row"><span>Manufacturing cost target</span><strong>₹95,000</strong></div>
+              <div class="cost-row"><span>Packaging & logistics</span><strong>₹2,000</strong></div>
+              <div class="cost-row"><span>Warranty provision</span><strong>₹3,000</strong></div>
+              <div class="cost-row total"><span>Indicative total cost</span><strong>₹1,00,000</strong></div>
+            </div>
+            <div class="finance-bottom">
+              <div class="finance-metric"><strong>₹29,999</strong><span>Pre-overhead contribution target</span></div>
+              <div class="finance-metric"><strong>~23.1%</strong><span>Contribution as a share of selling price</span></div>
+            </div>
+            <p class="finance-caveat">These are aggressive planning assumptions, not supplier quotations or achieved costs. The contribution excludes taxes, marketing, distribution, financing, and other overheads. The ₹95,000 manufacturing figure is a cost-reduction target that requires validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solution-section" id="validation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">08 / Engineering reality</span>
+          <h2>Portability has to work in the real world.</h2>
+          <p>The core idea is simple. Making it dependable is an engineering challenge. The current estimates point to several questions that must be solved before a product launch.</p>
+        </div>
+        <div class="validation-grid">
+          <article class="validation-card reveal"><span class="index">01 / FORM FACTOR</span><h3>Portable, but not hand-held</h3><p>The brief estimates a 100–115 kg battery weight. At that scale, the product is better conceived as a wheeled trolley—not a unit that a driver lifts into a car.</p></article>
+          <article class="validation-card reveal delay-1"><span class="index">02 / POWER & RANGE</span><h3>Prove usable energy</h3><p>The 15 kWh capacity, 12 kW DC output, one-hour session, and 100 km additional-range target need to be demonstrated together on a real vehicle under defined conditions.</p></article>
+          <article class="validation-card reveal delay-2"><span class="index">03 / SAFETY</span><h3>Design for controlled operation</h3><p>A qualified BMS, temperature monitoring, current and voltage protection, thermal management, mechanical restraint, and electrical isolation are essential.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="swot">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">09 / SWOT analysis</span>
+          <h2>A promising proposition, with real constraints.</h2>
+          <p>A project-level view of the strongest strategic points and the questions the team must address. This is an internal assessment, not an independently researched market audit.</p>
+        </div>
+        <div class="swot-grid reveal">
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">S</span><h3>Strengths</h3></div><ul><li>Convenience-led proposition with a clear user problem</li><li>Energy is carried closer to the driver</li><li>Potential relevance across personal and fleet use cases</li></ul></article>
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">W</span><h3>Weaknesses</h3></div><ul><li>Estimated battery weight points to a trolley form factor</li><li>Cost, output, range, and charging targets are unvalidated</li><li>Recharging logistics and vehicle compatibility need definition</li></ul></article>
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">O</span><h3>Opportunities</h3></div><ul><li>Partnerships with EV dealerships and manufacturers</li><li>Fleet, taxi, delivery, and rental business channels</li><li>Potential applications in route-support and contingency services</li></ul></article>
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">T</span><h3>Threats</h3></div><ul><li>Expansion and improving coverage of fixed charging networks</li><li>Battery cost, supply, and performance uncertainty</li><li>Safety, transport, regulatory, and connector-compliance requirements</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compare-section" id="roadmap">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">10 / Development roadmap</span>
+          <h2>From a strong idea to a proven product.</h2>
+          <p>The next step is not simply to manufacture at scale. It is to validate the assumptions in the right order, reduce technical uncertainty, and earn customer confidence.</p>
+        </div>
+        <div class="roadmap">
+          <article class="roadmap-item reveal"><span class="roadmap-dot">01</span><h3>Define the system</h3><p>Freeze the use case, target vehicle class, cell chemistry, recharge pathway, enclosure, and handling concept.</p></article>
+          <article class="roadmap-item reveal delay-1"><span class="roadmap-dot">02</span><h3>Build & measure</h3><p>Prototype the battery pack and power electronics. Measure usable energy, weight, output, efficiency, and thermal behaviour.</p></article>
+          <article class="roadmap-item reveal delay-2"><span class="roadmap-dot">03</span><h3>Validate safely</h3><p>Test CCS2 interoperability, vehicle charging behaviour, electrical protection, environmental performance, and required standards.</p></article>
+          <article class="roadmap-item reveal delay-3"><span class="roadmap-dot">04</span><h3>Run a pilot</h3><p>Trial with selected EV owners or fleet partners, gather usage data, and revise the product and economics before scaling.</p></article>
+    </section>
+
+
+
+    <section class="vision" id="vision">
+      <div class="container reveal">
+        <span class="eyebrow">11 / Conclusion & vision</span>
+        <h2>Make every journey feel <span class="gradient-text">more possible.</span></h2>
+        <p>We believe the future of transportation is electric—and the future of charging should be flexible and accessible. Vollery aims to give EV owners more than a device: an additional measure of confidence when the road takes them beyond the familiar.</p>
+        <div class="slogan">Don't let a low battery stop your journey.<br><span>Carry the power with you.</span></div>
+        <div class="btn-row" style="justify-content:center"><a class="btn primary" href="#top">Back to the beginning ↑</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left"><img src="logo.png" alt="Vollery logo"><div><strong>vollery</strong><div class="footer-note">Power, carried forward.</div></div></div>
+        <div class="footer-links"><a href="#team">Team</a><a href="#challenge">Challenge</a><a href="#solution">Solution</a><a href="#insights">Survey</a><a href="#economics">Economics</a><a class="social-link" href="https://www.instagram.com/vollerybatteries/" target="_blank" rel="noopener noreferrer" aria-label="Vollery on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Instagram ↗</a></div>
+        <div class="footer-note">Power, carried forward.</div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('siteHeader');
+      const progress = document.getElementById('progress');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const navAnchors = [...document.querySelectorAll('.nav-links a')];
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0}%`;
+        header.classList.toggle('scrolled', scrollTop > 18);
+      };
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      });
+      navAnchors.forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+      }
+
+
+      // Survey analytics: upload a Google Forms CSV export. No sample or fabricated values are shown.
+      const surveyInput = document.getElementById('surveyCsvInput');
+      const ageSelect = document.getElementById('ageColumnSelect');
+      const interestSelect = document.getElementById('interestColumnSelect');
+      const surveyMapping = document.getElementById('surveyMapping');
+      const surveyUploadStatus = document.getElementById('surveyUploadStatus');
+      const surveyRows = { headers: [], records: [] };
+
+      function parseCSV(text) {
+        const rows = []; let row = []; let field = ''; let quoted = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (quoted) {
+            if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+            else if (ch === '"') quoted = false;
+            else field += ch;
+          } else if (ch === '"') quoted = true;
+          else if (ch === ',') { row.push(field); field = ''; }
+          else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+          else if (ch !== '\r') field += ch;
+        }
+        if (field.length || row.length) { row.push(field); rows.push(row); }
+        return rows.filter(r => r.some(cell => String(cell).trim() !== ''));
+      }
+
+      function populateColumnSelect(select, headers, preferredIndex) {
+        select.replaceChildren();
+        select.add(new Option('Select a column', '-1'));
+        headers.forEach((header, index) => select.add(new Option(`${header || `Column ${index + 1}`}`, String(index))));
+        select.value = preferredIndex >= 0 ? String(preferredIndex) : '-1';
+      }
+
+      function findHeader(headers, pattern) {
+        return headers.findIndex(header => pattern.test(String(header || '').toLowerCase()));
+      }
+
+      function parseNumericAge(value) {
+        const cleaned = String(value ?? '').trim();
+        if (!/^\d{1,2}(?:\s*(?:years?|yrs?))?$/i.test(cleaned)) return null;
+        const n = Number.parseInt(cleaned, 10);
+        return n >= 10 && n <= 100 ? n : null;
+      }
+
+      function classifyInterest(value) {
+        const v = String(value ?? '').trim().toLowerCase();
+        if (!v) return null;
+        if (/\b(no|not interested|unlikely|would not|do not|don't|never)\b/.test(v)) return 'no';
+        if (/\b(maybe|not sure|unsure|possibly|perhaps|might|depends|neutral)\b/.test(v)) return 'maybe';
+        if (/\b(yes|interested|likely|definitely|would use|would buy|very interested)\b/.test(v)) return 'yes';
+        return 'maybe';
+      }
+
+      function median(values) {
+        if (!values.length) return null;
+        const sorted = [...values].sort((a, b) => a - b);
+        const mid = Math.floor(sorted.length / 2);
+        return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      }
+
+      function updateSurvey() {
+        if (!surveyRows.records.length) return;
+        const ageIndex = Number(ageSelect.value);
+        const interestIndex = Number(interestSelect.value);
+        const counts = { yes: 0, maybe: 0, no: 0 };
+        if (interestIndex < 0) {
+          const chart = document.getElementById('interestChart');
+          chart.style.background = 'conic-gradient(#383440 0deg 360deg)';
+          chart.setAttribute('aria-label', 'Survey interest chart; select an interest-response column');
+          document.getElementById('interestTotal').textContent = '—';
+          document.getElementById('yesCount').textContent = '—';
+          document.getElementById('maybeCount').textContent = '—';
+          document.getElementById('noCount').textContent = '—';
+          document.getElementById('yesPct').textContent = 'awaiting column';
+          document.getElementById('maybePct').textContent = 'awaiting column';
+          document.getElementById('noPct').textContent = 'awaiting column';
+          document.getElementById('responseMetric').textContent = '—';
+          document.getElementById('interestMetric').textContent = '—';
+          document.getElementById('medianAgeMetric').textContent = '—';
+          document.getElementById('ageGroupMetric').textContent = '—';
+          document.getElementById('ageBars').innerHTML = '<p class="survey-empty">Choose the age column to calculate the respondent profile.</p>';
+          document.getElementById('surveyState').textContent = 'Select interest column';
+          document.getElementById('interestHint').textContent = 'Choose the column containing the answer to your interest question.';
+          return;
+        }
+        const ages = [];
+        surveyRows.records.forEach(record => {
+          const category = classifyInterest(record[interestIndex]);
+          if (category) counts[category]++;
+          const age = parseNumericAge(record[ageIndex]);
+          if (age !== null) ages.push(age);
+        });
+        const total = counts.yes + counts.maybe + counts.no;
+        const yesPct = total ? counts.yes / total * 100 : 0;
+        const maybePct = total ? counts.maybe / total * 100 : 0;
+        const noPct = total ? counts.no / total * 100 : 0;
+        const chart = document.getElementById('interestChart');
+        chart.style.background = total
+          ? `conic-gradient(#c6b4e6 0% ${yesPct}%, #81738f ${yesPct}% ${yesPct + maybePct}%, #514b59 ${yesPct + maybePct}% 100%)`
+          : 'conic-gradient(#383440 0deg 360deg)';
+        chart.setAttribute('aria-label', `Survey responses: ${counts.yes} interested, ${counts.maybe} maybe, ${counts.no} not interested`);
+        document.getElementById('interestTotal').textContent = total;
+        document.getElementById('yesCount').textContent = counts.yes;
+        document.getElementById('maybeCount').textContent = counts.maybe;
+        document.getElementById('noCount').textContent = counts.no;
+        document.getElementById('yesPct').textContent = `${yesPct.toFixed(1)}% of responses`;
+        document.getElementById('maybePct').textContent = `${maybePct.toFixed(1)}% of responses`;
+        document.getElementById('noPct').textContent = `${noPct.toFixed(1)}% of responses`;
+        document.getElementById('responseMetric').textContent = total || '0';
+        document.getElementById('interestMetric').textContent = `${counts.yes}`;
+        const med = median(ages);
+        document.getElementById('medianAgeMetric').textContent = med === null ? '—' : (Number.isInteger(med) ? med : med.toFixed(1));
+
+        const bands = [
+          { label: 'Under 18', test: age => age < 18 },
+          { label: '18–24', test: age => age >= 18 && age <= 24 },
+          { label: '25–34', test: age => age >= 25 && age <= 34 },
+          { label: '35–44', test: age => age >= 35 && age <= 44 },
+          { label: '45+', test: age => age >= 45 }
+        ];
+        const bandCounts = bands.map(band => ({ label: band.label, count: ages.filter(band.test).length }));
+        const maxBand = bandCounts.reduce((best, item) => item.count > best.count ? item : best, { label: '—', count: 0 });
+        document.getElementById('ageGroupMetric').textContent = maxBand.count ? maxBand.label : '—';
+        document.getElementById('ageBars').innerHTML = ages.length
+          ? bandCounts.map(item => `<div class="age-row"><span>${item.label}</span><div class="age-track"><div class="age-fill" style="width:${ages.length ? item.count / ages.length * 100 : 0}%"></div></div><span class="age-count">${item.count}</span></div>`).join('')
+          : '<p class="survey-empty">No numeric ages found in the selected column. Choose a column with individual ages to calculate the median.</p>';
+        document.getElementById('surveyState').textContent = `${total} analysed`;
+        document.getElementById('interestHint').textContent = total
+          ? `Based on ${total} usable interest responses from the uploaded file. ${ages.length} numeric age entries were available for the respondent profile.`
+          : 'No usable interest responses were found in the selected column.';
+      }
+
+      if (surveyInput) {
+        surveyInput.addEventListener('change', async event => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = parseCSV(text.replace(/^\uFEFF/, ''));
+            if (parsed.length < 2) throw new Error('The CSV needs a header row and at least one response row.');
+            surveyRows.headers = parsed[0].map((header, i) => String(header || `Column ${i + 1}`).trim());
+            surveyRows.records = parsed.slice(1).map(row => surveyRows.headers.map((_, i) => row[i] ?? ''));
+            const guessedAge = findHeader(surveyRows.headers, /\bage\b|how old/);
+            const guessedInterest = findHeader(surveyRows.headers, /interest|would you.*(use|buy|purchase)|portable.*(use|buy)/);
+            populateColumnSelect(ageSelect, surveyRows.headers, guessedAge);
+            populateColumnSelect(interestSelect, surveyRows.headers, guessedInterest >= 0 ? guessedInterest : 0);
+            surveyMapping.classList.add('visible');
+            surveyUploadStatus.textContent = `${file.name} · ${surveyRows.records.length} rows loaded`;
+            updateSurvey();
+          } catch (error) {
+            surveyUploadStatus.textContent = error.message || 'Could not read this CSV file.';
+          }
+        });
+        ageSelect.addEventListener('change', updateSurvey);
+        interestSelect.addEventListener('change', updateSurvey);
+      }
+
+
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navAnchors.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+        sections.forEach(section => sectionObserver.observe(section));
+      }
+    })();
+  </script>
 </body>
 </html>
