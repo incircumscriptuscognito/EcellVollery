@@ -406,6 +406,144 @@
       .survey-grid-four .interest-legend { width:auto; }
       .survey-grid-four .survey-card-head { min-height:0; }
     }
+
+
+    /* Competitive landscape, SWOT action plans and phased RSA-first roadmap. */
+    .competitor-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch; }
+    .competitor-card { display:flex; flex-direction:column; min-width:0; padding:24px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
+    .competitor-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .competitor-index { color:#a99abb; font-size:9px; font-weight:700; letter-spacing:.13em; }
+    .competitor-type { padding:6px 9px; border:1px solid var(--line); border-radius:99px; color:#aaa2b1; background:rgba(255,255,255,.025); font-size:8px; white-space:nowrap; }
+    .competitor-type.closest { color:#d8c9ed; border-color:rgba(169,148,214,.3); background:var(--accent-soft); }
+    .competitor-card h3 { margin:22px 0 3px; font-size:21px; }
+    .competitor-maker { margin:0; color:var(--quiet); font-size:10px; }
+    .competitor-metrics { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:20px 0 15px; }
+    .competitor-metrics > div { min-width:0; padding:12px; border-radius:13px; border:1px solid var(--line); background:rgba(0,0,0,.15); }
+    .competitor-metrics strong { display:block; color:#eee8f5; font:700 20px/1.15 Manrope,sans-serif; letter-spacing:-.045em; overflow-wrap:anywhere; }
+    .competitor-metrics span { display:block; margin-top:6px; color:var(--muted); font-size:9px; line-height:1.45; }
+    .competitor-card > p:not(.competitor-maker) { color:var(--muted); font-size:11px; line-height:1.75; }
+    .competitor-edge { display:grid; gap:5px; margin-top:auto; padding:14px; border-radius:13px; border:1px solid rgba(169,148,214,.18); background:rgba(169,148,214,.055); }
+    .competitor-edge strong { color:#ded3ed; font:650 11px Manrope,sans-serif; }
+    .competitor-edge span { color:#aaa2b2; font-size:10px; line-height:1.7; }
+    .source-link { display:inline-block; width:fit-content; margin-top:13px; margin-right:12px; color:#cbbce4; font-size:10px; border-bottom:1px solid rgba(194,177,237,.3); padding-bottom:2px; }
+    .source-link:hover { color:#fff; }
+    .positioning-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:32px; align-items:start; margin-top:22px; padding:26px; border:1px solid rgba(169,148,214,.22); border-radius:20px; background:linear-gradient(110deg,rgba(169,148,214,.09),rgba(255,255,255,.02)); }
+    .positioning-panel h3 { margin:13px 0 0; font-size:21px; }
+    .positioning-points { display:grid; gap:13px; }
+    .positioning-points div { display:grid; gap:4px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .positioning-points div:last-child { border-bottom:0; padding-bottom:0; }
+    .positioning-points strong { color:#e8e0f1; font:650 12px Manrope,sans-serif; }
+    .positioning-points span { color:var(--muted); font-size:11px; line-height:1.65; }
+    .strategy-cost-note { margin-top:22px; padding:17px 19px; border-radius:14px; border:1px solid rgba(169,148,214,.19); background:rgba(169,148,214,.055); color:var(--muted); font-size:11px; line-height:1.75; }
+    .strategy-cost-note strong { color:#e5dbf1; }
+    .swot-actions { margin-top:52px; }
+    .action-heading { margin:0 0 17px; }
+    .action-heading h3 { margin:12px 0 0; font-size:25px; }
+    .threat-heading { margin-top:39px; }
+    .action-table-wrap { border:1px solid var(--line); border-radius:17px; overflow:hidden; background:#111117; }
+    .action-table { width:100%; border-collapse:collapse; text-align:left; }
+    .action-table th { padding:15px 18px; color:#bfb4cf; background:#1a1821; text-transform:uppercase; letter-spacing:.12em; font-size:9px; font-weight:700; }
+    .action-table td { padding:16px 18px; border-top:1px solid var(--line); color:var(--muted); vertical-align:top; font-size:11px; line-height:1.75; }
+    .action-table td:first-child { width:29%; color:#e6dfec; }
+    .action-table td strong { font:650 11px Manrope,sans-serif; }
+    .strategy-phase-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:46px; }
+    .strategy-phase { position:relative; display:flex; flex-direction:column; min-width:0; padding:24px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
+    .strategy-phase:nth-child(2) { border-color:rgba(169,148,214,.28); background:linear-gradient(155deg,rgba(169,148,214,.11),rgba(255,255,255,.012)); }
+    .phase-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .phase-number { color:#b9a9d4; font-size:9px; font-weight:700; letter-spacing:.15em; }
+    .phase-tag { padding:5px 8px; border:1px solid var(--line); border-radius:99px; color:var(--quiet); font-size:8px; }
+    .phase-marker { width:42px; height:42px; display:grid; place-items:center; margin:27px 0 17px; border-radius:13px; background:var(--accent-soft); border:1px solid rgba(169,148,214,.24); color:#e3d7f2; font:700 16px Manrope,sans-serif; }
+    .strategy-phase h3 { min-height:58px; margin:0 0 12px; font-size:18px; }
+    .strategy-phase p { color:var(--muted); font-size:11px; line-height:1.75; }
+    .strategy-phase ul { margin:0 0 22px; padding-left:17px; color:#b7afbf; font-size:10px; line-height:1.85; }
+    .strategy-phase li { margin-bottom:5px; }
+    .phase-outcome { display:grid; gap:6px; margin-top:auto; padding-top:15px; border-top:1px solid var(--line); }
+    .phase-outcome span { color:var(--quiet); font-size:8px; font-weight:700; letter-spacing:.14em; }
+    .phase-outcome strong { color:#d8cbea; font:650 11px/1.5 Manrope,sans-serif; }
+    .capital-loop { margin-top:18px; padding:23px 25px; border:1px solid rgba(169,148,214,.22); border-radius:18px; background:rgba(169,148,214,.055); }
+    .capital-loop-label { margin-bottom:15px; color:#ac9bc5; font-size:9px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .capital-loop-flow { display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:#e6dff0; font:650 11px Manrope,sans-serif; }
+    .capital-loop-flow b { color:#9b88bb; font-size:15px; }
+    .capital-loop p { margin:15px 0 0; color:var(--muted); font-size:10px; line-height:1.75; }
+    .roadmap-engineering { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:18px; padding:17px 20px; border:1px solid var(--line); border-radius:15px; color:#aaa2b2; background:rgba(255,255,255,.02); font-size:9px; }
+    .roadmap-engineering strong { width:100%; color:#e2d9ed; font:650 11px Manrope,sans-serif; }
+    .roadmap-engineering i { color:#907eaf; font-style:normal; }
+    @media (max-width:1100px) {
+      .competitor-grid { grid-template-columns:1fr 1fr; }
+      .competitor-card:last-child { grid-column:1/-1; }
+      .strategy-phase-grid { gap:10px; }
+      .strategy-phase { padding:20px; }
+    }
+    @media (max-width:850px) {
+      .positioning-panel { grid-template-columns:1fr; gap:20px; }
+      .strategy-phase-grid { grid-template-columns:1fr; }
+      .strategy-phase h3 { min-height:0; }
+      .competitor-card:last-child { grid-column:auto; }
+    }
+    @media (max-width:600px) {
+      .competitor-grid { grid-template-columns:1fr; }
+      .competitor-card { padding:20px; }
+      .action-table-wrap { overflow-x:auto; }
+      .action-table { min-width:620px; }
+      .positioning-panel { padding:20px; }
+      .strategy-phase { padding:21px; }
+      .capital-loop { padding:19px; }
+      .capital-loop-flow { align-items:flex-start; flex-direction:column; gap:7px; }
+      .capital-loop-flow b { transform:rotate(90deg); margin-left:4px; }
+      .roadmap-engineering { align-items:flex-start; flex-direction:column; gap:8px; }
+      .roadmap-engineering i { transform:rotate(90deg); margin-left:4px; }
+    }
+
+
+
+    /* Competitor brand marks */
+    .competitor-logo-box { height:82px; display:flex; align-items:center; justify-content:flex-start; padding:13px 16px; margin:17px 0 2px; overflow:hidden; border-radius:13px; border:1px solid rgba(255,255,255,.12); background:#f7f7f8; }
+    .competitor-logo-box img { display:block; width:auto; max-width:100%; height:auto; max-height:54px; object-fit:contain; }
+    .competitor-logo-box.logo-rapid img { max-width:215px; max-height:54px; }
+    .competitor-logo-box.logo-charge img { max-width:235px; max-height:54px; }
+    .competitor-logo-box.logo-quint { background:#071621; justify-content:center; }
+    .competitor-logo-box.logo-quint img { max-width:205px; max-height:58px; }
+    .competitor-logo-fallback { display:none; color:#19171e; font:800 17px/1 Manrope,sans-serif; letter-spacing:-.04em; }
+    .logo-quint .competitor-logo-fallback { color:#58c4d4; }
+
+    /* Phone-to-display presentation remote */
+    .screen-sync-widget { position:fixed; z-index:500; right:22px; bottom:22px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; font-family:'DM Sans',sans-serif; }
+    .screen-sync-toggle { display:flex; align-items:center; gap:9px; min-height:44px; padding:0 16px; border:1px solid rgba(194,177,237,.32); border-radius:99px; color:#f5f1fa; background:rgba(25,23,32,.94); box-shadow:0 10px 35px rgba(0,0,0,.42); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); cursor:pointer; font-size:11px; font-weight:700; transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+    .screen-sync-toggle:hover { transform:translateY(-2px); border-color:rgba(194,177,237,.65); background:#211d2b; }
+    .screen-sync-toggle .sync-toggle-icon { width:16px; height:16px; color:#c6b4e6; }
+    .screen-sync-toggle .sync-live-dot { width:7px; height:7px; border-radius:50%; background:#8c8496; box-shadow:0 0 0 4px rgba(140,132,150,.12); }
+    .screen-sync-toggle.is-linked .sync-live-dot { background:#91c7a7; box-shadow:0 0 0 4px rgba(145,199,167,.13); }
+    .screen-sync-panel { width:min(370px,calc(100vw - 28px)); padding:20px; border:1px solid rgba(194,177,237,.24); border-radius:20px; color:var(--text); background:rgba(17,16,23,.97); box-shadow:0 22px 70px rgba(0,0,0,.56); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); }
+    .screen-sync-panel[hidden], .screen-sync-view[hidden] { display:none !important; }
+    .screen-sync-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:12px; }
+    .screen-sync-head h3 { margin:0; font-size:17px; }
+    .screen-sync-head p { margin:5px 0 0; color:var(--muted); font-size:10px; line-height:1.65; }
+    .screen-sync-close { width:30px; height:30px; flex:0 0 30px; border:1px solid var(--line); border-radius:50%; color:#c8c1d0; background:rgba(255,255,255,.035); cursor:pointer; font-size:18px; line-height:1; }
+    .screen-sync-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:18px; }
+    .screen-sync-option { min-height:92px; padding:14px; border:1px solid rgba(194,177,237,.18); border-radius:14px; color:#e9e3f1; background:rgba(169,148,214,.055); text-align:left; cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
+    .screen-sync-option:hover { transform:translateY(-2px); border-color:rgba(194,177,237,.5); background:rgba(169,148,214,.12); }
+    .screen-sync-option svg { width:19px; height:19px; color:#c6b4e6; margin-bottom:10px; }
+    .screen-sync-option strong { display:block; font:650 11px Manrope,sans-serif; }
+    .screen-sync-option span { display:block; margin-top:5px; color:var(--muted); font-size:9px; line-height:1.55; }
+    .screen-sync-code-label { display:block; color:#a99dbb; font-size:9px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; margin:18px 0 8px; }
+    .screen-sync-code-row { display:grid; grid-template-columns:1fr auto; gap:8px; }
+    .screen-sync-code { display:flex; min-width:0; align-items:center; padding:12px 13px; border:1px solid rgba(194,177,237,.22); border-radius:12px; color:#f0eaf8; background:#0b0a10; font:700 15px/1 'JetBrains Mono',monospace; letter-spacing:.07em; overflow-wrap:anywhere; }
+    .screen-sync-action { min-height:42px; padding:0 13px; border:1px solid rgba(194,177,237,.25); border-radius:12px; color:#241e2d; background:#e7e0f1; font-size:10px; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .screen-sync-action:hover { background:#fff; }
+    .screen-sync-action.secondary { color:#e8e2ef; background:rgba(255,255,255,.045); border-color:var(--line-strong); }
+    .screen-sync-input { width:100%; min-height:44px; margin:15px 0 9px; padding:0 13px; border:1px solid var(--line-strong); border-radius:12px; outline:none; color:#f4eefb; background:#0b0a10; font:600 13px 'JetBrains Mono',monospace; letter-spacing:.045em; text-transform:uppercase; }
+    .screen-sync-input:focus { border-color:rgba(194,177,237,.65); box-shadow:0 0 0 3px rgba(169,148,214,.12); }
+    .screen-sync-status { margin-top:13px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; color:#b6adbf; background:rgba(255,255,255,.025); font-size:9px; line-height:1.65; }
+    .screen-sync-status.ok { color:#c3dfcc; border-color:rgba(145,199,167,.24); background:rgba(145,199,167,.055); }
+    .screen-sync-status.error { color:#e6b7b7; border-color:rgba(220,130,130,.25); background:rgba(220,130,130,.055); }
+    .screen-sync-foot { margin:13px 0 0; color:#817b88; font-size:8px; line-height:1.6; }
+    .screen-sync-back { display:inline-block; margin-top:12px; border:0; padding:0; color:#c6b4e6; background:none; font-size:9px; text-decoration:underline; cursor:pointer; }
+    @media (max-width:600px) {
+      .screen-sync-widget { right:13px; bottom:13px; }
+      .screen-sync-toggle { min-height:42px; padding:0 14px; }
+      .screen-sync-panel { width:calc(100vw - 26px); padding:17px; }
+    }
+
   </style>
 </head>
 <body>
@@ -421,8 +559,10 @@
         <a href="#challenge">Challenge</a>
         <a href="#solution">Solution</a>
         <a href="#insights">Survey</a>
-        <a href="#market">Market</a>
+        <a href="#market">Competitors</a>
         <a href="#roadmap">Roadmap</a>
+        <a href="#swot">SWOT</a>
+        <a href="#strategy">Business</a>
       </nav>
       <a class="btn primary nav-cta" href="#vision">Explore Vollery <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
@@ -522,6 +662,7 @@
           <div class="spec"><strong>~1 hour</strong><span>Target charging session</span><small>Application-dependent</small></div>
           <div class="spec"><strong>CCS2</strong><span>Planned output connector</span><small>Compatibility to validate</small></div>
         </div>
+        <p class="market-note">All figures are planning targets from the current business brief. Actual usable energy, charging time, added range, and compatibility will depend on the final pack, vehicle, operating conditions, and conversion losses.</p>
       </div>
     </section>
 
@@ -584,26 +725,73 @@
             <p class="survey-hint" id="extraHint">Reading the final emergency-range question from Poll.csv.</p>
           </article>
         </div>
+        <p class="survey-caveat" id="surveySourceStatus" aria-live="polite">Loading local Poll.csv… Survey figures will appear here once the local file is available.</p>
+        <p class="survey-caveat">All percentages are calculated from non-empty answers to each individual question. Blank answers are excluded from that question’s denominator. These results represent the survey respondents only and should be presented with the sample size and collection method.</p>
       </div>
     </section>
     <section class="section compare-section" id="market">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">06 / Competitors & market context</span>
-          <h2>Not another charging station.<br><span class="gradient-text">A different point of access.</span></h2>
-          <p>Vollery sits alongside the charging ecosystem. Its intended role is to bring stored energy closer to the driver, rather than asking every driver to travel to a fixed point.</p>
+          <span class="eyebrow">06 / Competitor landscape</span>
+          <h2>Different solutions.<br><span class="gradient-text">A distinct place for Vollery.</span></h2>
+          <p>Existing players address EV charging through fixed hardware, charging-network software, or portable stored energy. Vollery's opportunity is to build a portable DC energy reserve and take it to market through roadside-assistance partners first.</p>
         </div>
-        <div class="compare-table-wrap reveal">
-          <table class="compare-table">
-            <thead><tr><th>Solution category</th><th>Where the energy is</th><th>When it helps</th><th>Role in the ecosystem</th></tr></thead>
-            <tbody>
-              <tr><td>Public charging stations</td><td>At a designated charging location</td><td>Planned stops and route-based charging</td><td>Core infrastructure for everyday and long-distance EV use</td></tr>
-              <tr><td>Home / workplace charging</td><td>At a regular parking location</td><td>Routine charging while the vehicle is parked</td><td>Convenient base charging where access is available</td></tr>
-              <tr><td>Mobile assistance</td><td>With a dispatched service provider</td><td>When a driver requests help after an issue</td><td>Service-led support that depends on response and availability</td></tr>
-              <tr><td>Vollery concept</td><td>Stored in a portable unit carried with the vehicle</td><td>Potential emergency top-ups and additional route flexibility</td><td>A supplementary, driver-accessible energy reserve</td></tr>
-            </tbody>
-          </table>
+
+        <div class="competitor-grid">
+          <article class="competitor-card reveal">
+            <div class="competitor-top"><span class="competitor-index">01 / CHARGING HARDWARE</span><span class="competitor-type">Fixed infrastructure</span></div>
+            <div class="competitor-logo-box logo-rapid"><img src="https://www.rapidevcharge.com/wp-content/uploads/2021/12/Group-9875.svg" alt="RapidEVChargE logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="competitor-logo-fallback">RapidEVChargE</span></div>
+            <h3>RevPoint</h3>
+            <p class="competitor-maker">RapidEVChargE · RCPAC-002 + RCFDC-003</p>
+            <div class="competitor-metrics">
+              <div><strong>3.3 kW AC</strong><span>RCPAC-002 · AC slow charger</span></div>
+              <div><strong>60 kW DC</strong><span>RCFDC-003 · DC fast model</span></div>
+            </div>
+            <p>RapidEVChargE's published range includes the RCPAC-002 3.3 kW AC slow charger (wall, pedestal or pole mounted) and the RCFDC-003 60 kW DC fast model (ground mounted, three-phase input). The portfolio serves fixed public, commercial and fleet charging sites.</p>
+            <div class="competitor-edge"><strong>Vollery's opening</strong><span>Target a stored-energy unit that can be moved to a stranded vehicle, rather than requiring a fixed charger installation at the point of use. RevPoint's fixed DC option offers much higher peak power; Vollery's intended difference is portability and deployment flexibility, not peak output.</span></div>
+            <a class="source-link" href="https://www.rapidevcharge.com/product/rcpac-002/" target="_blank" rel="noopener noreferrer">View RCPAC-002 specifications ↗</a>
+            <a class="source-link" href="https://www.rapidevcharge.com/product/rcfdc-003/" target="_blank" rel="noopener noreferrer">View RCFDC-003 specifications ↗</a>
+          </article>
+
+          <article class="competitor-card reveal delay-1">
+            <div class="competitor-top"><span class="competitor-index">02 / CHARGING SOFTWARE</span><span class="competitor-type">Adjacent platform</span></div>
+            <div class="competitor-logo-box logo-charge"><img src="https://seeklogo.com/images/C/chargelab-logo-078BDFABEE-seeklogo.com.png" alt="ChargeLab logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="competitor-logo-fallback">⚡ CHARGELAB</span></div>
+            <h3>ChargeLab</h3>
+            <p class="competitor-maker">EV charging management software</p>
+            <div class="competitor-metrics">
+              <div><strong>200+</strong><span>Charger models supported</span></div>
+              <div><strong>50+</strong><span>Hardware manufacturers</span></div>
+            </div>
+            <p>ChargeLab provides a hardware-agnostic charging-management platform. Its own FAQ says it does not manufacture chargers; it integrates with equipment from other manufacturers and supports operators with monitoring, apps and network tools.</p>
+            <div class="competitor-edge"><strong>Vollery's opening</strong><span>ChargeLab is not a like-for-like battery product competitor. Vollery's proposition is the physical stored-energy unit itself; charging software and network tools could be complementary capabilities or future integration partners.</span></div>
+            <a class="source-link" href="https://chargelab.co/" target="_blank" rel="noopener noreferrer">Visit ChargeLab ↗</a>
+            <a class="source-link" href="https://chargelab.co/software" target="_blank" rel="noopener noreferrer">Explore its software platform ↗</a>
+          </article>
+
+          <article class="competitor-card reveal delay-2">
+            <div class="competitor-top"><span class="competitor-index">03 / PORTABLE EV ENERGY</span><span class="competitor-type closest">Closest product overlap</span></div>
+            <div class="competitor-logo-box logo-quint"><img src="https://quintinno.com/assets/logo-splash.png" alt="Quintinno Labs logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="competitor-logo-fallback">QUINTINNO LABS</span></div>
+            <h3>Quintinno Labs · QUINT</h3>
+            <p class="competitor-maker">Portable EV power-bank concept</p>
+            <div class="competitor-metrics">
+              <div><strong>35–40 km</strong><span>Top-up range stated in government profile</span></div>
+              <div><strong>TRL 5</strong><span>Technology-readiness label on profile</span></div>
+            </div>
+            <p>The Government of India's innovation profile describes a compact portable power bank designed to fit in a car trunk and provide a 35–40 km emergency top-up. The profile also lists two patents. These are profile-reported details, not independently tested comparative results.</p>
+            <div class="competitor-edge"><strong>Vollery's opening</strong><span>Vollery's current planning brief targets a 15 kWh pack, 12 kW DC output and CCS2 interface, with RSA partnerships as the first sales channel. That is a proposed configuration and route-to-market—not a proven performance advantage over QUINT.</span></div>
+            <a class="source-link" href="https://www.indiascienceandtechnology.gov.in/technologies/quintinno-labs-private-limited?language=en" target="_blank" rel="noopener noreferrer">View Government of India profile ↗</a>
+          </article>
         </div>
+
+        <div class="positioning-panel reveal">
+          <div><span class="eyebrow">Vollery's competitive position</span><h3>Win on deployment model, then prove the product.</h3></div>
+          <div class="positioning-points">
+            <div><strong>01 · RSA-first distribution</strong><span>Place units with established roadside-assistance teams to build credibility, operational learning and early revenue.</span></div>
+            <div><strong>02 · Portable stored energy</strong><span>Focus on a battery-powered DC reserve that can be deployed where the vehicle is stranded, subject to access and compatibility.</span></div>
+            <div><strong>03 · Direct-market expansion</strong><span>Use field validation and early customer trust to support a later consumer brand, with larger production runs intended to reduce unit cost.</span></div>
+          </div>
+        </div>
+        <p class="compare-footnote">Comparison uses publicly available product or company information reviewed on 7 December 2026. Figures are model-specific and may not be directly comparable. Vollery's 15 kWh / 12 kW / CCS2 figures are planning targets, not validated product specifications. “ChargeLab” is the interpretation of the competitor name supplied as “Cho lib”; correct the name if a different company was intended.</p>
       </div>
     </section>
 
@@ -612,12 +800,13 @@
         <div class="business-copy reveal">
           <span class="eyebrow">07 / Business model</span>
           <h2>One product.<br>Multiple routes to market.</h2>
-          <p>Vollery can begin with direct sales to EV owners while building relationships with businesses that manage vehicles at scale. The aim is to pair a clear customer need with channels that already serve EV users.</p>
+          <p>Our go-to-market plan starts with roadside-assistance companies, not mass-market advertising. RSA partnerships create a route to real roadside deployments, customer trust and early revenue. We then use that foundation to enter the direct EV-owner market.</p>
           <div class="model-steps">
-            <div class="model-step"><span class="step-mark">01</span><span><strong>Direct-to-customer</strong><br>Online sales aimed at EV owners and frequent travellers.</span></div>
-            <div class="model-step"><span class="step-mark">02</span><span><strong>Automotive partnerships</strong><br>Dealership and EV-company relationships to reach customers at the point of vehicle purchase or service.</span></div>
-            <div class="model-step"><span class="step-mark">03</span><span><strong>Fleet & enterprise</strong><br>Business partnerships with taxi operators, delivery companies, and rental fleets.</span></div>
+            <div class="model-step"><span class="step-mark">01</span><span><strong>RSA partnerships first</strong><br>Supply units to roadside-assistance providers, run controlled pilots, learn from deployments and build early B2B sales.</span></div>
+            <div class="model-step"><span class="step-mark">02</span><span><strong>Direct EV-owner sales next</strong><br>Use proven field experience, customer feedback and early brand credibility to launch online and through selected automotive partners.</span></div>
+            <div class="model-step"><span class="step-mark">03</span><span><strong>Scale through partners</strong><br>Expand with dealerships, EV manufacturers, fleets, delivery operators and service networks as production and support capability grow.</span></div>
           </div>
+          <div class="strategy-cost-note"><strong>Why start with RSAs?</strong> Initial production can carry higher per-unit costs while tooling, facilities and supplier relationships are being established. Early B2B sales are intended to build credibility and generate capital; larger production volumes should help reduce unit costs before a broader direct-to-consumer push.</div>
         </div>
         <div class="reveal delay-1">
           <div class="finance-panel" id="economics">
@@ -655,37 +844,114 @@
       </div>
     </section>
 
-    <section class="section" id="swot">
+    <section class="section compare-section" id="roadmap">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">09 / SWOT analysis</span>
-          <h2>A promising proposition, with real constraints.</h2>
-          <p>A project-level view of the strongest strategic points and the questions the team must address. This is an internal assessment, not an independently researched market audit.</p>
+          <span class="eyebrow">09 / Growth roadmap</span>
+          <h2>Earn trust first.<br><span class="gradient-text">Then take Vollery to every driver.</span></h2>
+          <p>Our entry strategy is deliberately phased: establish credibility and early capital through RSA partnerships, use that proof to build a direct consumer brand, and then scale into a leading portable EV charging solutions provider in India.</p>
         </div>
-        <div class="swot-grid reveal">
-          <article class="swot-card"><div class="swot-head"><span class="swot-letter">S</span><h3>Strengths</h3></div><ul><li>Convenience-led proposition with a clear user problem</li><li>Energy is carried closer to the driver</li><li>Potential relevance across personal and fleet use cases</li></ul></article>
-          <article class="swot-card"><div class="swot-head"><span class="swot-letter">W</span><h3>Weaknesses</h3></div><ul><li>Estimated battery weight points to a trolley form factor</li><li>Cost, output, range, and charging targets are unvalidated</li><li>Recharging logistics and vehicle compatibility need definition</li></ul></article>
-          <article class="swot-card"><div class="swot-head"><span class="swot-letter">O</span><h3>Opportunities</h3></div><ul><li>Partnerships with EV dealerships and manufacturers</li><li>Fleet, taxi, delivery, and rental business channels</li><li>Potential applications in route-support and contingency services</li></ul></article>
-          <article class="swot-card"><div class="swot-head"><span class="swot-letter">T</span><h3>Threats</h3></div><ul><li>Expansion and improving coverage of fixed charging networks</li><li>Battery cost, supply, and performance uncertainty</li><li>Safety, transport, regulatory, and connector-compliance requirements</li></ul></article>
+        <div class="strategy-phase-grid">
+          <article class="strategy-phase reveal">
+            <div class="phase-meta"><span class="phase-number">PHASE 01</span><span class="phase-tag">Market entry</span></div>
+            <div class="phase-marker">01</div>
+            <h3>Establish credibility through RSA partnerships.</h3>
+            <p>Begin with roadside-assistance companies that already reach EV drivers when they need help. Place units with selected partners, run controlled deployments, collect operating feedback and build a record of dependable service.</p>
+            <ul><li>Secure pilot and supply partnerships with RSA operators.</li><li>Validate real deployment, handling, charging compatibility and support workflows.</li><li>Generate early B2B revenue and capital to fund the next stage.</li></ul>
+            <div class="phase-outcome"><span>PHASE OUTCOME</span><strong>Credibility · field data · early capital</strong></div>
+          </article>
+          <article class="strategy-phase reveal delay-1">
+            <div class="phase-meta"><span class="phase-number">PHASE 02</span><span class="phase-tag">Brand expansion</span></div>
+            <div class="phase-marker">02</div>
+            <h3>Build a strong brand through direct sales.</h3>
+            <p>Use RSA field experience and validated customer outcomes to introduce Vollery directly to EV owners. Make the product easier to discover, understand and purchase through digital and automotive channels.</p>
+            <ul><li>Launch direct online sales and customer support.</li><li>Build awareness through owner communities, dealerships and EV partners.</li><li>Increase production volume as demand grows to target lower unit costs.</li></ul>
+            <div class="phase-outcome"><span>PHASE OUTCOME</span><strong>Brand recognition · consumer sales · scale economics</strong></div>
+          </article>
+          <article class="strategy-phase reveal delay-2">
+            <div class="phase-meta"><span class="phase-number">LONG-TERM</span><span class="phase-tag">National scale</span></div>
+            <div class="phase-marker">03</div>
+            <h3>Become a leading portable EV charging solutions provider in India.</h3>
+            <p>Expand beyond the initial use case and build a trusted portfolio for drivers, roadside-assistance networks and commercial EV operators across the country.</p>
+            <ul><li>Expand RSA, OEM, dealership and fleet partnerships across regions.</li><li>Develop product variants based on validated customer needs.</li><li>Build a dependable service, warranty and distribution ecosystem.</li></ul>
+            <div class="phase-outcome"><span>PHASE OUTCOME</span><strong>National reach · product portfolio · category leadership</strong></div>
+          </article>
+        </div>
+        <div class="capital-loop reveal">
+          <div class="capital-loop-label">The transition between phases</div>
+          <div class="capital-loop-flow">
+            <span>RSA sales & pilots</span><b>→</b><span>Proof + early capital</span><b>→</b><span>Direct EV-owner sales</span><b>→</b><span>Higher-volume production</span>
+          </div>
+          <p>Initial RSA units may carry higher per-unit costs while setup and fixed costs are spread across a smaller production run. The plan is to use early revenue and operating proof to finance direct-market entry; larger production volumes are expected to improve unit economics, subject to supplier quotes and actual manufacturing yields.</p>
+        </div>
+        <div class="roadmap-engineering reveal">
+          <strong>Engineering gates across every phase</strong>
+          <span>Prototype and measure</span><i>→</i><span>Validate safety & compatibility</span><i>→</i><span>Prove field reliability</span><i>→</i><span>Scale only after evidence</span>
         </div>
       </div>
     </section>
 
-    <section class="section compare-section" id="roadmap">
+    <section class="section" id="swot">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">10 / Development roadmap</span>
-          <h2>From a strong idea to a proven product.</h2>
-          <p>The next step is not simply to manufacture at scale. It is to validate the assumptions in the right order, reduce technical uncertainty, and earn customer confidence.</p>
+          <span class="eyebrow">10 / SWOT analysis</span>
+          <h2>Know the advantage.<br><span class="gradient-text">Plan for the hard parts.</span></h2>
+          <p>A realistic view of Vollery's current proposition: what makes it valuable, what must be engineered, where the opportunity lies and what could challenge adoption.</p>
         </div>
-        <div class="roadmap">
-          <article class="roadmap-item reveal"><span class="roadmap-dot">01</span><h3>Define the system</h3><p>Freeze the use case, target vehicle class, cell chemistry, recharge pathway, enclosure, and handling concept.</p></article>
-          <article class="roadmap-item reveal delay-1"><span class="roadmap-dot">02</span><h3>Build & measure</h3><p>Prototype the battery pack and power electronics. Measure usable energy, weight, output, efficiency, and thermal behaviour.</p></article>
-          <article class="roadmap-item reveal delay-2"><span class="roadmap-dot">03</span><h3>Validate safely</h3><p>Test CCS2 interoperability, vehicle charging behaviour, electrical protection, environmental performance, and required standards.</p></article>
-          <article class="roadmap-item reveal delay-3"><span class="roadmap-dot">04</span><h3>Run a pilot</h3><p>Trial with selected EV owners or fleet partners, gather usage data, and revise the product and economics before scaling.</p></article>
+        <div class="swot-grid reveal">
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">💪</span><h3>Strengths</h3></div><ul>
+            <li>Portable DC charging eliminates the need to tow an EV to a charging station, subject to access and compatibility.</li>
+            <li>Can provide emergency charging wherever a vehicle is stranded, subject to accessibility and compatibility.</li>
+            <li>RSA partnerships provide an established channel to reach EV owners.</li>
+            <li>Direct sales allow expansion beyond RSA partnerships.</li>
+          </ul></article>
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">⚠️</span><h3>Weaknesses</h3></div><ul>
+            <li>High initial product cost due to the large battery and DC charging system.</li>
+            <li>Limited energy capacity compared with fixed charging stations.</li>
+            <li>Heavy battery pack may make transportation and deployment difficult.</li>
+            <li>Requires strict battery safety testing and compatibility with different EV models.</li>
+          </ul></article>
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">🚀</span><h3>Opportunities</h3></div><ul>
+            <li>Growing EV adoption in India increases the potential customer base.</li>
+            <li>Partnerships with EV manufacturers, dealerships and fleet operators.</li>
+            <li>RSA contracts can establish credibility and help fund entry into the direct EV-owner market.</li>
+            <li>Higher production volumes may reduce per-unit manufacturing costs over time.</li>
+          </ul></article>
+          <article class="swot-card"><div class="swot-head"><span class="swot-letter">🔴</span><h3>Threats</h3></div><ul>
+            <li>Expansion of public DC fast-charging infrastructure could reduce demand for emergency top-ups.</li>
+            <li>Competition from other portable charging products and roadside-charging services.</li>
+            <li>Battery price or supply changes could affect cost targets.</li>
+            <li>Safety, transport and vehicle-compatibility requirements could delay deployment or increase costs.</li>
+          </ul></article>
+        </div>
+
+        <div class="swot-actions reveal">
+          <div class="action-heading"><span class="eyebrow">Turning constraints into a plan</span><h3>Solutions to weaknesses</h3></div>
+          <div class="action-table-wrap"><table class="action-table">
+            <thead><tr><th>Weakness</th><th>Proposed solution</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. High manufacturing cost</strong></td><td>Partner with established Indian battery manufacturers, qualify multiple suppliers and purchase packs/components in volume where demand supports it. Use the RSA phase to build early sales before scaling direct distribution.</td></tr>
+              <tr><td><strong>2. Limited battery capacity</strong></td><td>Optimise usable energy and conversion efficiency, define the emergency top-up use case clearly, and evaluate higher-capacity or modular models only after validating demand and weight.</td></tr>
+              <tr><td><strong>3. Heavy battery pack</strong></td><td>Develop a compact wheeled trolley design with secure handles, braking/stability features and practical vehicle-loading provisions. Validate handling with RSA operators.</td></tr>
+              <tr><td><strong>4. Vehicle compatibility</strong></td><td>Validate the CCS2 interface and charging communication across a representative EV test matrix, then publish a tested compatibility guide and operating limits.</td></tr>
+            </tbody>
+          </table></div>
+
+          <div class="action-heading threat-heading"><span class="eyebrow">Protecting the position</span><h3>Solutions to threats</h3></div>
+          <div class="action-table-wrap"><table class="action-table">
+            <thead><tr><th>Threat</th><th>Proposed solution</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Expansion of public charging stations</strong></td><td>Position Vollery as a supplementary emergency and on-demand charging option for gaps in coverage—not as a replacement for public charging infrastructure.</td></tr>
+              <tr><td><strong>2. Growing competition</strong></td><td>Build strong RSA partnerships, dependable deployment processes and service-level commitments. Differentiate through portability, response workflows and a direct-sales brand backed by real field experience.</td></tr>
+              <tr><td><strong>3. Battery supply and cost volatility</strong></td><td>Qualify alternate suppliers, standardise components where practical and scale procurement in stages rather than locking into unproven high-volume commitments.</td></tr>
+              <tr><td><strong>4. Safety and regulatory requirements</strong></td><td>Use qualified components and independent testing; validate electrical protection, thermal behaviour, transport requirements and applicable product standards before commercial release.</td></tr>
+            </tbody>
+          </table></div>
         </div>
       </div>
     </section>
+
+
 
 
 
@@ -700,6 +966,50 @@
     </section>
   </main>
 
+
+
+  <!-- Use this page on the main display, then pair a phone as its scroll remote. -->
+  <div class="screen-sync-widget" id="screenSyncWidget">
+    <button class="screen-sync-toggle" id="screenSyncToggle" type="button" aria-expanded="false" aria-controls="screenSyncPanel">
+      <span class="sync-live-dot" aria-hidden="true"></span>
+      <svg class="sync-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="15" rx="2"/><path d="M8 8h3M8 12h5M19 8v12M16.5 17l2.5 3 2.5-3"/></svg>
+      <span id="screenSyncToggleText">Link screens</span>
+    </button>
+    <section class="screen-sync-panel" id="screenSyncPanel" role="dialog" aria-modal="false" aria-labelledby="screenSyncTitle" hidden>
+      <div class="screen-sync-head">
+        <div><h3 id="screenSyncTitle">Control the presentation</h3><p>Use your phone as a remote. Scrolling on the phone moves the presentation on the main screen.</p></div>
+        <button class="screen-sync-close" id="screenSyncClose" type="button" aria-label="Close screen linking panel">×</button>
+      </div>
+      <div class="screen-sync-view" id="screenSyncHome">
+        <div class="screen-sync-options">
+          <button class="screen-sync-option" id="screenSyncDisplay" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+            <strong>Display this device</strong><span>Generate a pairing code for the screen being presented.</span>
+          </button>
+          <button class="screen-sync-option" id="screenSyncController" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10 5h4M11 18.5h2"/></svg>
+            <strong>Control a display</strong><span>Enter the code shown on the main screen.</span>
+          </button>
+        </div>
+        <p class="screen-sync-foot">Open the same website on both devices. Keep the presentation screen in Display mode and your phone in Control mode.</p>
+      </div>
+      <div class="screen-sync-view" id="screenSyncDisplayView" hidden>
+        <span class="screen-sync-code-label">Pairing code · enter this on your phone</span>
+        <div class="screen-sync-code-row"><div class="screen-sync-code" id="screenSyncPairCode">Creating code…</div><button class="screen-sync-action" id="screenSyncCopy" type="button">Copy</button></div>
+        <div class="screen-sync-status" id="screenSyncDisplayStatus" role="status" aria-live="polite">Starting the connection…</div>
+        <button class="screen-sync-back" id="screenSyncDisconnectDisplay" type="button">Stop sharing this display</button>
+      </div>
+      <div class="screen-sync-view" id="screenSyncControllerView" hidden>
+        <label class="screen-sync-code-label" for="screenSyncCodeInput">Pairing code from the main screen</label>
+        <input class="screen-sync-input" id="screenSyncCodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VOLLERY-XXXXXXXX" maxlength="40">
+        <button class="screen-sync-action" id="screenSyncConnect" type="button" style="width:100%">Connect to display</button>
+        <div class="screen-sync-status" id="screenSyncControllerStatus" role="status" aria-live="polite">Enter the code shown on the presentation screen.</div>
+        <button class="screen-sync-back" id="screenSyncDisconnectController" type="button">Disconnect controller</button>
+      </div>
+      <p class="screen-sync-foot">Requires internet on both devices. Scroll position is sent directly between the browsers; the page itself stays loaded locally on each device.</p>
+    </section>
+  </div>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
@@ -707,7 +1017,8 @@
         <div class="footer-links"><a href="#team">Team</a><a href="#challenge">Challenge</a><a href="#solution">Solution</a><a href="#insights">Survey</a><a href="#economics">Economics</a><a class="social-link" href="https://www.instagram.com/vollerybatteries/" target="_blank" rel="noopener noreferrer" aria-label="Vollery on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Instagram ↗</a></div>
         <div class="footer-note">Power, carried forward.</div>
       </div>
-     </div>
+      <p class="fine-print">Vollery is presented here as a development-stage business concept. Product specifications, performance, range, weight, cost, selling price, and contribution figures are targets or estimates supplied in the current planning brief and have not been independently validated. This presentation does not claim that the product is commercially available, certified, or compatible with every EV.</p>
+    </div>
   </footer>
 
   <script>
@@ -908,5 +1219,268 @@
       }
     })();
   </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script>
+    (() => {
+      const widget = document.getElementById('screenSyncWidget');
+      if (!widget) return;
+      const toggle = document.getElementById('screenSyncToggle');
+      const toggleText = document.getElementById('screenSyncToggleText');
+      const panel = document.getElementById('screenSyncPanel');
+      const homeView = document.getElementById('screenSyncHome');
+      const displayView = document.getElementById('screenSyncDisplayView');
+      const controllerView = document.getElementById('screenSyncControllerView');
+      const pairCodeNode = document.getElementById('screenSyncPairCode');
+      const displayStatus = document.getElementById('screenSyncDisplayStatus');
+      const controllerStatus = document.getElementById('screenSyncControllerStatus');
+      const codeInput = document.getElementById('screenSyncCodeInput');
+      let peer = null;
+      let connection = null;
+      let role = null;
+      let sendQueued = false;
+      let manuallyStopped = false;
+
+      function showView(view) {
+        homeView.hidden = view !== 'home';
+        displayView.hidden = view !== 'display';
+        controllerView.hidden = view !== 'controller';
+      }
+      function setStatus(node, message, kind) {
+        node.textContent = message;
+        node.classList.remove('ok', 'error');
+        if (kind) node.classList.add(kind);
+      }
+      function setLinked(isLinked) {
+        toggle.classList.toggle('is-linked', isLinked);
+        toggleText.textContent = isLinked ? 'Screens linked' : 'Link screens';
+      }
+      function openPanel() {
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+      function closePanel() {
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      function makePairCode() {
+        const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+        let value = '';
+        for (let i = 0; i < 8; i++) value += chars[Math.floor(Math.random() * chars.length)];
+        return value;
+      }
+      function ensurePeerLibrary() {
+        if (window.Peer) return Promise.resolve();
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[data-peerjs-loader]');
+          if (existing) {
+            existing.addEventListener('load', resolve, { once:true });
+            existing.addEventListener('error', reject, { once:true });
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+          script.dataset.peerjsLoader = 'true';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+      function stopConnection() {
+        manuallyStopped = true;
+        if (connection) {
+          try { connection.close(); } catch (_) {}
+          connection = null;
+        }
+        if (peer) {
+          try { peer.destroy(); } catch (_) {}
+          peer = null;
+        }
+        role = null;
+        sendQueued = false;
+        setLinked(false);
+      }
+      function resetToHome() {
+        stopConnection();
+        showView('home');
+      }
+      function getSectionProgress() {
+        const sections = [...document.querySelectorAll('main section[id]')];
+        const marker = window.scrollY + window.innerHeight * 0.26;
+        let index = 0;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= marker) index = i;
+          else break;
+        }
+        const current = sections[index];
+        const next = sections[index + 1];
+        if (!current) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          return { type:'scroll', progress:window.scrollY / max };
+        }
+        const start = current.offsetTop;
+        const end = next ? next.offsetTop : document.documentElement.scrollHeight;
+        const fraction = end > start ? Math.max(0, Math.min(1, (marker - start) / (end - start))) : 0;
+        return { type:'scroll', section:current.id, fraction, progress:Math.max(0, Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight))) };
+      }
+      function sendScrollPosition() {
+        sendQueued = false;
+        if (role !== 'controller' || !connection || !connection.open) return;
+        try { connection.send(getSectionProgress()); } catch (_) {
+          setStatus(controllerStatus, 'The connection paused. Try reconnecting to the display.', 'error');
+        }
+      }
+      function queueScrollPosition() {
+        if (role !== 'controller' || sendQueued) return;
+        sendQueued = true;
+        window.requestAnimationFrame(sendScrollPosition);
+      }
+      function receiveScrollPosition(message) {
+        if (!message || message.type !== 'scroll' || role !== 'display') return;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        let target = null;
+        if (message.section) {
+          const section = document.getElementById(message.section);
+          if (section) {
+            const sections = [...document.querySelectorAll('main section[id]')];
+            const index = sections.indexOf(section);
+            const next = sections[index + 1];
+            const start = section.offsetTop;
+            const end = next ? next.offsetTop : document.documentElement.scrollHeight;
+            const fraction = Math.max(0, Math.min(1, Number(message.fraction) || 0));
+            const marker = start + (end - start) * fraction;
+            target = marker - window.innerHeight * 0.26;
+          }
+        }
+        if (target === null && Number.isFinite(Number(message.progress))) target = Number(message.progress) * maxScroll;
+        if (target !== null) window.scrollTo({ top:Math.max(0, Math.min(maxScroll, target)), behavior:'auto' });
+      }
+      function attachConnection(conn) {
+        connection = conn;
+        conn.on('open', () => {
+          if (role === 'display') setStatus(displayStatus, 'Phone connected. Scroll on the phone to control this presentation.', 'ok');
+          if (role === 'controller') {
+            setStatus(controllerStatus, 'Connected. Scroll this phone to move the presentation screen.', 'ok');
+            sendScrollPosition();
+          }
+          setLinked(true);
+        });
+        conn.on('data', receiveScrollPosition);
+        conn.on('close', () => {
+          connection = null;
+          setLinked(false);
+          if (!manuallyStopped && role === 'display') setStatus(displayStatus, 'The controller disconnected. The pairing code is still active; reconnect from the phone.', 'error');
+          if (!manuallyStopped && role === 'controller') setStatus(controllerStatus, 'Connection lost. Re-enter the display code to reconnect.', 'error');
+        });
+        conn.on('error', error => {
+          const message = error && error.message ? error.message : 'Connection error.';
+          if (role === 'display') setStatus(displayStatus, message, 'error');
+          if (role === 'controller') setStatus(controllerStatus, message, 'error');
+          setLinked(false);
+        });
+      }
+      function startDisplayPeer(attempt) {
+        const code = makePairCode();
+        const id = `vollery-${code}`;
+        pairCodeNode.textContent = id.toUpperCase();
+        peer = new window.Peer(id, { debug:0 });
+        peer.on('open', () => {
+          setStatus(displayStatus, 'Waiting for your phone to connect. Keep this screen open.', '');
+        });
+        peer.on('connection', conn => {
+          if (connection) {
+            try { connection.close(); } catch (_) {}
+          }
+          manuallyStopped = false;
+          attachConnection(conn);
+        });
+        peer.on('error', error => {
+          if (error && error.type === 'unavailable-id' && attempt < 3) {
+            try { peer.destroy(); } catch (_) {}
+            peer = null;
+            startDisplayPeer(attempt + 1);
+            return;
+          }
+          const message = error && error.type === 'network' ? 'Could not reach the pairing service. Check the internet connection.' : (error && error.message ? error.message : 'Could not start the display connection.');
+          setStatus(displayStatus, message, 'error');
+        });
+      }
+
+      toggle.addEventListener('click', () => panel.hidden ? openPanel() : closePanel());
+      document.getElementById('screenSyncClose').addEventListener('click', closePanel);
+      document.getElementById('screenSyncDisplay').addEventListener('click', async () => {
+        resetToHome();
+        role = 'display';
+        manuallyStopped = false;
+        showView('display');
+        pairCodeNode.textContent = 'Connecting…';
+        setStatus(displayStatus, 'Starting a peer-to-peer connection…', '');
+        openPanel();
+        try {
+          await ensurePeerLibrary();
+          startDisplayPeer(0);
+        } catch (_) {
+          setStatus(displayStatus, 'Could not load the connection library. Check internet access and reload the page.', 'error');
+        }
+      });
+      document.getElementById('screenSyncController').addEventListener('click', () => {
+        resetToHome();
+        role = 'controller';
+        showView('controller');
+        setStatus(controllerStatus, 'Enter the code shown on the presentation screen.', '');
+        openPanel();
+        codeInput.focus();
+      });
+      document.getElementById('screenSyncConnect').addEventListener('click', async () => {
+        const code = codeInput.value.trim().toLowerCase().replace(/\s+/g, '');
+        if (!code || !/^[a-z0-9-]{5,40}$/.test(code)) {
+          setStatus(controllerStatus, 'Enter the complete pairing code shown on the main screen.', 'error');
+          return;
+        }
+        stopConnection();
+        role = 'controller';
+        manuallyStopped = false;
+        setStatus(controllerStatus, 'Connecting to the presentation screen…', '');
+        try {
+          await ensurePeerLibrary();
+          peer = new window.Peer(undefined, { debug:0 });
+          peer.on('open', () => {
+            const conn = peer.connect(code, { reliable:true });
+            attachConnection(conn);
+          });
+          peer.on('error', error => {
+            const message = error && error.type === 'network' ? 'Could not reach the pairing service. Check the internet connection.' : 'Could not connect. Check the code and make sure the display is waiting for a controller.';
+            setStatus(controllerStatus, message, 'error');
+          });
+        } catch (_) {
+          setStatus(controllerStatus, 'Could not load the connection library. Check internet access and reload the page.', 'error');
+        }
+      });
+      codeInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') document.getElementById('screenSyncConnect').click();
+      });
+      document.getElementById('screenSyncCopy').addEventListener('click', async () => {
+        const code = pairCodeNode.textContent;
+        try {
+          await navigator.clipboard.writeText(code);
+          setStatus(displayStatus, 'Pairing code copied. Enter it on your phone.', 'ok');
+        } catch (_) {
+          const temp = document.createElement('textarea');
+          temp.value = code;
+          temp.style.position = 'fixed'; temp.style.opacity = '0';
+          document.body.appendChild(temp); temp.select();
+          try { document.execCommand('copy'); setStatus(displayStatus, 'Pairing code copied. Enter it on your phone.', 'ok'); }
+          catch (_) { setStatus(displayStatus, 'Select and copy the pairing code manually.', 'error'); }
+          temp.remove();
+        }
+      });
+      document.getElementById('screenSyncDisconnectDisplay').addEventListener('click', resetToHome);
+      document.getElementById('screenSyncDisconnectController').addEventListener('click', resetToHome);
+      window.addEventListener('scroll', queueScrollPosition, { passive:true });
+      window.addEventListener('keydown', event => { if (event.key === 'Escape') closePanel(); });
+      window.addEventListener('beforeunload', stopConnection);
+    })();
+  </script>
+
 </body>
 </html>
