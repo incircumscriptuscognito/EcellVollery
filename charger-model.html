@@ -1390,6 +1390,68 @@
         toggleRefBtn.addEventListener('click', () => setRefCardVisible(!refVisible));
         closeRefBtn.addEventListener('click', () => setRefCardVisible(false));
 
+        // A small same-origin API lets the presentation remote operate this model.
+        window.volleryModelRemote = {
+            getView() {
+                return {
+                    position: camera.position.toArray(),
+                    target: controls.target.toArray(),
+                    autoRotate: autoRotateEnabled,
+                    autoRotateSpeed: controls.autoRotateSpeed
+                };
+            },
+            setView(view) {
+                if (!view || !Array.isArray(view.position) || !Array.isArray(view.target)) return;
+                isTransitioning = false;
+                camera.position.fromArray(view.position);
+                controls.target.fromArray(view.target);
+                if (typeof view.autoRotate === 'boolean') {
+                    autoRotateEnabled = view.autoRotate;
+                    controls.autoRotate = autoRotateEnabled;
+                    toggleRotateBtn.classList.toggle('active', autoRotateEnabled);
+                }
+                if (Number.isFinite(Number(view.autoRotateSpeed))) controls.autoRotateSpeed = Number(view.autoRotateSpeed);
+                controls.update();
+            },
+            handle(command) {
+                if (!command || typeof command !== 'object') return;
+                const action = command.action;
+                if (action === 'orbit') {
+                    isTransitioning = false;
+                    const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+                    const spherical = new THREE.Spherical().setFromVector3(offset);
+                    spherical.theta -= (Number(command.dx) || 0) * 0.008;
+                    spherical.phi = THREE.MathUtils.clamp(spherical.phi + (Number(command.dy) || 0) * 0.008, 0.15, Math.PI * 0.49);
+                    offset.setFromSpherical(spherical);
+                    camera.position.copy(controls.target).add(offset);
+                    controls.update();
+                } else if (action === 'zoom') {
+                    const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+                    const distance = THREE.MathUtils.clamp(offset.length() * (Number(command.direction) >= 0 ? 0.86 : 1.16), controls.minDistance, controls.maxDistance);
+                    offset.setLength(distance);
+                    camera.position.copy(controls.target).add(offset);
+                    controls.update();
+                } else if (action === 'preset') {
+                    const view = command.view || 'reset';
+                    const preset = CAMERA_PRESETS[view];
+                    if (preset) {
+                        clearPartSelection();
+                        flyCameraTo(preset.pos, preset.target);
+                    }
+                } else if (action === 'toggleRotate') {
+                    autoRotateEnabled = !autoRotateEnabled;
+                    controls.autoRotate = autoRotateEnabled;
+                    controls.autoRotateSpeed = 1.4;
+                    toggleRotateBtn.classList.toggle('active', autoRotateEnabled);
+                } else if (action === 'setRotate') {
+                    autoRotateEnabled = Boolean(command.enabled);
+                    controls.autoRotate = autoRotateEnabled;
+                    controls.autoRotateSpeed = 1.4;
+                    toggleRotateBtn.classList.toggle('active', autoRotateEnabled);
+                }
+            }
+        };
+
         // =========================================================================
         // 8. 3D-TO-2D LABEL PROJECTION & RENDER LOOP
         // =========================================================================

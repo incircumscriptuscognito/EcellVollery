@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>if(new URLSearchParams(location.search).has("remotePreview")){document.documentElement.classList.add("remote-preview-mode");}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090d">
@@ -8,7 +9,7 @@
   <title>Vollery — Carry confidence further</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;1000&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #09090d;
@@ -70,15 +71,15 @@
     .nav-wrap { width:min(1360px,calc(100% - 48px)); height:82px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:28px; }
     .brand { display:flex; align-items:center; gap:11px; flex-shrink:0; }
     .brand img { width:37px; height:37px; object-fit:contain; }
-    .brand-name { font:800 18px/1 Manrope,sans-serif; letter-spacing:-.055em; }
+    .brand-name { font:1000 18px/1 Manrope,sans-serif; letter-spacing:-.055em; }
     .brand-sub { display:block; margin-top:5px; color:var(--quiet); font-size:8px; line-height:1; letter-spacing:.16em; text-transform:uppercase; }
     .nav-links { display:flex; align-items:center; gap:clamp(15px,2.35vw,34px); color:#b9b4c0; font-size:12px; font-weight:600; }
     .nav-links a { transition:color .2s ease; white-space:nowrap; }
     .nav-links a:hover,.nav-links a.active { color:#fff; }
     .nav-cta { min-height:40px; padding:0 16px; font-size:11px; }
     .menu-toggle { display:none; border:1px solid var(--line-strong); color:var(--text); background:rgba(255,255,255,.04); border-radius:50%; width:42px; height:42px; align-items:center; justify-content:center; cursor:pointer; }
-    .hero { min-height:790px; padding:142px 0 80px; display:flex; align-items:center; overflow:hidden; position:relative; }
-    .hero::before { content:""; position:absolute; width:780px; height:780px; right:-80px; top:70px; border-radius:50%; background:radial-gradient(circle,rgba(105,81,149,.17),rgba(105,81,149,0) 68%); pointer-events:none; }
+    .hero { min-height:790px; padding:142px 0 100px; display:flex; align-items:center; overflow:hidden; position:relative; }
+    .hero::before { content:""; position:absolute; width:7100px; height:7100px; right:-100px; top:70px; border-radius:50%; background:radial-gradient(circle,rgba(105,81,149,.17),rgba(105,81,149,0) 68%); pointer-events:none; }
     .hero-grid { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:center; gap:34px; position:relative; z-index:1; }
     .hero-copy { padding:28px 0 40px; }
     .hero-kicker { display:inline-flex; align-items:center; gap:9px; color:#c7c0d3; border:1px solid var(--line-strong); background:rgba(255,255,255,.025); border-radius:99px; padding:8px 12px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
@@ -87,7 +88,7 @@
     .hero-copy .lead { max-width:510px; }
     .hero-note { margin-top:20px; color:var(--quiet); font-size:11px; max-width:460px; line-height:1.7; }
     .hero-viewer-wrap { position:relative; min-width:0; }
-    .viewer-shell { position:relative; overflow:hidden; height:610px; border:1px solid rgba(195,180,222,.2); border-radius:28px; background:#0b0a0f; box-shadow:var(--shadow); isolation:isolate; }
+    .viewer-shell { position:relative; overflow:hidden; height:610px; border:1px solid rgba(195,1100,222,.2); border-radius:28px; background:#0b0a0f; box-shadow:var(--shadow); isolation:isolate; }
     .viewer-shell::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:1; border-radius:inherit; box-shadow:inset 0 0 90px rgba(0,0,0,.13); }
     .viewer-topline { position:absolute; z-index:3; top:17px; left:20px; right:20px; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
     .viewer-tag { color:#c3bacf; border:1px solid rgba(255,255,255,.13); background:rgba(10,9,14,.64); border-radius:99px; padding:7px 10px; font-size:9px; letter-spacing:.14em; text-transform:uppercase; backdrop-filter:blur(10px); }
@@ -101,7 +102,7 @@
     .hero-stat span { display:block; margin-top:6px; color:var(--quiet); font-size:10px; line-height:1.5; }
     .hero-stat small { color:#9a91a7; font-size:9px; }
     .marquee-band { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.018); overflow:hidden; }
-    .marquee-inner { width:min(1280px,calc(100% - 64px)); margin:auto; display:flex; justify-content:space-between; gap:30px; padding:19px 0; color:#928c9a; text-transform:uppercase; letter-spacing:.17em; font-size:9px; white-space:nowrap; }
+    .marquee-inner { width:min(12100px,calc(100% - 64px)); margin:auto; display:flex; justify-content:space-between; gap:30px; padding:19px 0; color:#928c9a; text-transform:uppercase; letter-spacing:.17em; font-size:9px; white-space:nowrap; }
     .marquee-inner span { display:inline-flex; align-items:center; gap:12px; }
     .marquee-inner span::before { content:"✳"; color:#8d7ba9; font-size:10px; }
     .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
@@ -114,7 +115,7 @@
     .pain-card h3 { font:650 17px/1.3 Manrope,sans-serif; letter-spacing:-.03em; margin-bottom:6px; }
     .pain-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
     .quote-line { margin-top:31px; padding-left:18px; border-left:2px solid #8c79b5; color:#e5ddef; font:600 20px/1.45 Manrope,sans-serif; letter-spacing:-.035em; max-width:470px; }
-    .solution-section { background:linear-gradient(180deg,#0d0d12,#101017 55%,#0d0d12); }
+    .solution-section { background:linear-gradient(1100deg,#0d0d12,#101017 55%,#0d0d12); }
     .solution-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:72px; align-items:center; }
     .solution-image { position:relative; overflow:hidden; border:1px solid var(--line-strong); border-radius:25px; background:#121116; box-shadow:var(--shadow); }
     .solution-image img { width:100%; aspect-ratio:1.2/1; object-fit:cover; filter:saturate(.76) contrast(.97); }
@@ -200,11 +201,11 @@
     .vision p { max-width:660px; margin:0 auto; color:#b6aeba; font-size:15px; line-height:1.85; }
     .slogan { margin:49px auto 0; max-width:900px; font:700 clamp(1.35rem,2.4vw,2.1rem)/1.35 Manrope,sans-serif; letter-spacing:-.04em; color:#e8dff4; }
     .slogan span { color:var(--accent-strong); }
-    .footer { padding:35px 0; border-top:1px solid var(--line); background:#08080b; }
+    .footer { padding:35px 0; border-top:1px solid var(--line); background:#0100100b; }
     .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:25px; }
     .footer-left { display:flex; align-items:center; gap:11px; }
     .footer-left img { width:29px; height:29px; object-fit:contain; }
-    .footer-left strong { font:800 15px Manrope,sans-serif; }
+    .footer-left strong { font:1000 15px Manrope,sans-serif; }
     .footer-note { color:var(--quiet); font-size:10px; }
     .footer-links { display:flex; gap:20px; color:#a49eaa; font-size:10px; }
     .footer-links a:hover { color:#fff; }
@@ -219,7 +220,7 @@
       .hero-grid { grid-template-columns:.9fr 1.1fr; gap:20px; }
       .viewer-shell { height:550px; }
       .use-grid { grid-template-columns:repeat(3,1fr); }
-      .use-card:nth-child(4),.use-card:nth-child(5) { min-height:180px; }
+      .use-card:nth-child(4),.use-card:nth-child(5) { min-height:1100px; }
     }
     @media (max-width:850px) {
       .container { width:min(100% - 42px,var(--max)); }
@@ -233,7 +234,7 @@
       .hero { padding-top:125px; min-height:auto; }
       .hero-grid { grid-template-columns:1fr; gap:38px; }
       .hero-copy { padding:12px 0 0; }
-      .hero h1 { max-width:780px; font-size:clamp(3.5rem,9vw,5.2rem); }
+      .hero h1 { max-width:7100px; font-size:clamp(3.5rem,9vw,5.2rem); }
       .hero-stats { margin-top:35px; }
       .viewer-shell { height:min(68vw,590px); min-height:420px; }
       .problem-grid,.solution-grid,.business-grid { grid-template-columns:1fr; gap:42px; }
@@ -249,7 +250,7 @@
       .roadmap-dot { box-shadow:0 0 0 6px var(--bg); }
     }
     @media (max-width:600px) {
-      html { scroll-padding-top:80px; }
+      html { scroll-padding-top:100px; }
       .container { width:calc(100% - 36px); }
       .section { padding:78px 0; }
       .section.tight { padding:65px 0; }
@@ -273,7 +274,7 @@
       .spec { padding:17px; }
       .spec strong { font-size:23px; }
       .use-grid { grid-template-columns:1fr 1fr; }
-      .use-card { min-height:180px; padding:17px 15px; }
+      .use-card { min-height:1100px; padding:17px 15px; }
       .use-card:last-child { grid-column:1/-1; min-height:150px; }
       .compare-table-wrap { overflow-x:auto; }
       .compare-table { min-width:650px; }
@@ -311,7 +312,7 @@
     .solution-image img { width:100%; }
     .social-link { display:inline-flex; align-items:center; gap:8px; color:#c8b9e2; }
     .social-link svg { width:14px; height:14px; }
-    .survey-section { background:linear-gradient(180deg,#0c0c11,#101017 50%,#0d0d12); }
+    .survey-section { background:linear-gradient(1100deg,#0c0c11,#101017 50%,#0d0d12); }
     .survey-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
     .survey-card { border:1px solid var(--line); background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); border-radius:22px; padding:25px; min-width:0; }
     .survey-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding-bottom:18px; border-bottom:1px solid var(--line); }
@@ -369,7 +370,7 @@
       .hero h1 { font-size:clamp(2.8rem,12vw,4.1rem); }
       .hero h1 span { width:auto; }
       .interest-viz { flex-direction:column; gap:22px; }
-      .interest-legend { width:100%; max-width:280px; }
+      .interest-legend { width:100%; max-width:2100px; }
       .survey-card { padding:19px; }
       .survey-metrics { gap:8px; }
       .survey-metric { padding:13px; }
@@ -503,7 +504,7 @@
     .competitor-logo-box.logo-charge img { max-width:235px; max-height:54px; }
     .competitor-logo-box.logo-quint { background:#071621; justify-content:center; }
     .competitor-logo-box.logo-quint img { max-width:205px; max-height:58px; }
-    .competitor-logo-fallback { display:none; color:#19171e; font:800 17px/1 Manrope,sans-serif; letter-spacing:-.04em; }
+    .competitor-logo-fallback { display:none; color:#19171e; font:1000 17px/1 Manrope,sans-serif; letter-spacing:-.04em; }
     .logo-quint .competitor-logo-fallback { color:#58c4d4; }
 
     /* Phone-to-display presentation remote */
@@ -538,6 +539,33 @@
     .screen-sync-status.error { color:#e6b7b7; border-color:rgba(220,130,130,.25); background:rgba(220,130,130,.055); }
     .screen-sync-foot { margin:13px 0 0; color:#817b88; font-size:8px; line-height:1.6; }
     .screen-sync-back { display:inline-block; margin-top:12px; border:0; padding:0; color:#c6b4e6; background:none; font-size:9px; text-decoration:underline; cursor:pointer; }
+    .screen-sync-controller-active { position:fixed; inset:8px; right:8px; bottom:8px; z-index:1000; align-items:stretch; gap:0; }
+    .screen-sync-controller-active .screen-sync-toggle { display:none; }
+    .screen-sync-controller-active .screen-sync-panel { display:flex; flex-direction:column; width:100%; height:100%; max-height:100%; overflow:auto; padding:16px; border-radius:18px; }
+    .screen-sync-controller-active .screen-sync-head { flex:0 0 auto; }
+    .screen-sync-controller-active #screenSyncTitle { font-size:16px; }
+    .screen-sync-controller-active .screen-sync-head p { font-size:9px; }
+    .screen-sync-connect-block { display:grid; gap:8px; }
+    .screen-sync-connect-block[hidden], .screen-sync-remote-ui[hidden] { display:none !important; }
+    .screen-sync-remote-ui { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+    .screen-sync-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#e8e1ef; font-size:10px; }
+    .screen-sync-preview-heading span { color:#a79bad; font-size:8px; }
+    .screen-sync-preview-stage { position:relative; flex:0 0 auto; overflow:hidden; margin:0 auto; border:1px solid rgba(194,177,237,.32); border-radius:12px; background:#09090d; box-shadow:0 10px 26px rgba(0,0,0,.35); touch-action:none; }
+    .screen-sync-preview-frame { position:absolute; top:0; left:0; display:block; border:0; background:#09090d; transform-origin:top left; pointer-events:none; }
+    .screen-sync-preview-touch { position:absolute; inset:0; z-index:2; touch-action:none; cursor:grab; }
+    .screen-sync-preview-touch:active { cursor:grabbing; }
+    .screen-sync-mode-row { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .screen-sync-mode { min-height:36px; border:1px solid rgba(194,177,237,.2); border-radius:10px; color:#cfc6d9; background:rgba(255,255,255,.035); font-size:9px; font-weight:700; }
+    .screen-sync-mode.active { border-color:rgba(194,177,237,.6); color:#241e2d; background:#e7e0f1; }
+    .screen-sync-gesture-hint { margin:0; color:#9d94a6; font-size:8px; line-height:1.5; text-align:center; }
+    .screen-sync-model-tools { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+    .screen-sync-model-tools button { min-height:36px; padding:0 7px; border:1px solid rgba(194,177,237,.18); border-radius:10px; color:#e8e1ef; background:rgba(169,148,214,.07); font-size:10px; font-weight:700; }
+    .screen-sync-model-tools button:active { background:rgba(169,148,214,.2); }
+    .screen-sync-model-tools button.wide { grid-column:span 2; }
+    .screen-sync-controller-active .screen-sync-foot { margin-top:auto; padding-top:10px; }
+    html.remote-preview-mode { scroll-behavior:auto !important; }
+    html.remote-preview-mode .screen-sync-widget { display:none !important; }
+    html.remote-display-sync { scroll-behavior:auto !important; }
     @media (max-width:600px) {
       .screen-sync-widget { right:13px; bottom:13px; }
       .screen-sync-toggle { min-height:42px; padding:0 14px; }
@@ -586,7 +614,7 @@
           <div class="hero-stats">
             <div class="hero-stat"><strong>15 kWh</strong><span>Target stored energy</span><small>Concept target</small></div>
             <div class="hero-stat"><strong>12 kW</strong><span>DC output target</span><small>Concept target</small></div>
-            <div class="hero-stat"><strong>80 km</strong><span>Potential added range</span><small>Estimate to validate</small></div>
+            <div class="hero-stat"><strong>100 km</strong><span>Potential added range</span><small>Estimate to validate</small></div>
           </div>
         </div>
         <div class="hero-viewer-wrap reveal delay-1">
@@ -836,7 +864,7 @@
         </div>
         <div class="validation-grid">
           <article class="validation-card reveal"><span class="index">01 / FORM FACTOR</span><h3>Portable, but not hand-held</h3><p>The brief estimates a 100–115 kg battery weight. At that scale, the product is better conceived as a wheeled trolley—not a unit that a driver lifts into a car.</p></article>
-          <article class="validation-card reveal delay-1"><span class="index">02 / POWER & RANGE</span><h3>Prove usable energy</h3><p>The 15 kWh capacity, 12 kW DC output, one-hour session, and 80 km additional-range target need to be demonstrated together on a real vehicle under defined conditions.</p></article>
+          <article class="validation-card reveal delay-1"><span class="index">02 / POWER & RANGE</span><h3>Prove usable energy</h3><p>The 15 kWh capacity, 12 kW DC output, one-hour session, and 100 km additional-range target need to be demonstrated together on a real vehicle under defined conditions.</p></article>
           <article class="validation-card reveal delay-2"><span class="index">03 / SAFETY</span><h3>Design for controlled operation</h3><p>A qualified BMS, temperature monitoring, current and voltage protection, thermal management, mechanical restraint, and electrical isolation are essential.</p></article>
         </div>
         <div class="engineering-note reveal"><strong>Battery chemistry clarification:</strong> the financial brief's initial requirements table mentions NMC, while its final recommended configuration specifies LFP. This presentation uses LFP as the current working direction. The separate LSC-1 LFP–silicon-carbon chemistry is a theoretical proposal only; it is not a validated or production-ready cell. Final chemistry, pack design, vehicle compatibility, and applicable certification remain open development decisions.</div>
@@ -977,7 +1005,7 @@
     </button>
     <section class="screen-sync-panel" id="screenSyncPanel" role="dialog" aria-modal="false" aria-labelledby="screenSyncTitle" hidden>
       <div class="screen-sync-head">
-        <div><h3 id="screenSyncTitle">Control the presentation</h3><p>Use your phone as a remote. Scrolling on the phone moves the presentation on the main screen.</p></div>
+        <div><h3 id="screenSyncTitle">Control the presentation</h3><p>See the same presenter layout on your phone, scroll the page, and control the 3D charger model.</p></div>
         <button class="screen-sync-close" id="screenSyncClose" type="button" aria-label="Close screen linking panel">×</button>
       </div>
       <div class="screen-sync-view" id="screenSyncHome">
@@ -1000,13 +1028,37 @@
         <button class="screen-sync-back" id="screenSyncDisconnectDisplay" type="button">Stop sharing this display</button>
       </div>
       <div class="screen-sync-view" id="screenSyncControllerView" hidden>
-        <label class="screen-sync-code-label" for="screenSyncCodeInput">Pairing code from the main screen</label>
-        <input class="screen-sync-input" id="screenSyncCodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VOLLERY-XXXXXXXX" maxlength="40">
-        <button class="screen-sync-action" id="screenSyncConnect" type="button" style="width:100%">Connect to display</button>
+        <div class="screen-sync-connect-block" id="screenSyncConnectBlock">
+          <label class="screen-sync-code-label" for="screenSyncCodeInput">Pairing code from the main screen</label>
+          <input class="screen-sync-input" id="screenSyncCodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VOLLERY-XXXXXXXX" maxlength="40">
+          <button class="screen-sync-action" id="screenSyncConnect" type="button" style="width:100%">Connect to display</button>
+        </div>
         <div class="screen-sync-status" id="screenSyncControllerStatus" role="status" aria-live="polite">Enter the code shown on the presentation screen.</div>
+        <div class="screen-sync-remote-ui" id="screenSyncRemoteUI" hidden>
+          <div class="screen-sync-preview-heading"><strong>Live presenter view</strong><span id="screenSyncPreviewSize">Waiting for display…</span></div>
+          <div class="screen-sync-preview-stage" id="screenSyncPreviewStage">
+            <iframe class="screen-sync-preview-frame" id="screenSyncPreviewFrame" title="Scaled live view of the presentation" tabindex="-1"></iframe>
+            <div class="screen-sync-preview-touch" id="screenSyncPreviewTouch" aria-label="Touch to control the presentation"></div>
+          </div>
+          <div class="screen-sync-mode-row">
+            <button class="screen-sync-mode active" id="screenSyncScrollMode" type="button">Scroll page</button>
+            <button class="screen-sync-mode" id="screenSyncModelMode" type="button">Control 3D model</button>
+          </div>
+          <p class="screen-sync-gesture-hint" id="screenSyncGestureHint">Swipe on the preview to move the presentation. It mirrors the display's exact layout.</p>
+          <div class="screen-sync-model-tools" aria-label="3D model controls">
+            <button type="button" data-model-command='{"action":"orbit","dx":-24,"dy":0}'>← Rotate</button>
+            <button type="button" data-model-command='{"action":"orbit","dx":24,"dy":0}'>Rotate →</button>
+            <button type="button" data-model-command='{"action":"orbit","dx":0,"dy":-20}'>↑ Tilt</button>
+            <button type="button" data-model-command='{"action":"orbit","dx":0,"dy":20}'>↓ Tilt</button>
+            <button type="button" data-model-command='{"action":"zoom","direction":1}'>＋ Zoom</button>
+            <button type="button" data-model-command='{"action":"zoom","direction":-1}'>－ Zoom</button>
+            <button type="button" class="wide" data-model-command='{"action":"preset","view":"reset"}'>Reset view</button>
+            <button type="button" class="wide" data-model-command='{"action":"toggleRotate"}'>Toggle auto-rotate</button>
+          </div>
+        </div>
         <button class="screen-sync-back" id="screenSyncDisconnectController" type="button">Disconnect controller</button>
       </div>
-      <p class="screen-sync-foot">Requires internet on both devices. Scroll position is sent directly between the browsers; the page itself stays loaded locally on each device.</p>
+      <p class="screen-sync-foot">The phone preview uses the presenter screen's exact browser viewport, then scales it to fit your phone. Scroll and model commands are sent to the presenter in real time.</p>
     </section>
   </div>
 
@@ -1235,11 +1287,32 @@
       const displayStatus = document.getElementById('screenSyncDisplayStatus');
       const controllerStatus = document.getElementById('screenSyncControllerStatus');
       const codeInput = document.getElementById('screenSyncCodeInput');
+      const connectBlock = document.getElementById('screenSyncConnectBlock');
+      const remoteUI = document.getElementById('screenSyncRemoteUI');
+      const previewStage = document.getElementById('screenSyncPreviewStage');
+      const previewFrame = document.getElementById('screenSyncPreviewFrame');
+      const previewTouch = document.getElementById('screenSyncPreviewTouch');
+      const previewSize = document.getElementById('screenSyncPreviewSize');
+      const scrollModeButton = document.getElementById('screenSyncScrollMode');
+      const modelModeButton = document.getElementById('screenSyncModelMode');
+      const gestureHint = document.getElementById('screenSyncGestureHint');
       let peer = null;
       let connection = null;
       let role = null;
       let sendQueued = false;
       let manuallyStopped = false;
+      let displayViewport = null;
+      let controllerMode = 'scroll';
+      let controllerPointer = null;
+      let displayScrollTarget = null;
+      let displayScrollRAF = 0;
+      let modelPoseTimer = 0;
+      let pendingModelPose = null;
+      let suppressDisplayEcho = false;
+      let suppressControllerEcho = false;
+      let previewLoaded = false;
+      let pendingPreviewScroll = null;
+      let lastPreviewScale = 1;
 
       function showView(view) {
         homeView.hidden = view !== 'home';
@@ -1286,6 +1359,11 @@
           document.head.appendChild(script);
         });
       }
+      function sendMessage(message) {
+        if (!connection || !connection.open) return false;
+        try { connection.send(message); return true; }
+        catch (_) { return false; }
+      }
       function stopConnection() {
         manuallyStopped = true;
         if (connection) {
@@ -1296,78 +1374,255 @@
           try { peer.destroy(); } catch (_) {}
           peer = null;
         }
+        if (displayScrollRAF) cancelAnimationFrame(displayScrollRAF);
+        if (modelPoseTimer) window.clearInterval(modelPoseTimer);
+        modelPoseTimer = 0;
+        pendingModelPose = null;
+        displayScrollRAF = 0;
+        displayScrollTarget = null;
         role = null;
         sendQueued = false;
+        displayViewport = null;
+        previewLoaded = false;
+        pendingPreviewScroll = null;
+        previewFrame.removeAttribute('src');
+        widget.classList.remove('screen-sync-controller-active');
+        document.documentElement.classList.remove('remote-display-sync');
+        remoteUI.hidden = true;
+        connectBlock.hidden = false;
         setLinked(false);
       }
       function resetToHome() {
         stopConnection();
         showView('home');
       }
-      function getSectionProgress() {
-        const sections = [...document.querySelectorAll('main section[id]')];
-        const marker = window.scrollY + window.innerHeight * 0.26;
-        let index = 0;
-        for (let i = 0; i < sections.length; i++) {
-          if (sections[i].offsetTop <= marker) index = i;
-          else break;
-        }
-        const current = sections[index];
-        const next = sections[index + 1];
-        if (!current) {
-          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          return { type:'scroll', progress:window.scrollY / max };
-        }
-        const start = current.offsetTop;
-        const end = next ? next.offsetTop : document.documentElement.scrollHeight;
-        const fraction = end > start ? Math.max(0, Math.min(1, (marker - start) / (end - start))) : 0;
-        return { type:'scroll', section:current.id, fraction, progress:Math.max(0, Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight))) };
+      function getDisplayState() {
+        return {
+          type:'display-state',
+          width:window.innerWidth,
+          height:window.innerHeight,
+          scrollY:window.scrollY || document.documentElement.scrollTop || 0
+        };
       }
-      function sendScrollPosition() {
-        sendQueued = false;
-        if (role !== 'controller' || !connection || !connection.open) return;
-        try { connection.send(getSectionProgress()); } catch (_) {
-          setStatus(controllerStatus, 'The connection paused. Try reconnecting to the display.', 'error');
-        }
+      function sendDisplayState() {
+        if (role !== 'display' || !connection || !connection.open) return;
+        sendMessage(getDisplayState());
       }
-      function queueScrollPosition() {
-        if (role !== 'controller' || sendQueued) return;
+      function sendDisplayScroll() {
+        if (role !== 'display' || suppressDisplayEcho || !connection || !connection.open) return;
+        sendMessage({ type:'display-scroll', scrollY:window.scrollY || 0 });
+      }
+      function queueDisplayScroll() {
+        if (role !== 'display' || suppressDisplayEcho || sendQueued) return;
         sendQueued = true;
-        window.requestAnimationFrame(sendScrollPosition);
+        requestAnimationFrame(() => { sendQueued = false; sendDisplayScroll(); });
       }
-      function receiveScrollPosition(message) {
-        if (!message || message.type !== 'scroll' || role !== 'display') return;
+      function queueControllerScroll() {
+        if (role !== 'controller' || suppressControllerEcho || sendQueued) return;
+        sendQueued = true;
+        requestAnimationFrame(() => {
+          sendQueued = false;
+          const previewWindow = previewFrame.contentWindow;
+          if (previewWindow) sendMessage({ type:'scroll', scrollY:previewWindow.scrollY || 0 });
+        });
+      }
+      function animateDisplayTo(target) {
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        let target = null;
-        if (message.section) {
-          const section = document.getElementById(message.section);
-          if (section) {
-            const sections = [...document.querySelectorAll('main section[id]')];
-            const index = sections.indexOf(section);
-            const next = sections[index + 1];
-            const start = section.offsetTop;
-            const end = next ? next.offsetTop : document.documentElement.scrollHeight;
-            const fraction = Math.max(0, Math.min(1, Number(message.fraction) || 0));
-            const marker = start + (end - start) * fraction;
-            target = marker - window.innerHeight * 0.26;
+        displayScrollTarget = Math.max(0, Math.min(maxScroll, Number(target) || 0));
+        suppressDisplayEcho = true;
+        document.documentElement.classList.add('remote-display-sync');
+        if (displayScrollRAF) return;
+        const step = () => {
+          const current = window.scrollY || 0;
+          const difference = displayScrollTarget - current;
+          if (Math.abs(difference) < 1.1) {
+            window.scrollTo(0, displayScrollTarget);
+            displayScrollRAF = 0;
+            window.setTimeout(() => { suppressDisplayEcho = false; }, 90);
+            return;
+          }
+          const eased = current + difference * 0.24;
+          window.scrollTo(0, eased);
+          displayScrollRAF = requestAnimationFrame(step);
+        };
+        displayScrollRAF = requestAnimationFrame(step);
+      }
+      function makePreviewURL() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('remotePreview', '1');
+        return url.toString();
+      }
+      function sizePreview() {
+        if (!displayViewport) return;
+        const width = Math.max(320, Math.round(displayViewport.width));
+        const height = Math.max(320, Math.round(displayViewport.height));
+        const availableWidth = Math.max(150, panel.clientWidth - 34);
+        const availableHeight = Math.max(160, Math.min(window.innerHeight * 0.42, 340));
+        const scale = Math.min(availableWidth / width, availableHeight / height);
+        lastPreviewScale = scale;
+        previewStage.style.width = `${width * scale}px`;
+        previewStage.style.height = `${height * scale}px`;
+        previewFrame.style.width = `${width}px`;
+        previewFrame.style.height = `${height}px`;
+        previewFrame.style.transform = `scale(${scale})`;
+        previewSize.textContent = `${width} × ${height} presenter view`;
+      }
+      function preparePreview() {
+        if (!displayViewport || role !== 'controller') return;
+        sizePreview();
+        if (!previewFrame.hasAttribute('src')) previewFrame.src = makePreviewURL();
+        if (previewLoaded && pendingPreviewScroll !== null) applyPreviewScroll(pendingPreviewScroll);
+      }
+      function applyPreviewScroll(scrollY) {
+        pendingPreviewScroll = Math.max(0, Number(scrollY) || 0);
+        if (!previewLoaded || !previewFrame.contentWindow) return;
+        suppressControllerEcho = true;
+        previewFrame.contentWindow.scrollTo(0, pendingPreviewScroll);
+        window.setTimeout(() => { suppressControllerEcho = false; }, 100);
+      }
+      function getPreviewModelAPI() {
+        try {
+          const previewDoc = previewFrame.contentWindow.document;
+          const modelFrame = previewDoc.querySelector('.viewer-shell iframe');
+          return modelFrame && modelFrame.contentWindow && modelFrame.contentWindow.volleryModelRemote;
+        } catch (_) { return null; }
+      }
+      function applyModelCommandToDocument(doc, command) {
+        try {
+          const modelFrame = doc.querySelector('.viewer-shell iframe');
+          const api = modelFrame && modelFrame.contentWindow && modelFrame.contentWindow.volleryModelRemote;
+          if (api && typeof api.handle === 'function') api.handle(command);
+        } catch (_) {}
+      }
+      function getModelPoseFromDocument(doc) {
+        try {
+          const modelFrame = doc.querySelector('.viewer-shell iframe');
+          const api = modelFrame && modelFrame.contentWindow && modelFrame.contentWindow.volleryModelRemote;
+          return api && typeof api.getView === 'function' ? api.getView() : null;
+        } catch (_) { return null; }
+      }
+      function applyModelPoseToDocument(doc, pose) {
+        try {
+          const modelFrame = doc.querySelector('.viewer-shell iframe');
+          const api = modelFrame && modelFrame.contentWindow && modelFrame.contentWindow.volleryModelRemote;
+          if (api && typeof api.setView === 'function') api.setView(pose);
+        } catch (_) {}
+      }
+      function sendModelPose() {
+        if (role !== 'display' || !connection || !connection.open) return;
+        const pose = getModelPoseFromDocument(document);
+        if (pose) sendMessage({ type:'model-pose', pose });
+      }
+      function sendModelCommand(command) {
+        if (!command) return;
+        if (role === 'controller') {
+          sendMessage({ type:'model-command', command });
+          const api = getPreviewModelAPI();
+          if (api && typeof api.handle === 'function') api.handle(command);
+        } else if (role === 'display') {
+          applyModelCommandToDocument(document, command);
+        }
+      }
+      function receiveMessage(message) {
+        if (!message || typeof message !== 'object') return;
+        if (role === 'display') {
+          if (message.type === 'scroll' && Number.isFinite(Number(message.scrollY))) animateDisplayTo(message.scrollY);
+          if (message.type === 'model-command') applyModelCommandToDocument(document, message.command);
+          return;
+        }
+        if (role === 'controller') {
+          if (message.type === 'display-state') {
+            displayViewport = { width:message.width, height:message.height };
+            preparePreview();
+            if (Number.isFinite(Number(message.scrollY))) applyPreviewScroll(message.scrollY);
+          } else if (message.type === 'display-scroll') {
+            applyPreviewScroll(message.scrollY);
+          } else if (message.type === 'model-pose') {
+            pendingModelPose = message.pose;
+            applyModelPoseToDocument(previewFrame.contentWindow.document, pendingModelPose);
           }
         }
-        if (target === null && Number.isFinite(Number(message.progress))) target = Number(message.progress) * maxScroll;
-        if (target !== null) window.scrollTo({ top:Math.max(0, Math.min(maxScroll, target)), behavior:'auto' });
       }
+      function setControllerMode(mode) {
+        controllerMode = mode;
+        scrollModeButton.classList.toggle('active', mode === 'scroll');
+        modelModeButton.classList.toggle('active', mode === 'model');
+        previewTouch.setAttribute('aria-label', mode === 'scroll' ? 'Swipe to scroll the presentation' : 'Drag to rotate the 3D charger model');
+        gestureHint.textContent = mode === 'scroll'
+          ? 'Swipe on the preview to move the presentation. The preview keeps the same layout as the display.'
+          : 'Drag on the preview to rotate the 3D charger. Use the buttons below to zoom or reset.';
+      }
+      function applyModelCommandFromButton(button) {
+        try { sendModelCommand(JSON.parse(button.getAttribute('data-model-command'))); }
+        catch (_) {}
+      }
+
+      previewFrame.addEventListener('load', () => {
+        try {
+          const previewWindow = previewFrame.contentWindow;
+          if (!new URLSearchParams(previewWindow.location.search).has('remotePreview')) return;
+          previewLoaded = true;
+          previewWindow.addEventListener('scroll', queueControllerScroll, { passive:true });
+          previewWindow.document.documentElement.classList.add('remote-preview-mode');
+          if (pendingPreviewScroll !== null) applyPreviewScroll(pendingPreviewScroll);
+          if (pendingModelPose) applyModelPoseToDocument(previewWindow.document, pendingModelPose);
+        } catch (_) {}
+      });
+      previewTouch.addEventListener('pointerdown', event => {
+        if (role !== 'controller' || !previewLoaded) return;
+        event.preventDefault();
+        previewTouch.setPointerCapture(event.pointerId);
+        controllerPointer = { id:event.pointerId, x:event.clientX, y:event.clientY };
+      });
+      previewTouch.addEventListener('pointermove', event => {
+        if (!controllerPointer || controllerPointer.id !== event.pointerId) return;
+        event.preventDefault();
+        const dx = event.clientX - controllerPointer.x;
+        const dy = event.clientY - controllerPointer.y;
+        controllerPointer.x = event.clientX;
+        controllerPointer.y = event.clientY;
+        if (controllerMode === 'model') {
+          if (Math.abs(dx) + Math.abs(dy) > 0) sendModelCommand({ action:'orbit', dx, dy });
+        } else {
+          const previewWindow = previewFrame.contentWindow;
+          if (previewWindow && dy !== 0) {
+            previewWindow.scrollBy(0, -dy / Math.max(0.08, lastPreviewScale));
+            queueControllerScroll();
+          }
+        }
+      });
+      function endPreviewPointer(event) {
+        if (controllerPointer && controllerPointer.id === event.pointerId) controllerPointer = null;
+      }
+      previewTouch.addEventListener('pointerup', endPreviewPointer);
+      previewTouch.addEventListener('pointercancel', endPreviewPointer);
+      scrollModeButton.addEventListener('click', () => setControllerMode('scroll'));
+      modelModeButton.addEventListener('click', () => setControllerMode('model'));
+      document.querySelectorAll('[data-model-command]').forEach(button => button.addEventListener('click', () => applyModelCommandFromButton(button)));
+
       function attachConnection(conn) {
         connection = conn;
         conn.on('open', () => {
-          if (role === 'display') setStatus(displayStatus, 'Phone connected. Scroll on the phone to control this presentation.', 'ok');
+          if (role === 'display') {
+            setStatus(displayStatus, 'Phone connected. Use the phone preview to scroll or control the charger model.', 'ok');
+            sendDisplayState();
+            sendModelPose();
+            modelPoseTimer = window.setInterval(sendModelPose, 160);
+          }
           if (role === 'controller') {
-            setStatus(controllerStatus, 'Connected. Scroll this phone to move the presentation screen.', 'ok');
-            sendScrollPosition();
+            setStatus(controllerStatus, 'Connected. The preview is matched to the presenter screen.', 'ok');
+            connectBlock.hidden = true;
+            remoteUI.hidden = false;
+            setControllerMode('scroll');
+            if (displayViewport) preparePreview();
           }
           setLinked(true);
         });
-        conn.on('data', receiveScrollPosition);
+        conn.on('data', receiveMessage);
         conn.on('close', () => {
           connection = null;
+          if (modelPoseTimer) window.clearInterval(modelPoseTimer);
+          modelPoseTimer = 0;
           setLinked(false);
           if (!manuallyStopped && role === 'display') setStatus(displayStatus, 'The controller disconnected. The pairing code is still active; reconnect from the phone.', 'error');
           if (!manuallyStopped && role === 'controller') setStatus(controllerStatus, 'Connection lost. Re-enter the display code to reconnect.', 'error');
@@ -1384,13 +1639,9 @@
         const id = `vollery-${code}`;
         pairCodeNode.textContent = id.toUpperCase();
         peer = new window.Peer(id, { debug:0 });
-        peer.on('open', () => {
-          setStatus(displayStatus, 'Waiting for your phone to connect. Keep this screen open.', '');
-        });
+        peer.on('open', () => setStatus(displayStatus, 'Waiting for your phone to connect. Keep this screen open.', ''));
         peer.on('connection', conn => {
-          if (connection) {
-            try { connection.close(); } catch (_) {}
-          }
+          if (connection) { try { connection.close(); } catch (_) {} }
           manuallyStopped = false;
           attachConnection(conn);
         });
@@ -1411,21 +1662,19 @@
       document.getElementById('screenSyncDisplay').addEventListener('click', async () => {
         resetToHome();
         role = 'display';
+        document.documentElement.classList.add('remote-display-sync');
         manuallyStopped = false;
         showView('display');
         pairCodeNode.textContent = 'Connecting…';
         setStatus(displayStatus, 'Starting a peer-to-peer connection…', '');
         openPanel();
-        try {
-          await ensurePeerLibrary();
-          startDisplayPeer(0);
-        } catch (_) {
-          setStatus(displayStatus, 'Could not load the connection library. Check internet access and reload the page.', 'error');
-        }
+        try { await ensurePeerLibrary(); startDisplayPeer(0); }
+        catch (_) { setStatus(displayStatus, 'Could not load the connection library. Check internet access and reload the page.', 'error'); }
       });
       document.getElementById('screenSyncController').addEventListener('click', () => {
         resetToHome();
         role = 'controller';
+        widget.classList.add('screen-sync-controller-active');
         showView('controller');
         setStatus(controllerStatus, 'Enter the code shown on the presentation screen.', '');
         openPanel();
@@ -1439,26 +1688,20 @@
         }
         stopConnection();
         role = 'controller';
-        manuallyStopped = false;
+        widget.classList.add('screen-sync-controller-active');
+        showView('controller');
         setStatus(controllerStatus, 'Connecting to the presentation screen…', '');
         try {
           await ensurePeerLibrary();
           peer = new window.Peer(undefined, { debug:0 });
-          peer.on('open', () => {
-            const conn = peer.connect(code, { reliable:true });
-            attachConnection(conn);
-          });
+          peer.on('open', () => attachConnection(peer.connect(code, { reliable:true })));
           peer.on('error', error => {
             const message = error && error.type === 'network' ? 'Could not reach the pairing service. Check the internet connection.' : 'Could not connect. Check the code and make sure the display is waiting for a controller.';
             setStatus(controllerStatus, message, 'error');
           });
-        } catch (_) {
-          setStatus(controllerStatus, 'Could not load the connection library. Check internet access and reload the page.', 'error');
-        }
+        } catch (_) { setStatus(controllerStatus, 'Could not load the connection library. Check internet access and reload the page.', 'error'); }
       });
-      codeInput.addEventListener('keydown', event => {
-        if (event.key === 'Enter') document.getElementById('screenSyncConnect').click();
-      });
+      codeInput.addEventListener('keydown', event => { if (event.key === 'Enter') document.getElementById('screenSyncConnect').click(); });
       document.getElementById('screenSyncCopy').addEventListener('click', async () => {
         const code = pairCodeNode.textContent;
         try {
@@ -1466,8 +1709,7 @@
           setStatus(displayStatus, 'Pairing code copied. Enter it on your phone.', 'ok');
         } catch (_) {
           const temp = document.createElement('textarea');
-          temp.value = code;
-          temp.style.position = 'fixed'; temp.style.opacity = '0';
+          temp.value = code; temp.style.position = 'fixed'; temp.style.opacity = '0';
           document.body.appendChild(temp); temp.select();
           try { document.execCommand('copy'); setStatus(displayStatus, 'Pairing code copied. Enter it on your phone.', 'ok'); }
           catch (_) { setStatus(displayStatus, 'Select and copy the pairing code manually.', 'error'); }
@@ -1476,7 +1718,11 @@
       });
       document.getElementById('screenSyncDisconnectDisplay').addEventListener('click', resetToHome);
       document.getElementById('screenSyncDisconnectController').addEventListener('click', resetToHome);
-      window.addEventListener('scroll', queueScrollPosition, { passive:true });
+      window.addEventListener('scroll', queueDisplayScroll, { passive:true });
+      window.addEventListener('resize', () => {
+        if (role === 'display') sendDisplayState();
+        if (role === 'controller') sizePreview();
+      });
       window.addEventListener('keydown', event => { if (event.key === 'Escape') closePanel(); });
       window.addEventListener('beforeunload', stopConnection);
     })();
